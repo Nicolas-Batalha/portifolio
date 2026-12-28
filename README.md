@@ -1,0 +1,14 @@
+# Portfólio de Nicolas Batalha
+
+Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no computador, abra o `index.html`.
+
+- `index.html`: todo o conteúdo
+- `css/estilo.css`: identidade visual (cores e letras ficam no `:root`)
+- `js/editor.js`: abas do editor da abertura
+- `assets/projetos/`: um desenho por projeto
+
+## Adicionar um projeto
+
+1. Salve um desenho de 400 × 240 em `assets/projetos/`.
+2. Copie um `<li class="projeto">` no `index.html` e troque imagem, nome, texto e link.
+3. Inclua o nome na aba `projetos.ts`, no mesmo arquivo.

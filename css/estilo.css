@@ -1,0 +1,132 @@
+/* Identidade: tema escuro de editor de código. As cores têm o nome do que elas pintam no código. */
+:root {
+  --fundo: #1f1a2b;
+  --fundo-escuro: #171321;
+  --painel: #2a2439;
+  --linha: #5a4f78;
+  --texto: #f1ecf9;
+  --texto-suave: #d5cde5;
+  --comentario: #a297ba;
+  --palavra-chave: #ff8fa3;
+  --funcao: #7cd4e6;
+  --string: #ffd98a;
+  --mono: "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: Geist, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--fundo); }
+body { margin: 0; color: var(--texto); font: 400 17px/1.55 var(--sans); }
+h1, h2, h3, p, ul { margin: 0; }
+img, svg { display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--funcao); outline-offset: 3px; }
+h2 { font: 800 clamp(34px, 5vw, 46px)/1.05 var(--mono); letter-spacing: -0.05em; }
+h3 { font: 700 23px/1.2 var(--mono); letter-spacing: -0.03em; }
+
+.miolo { width: min(1180px, 100% - 48px); margin-inline: auto; }
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 16px; top: 16px; z-index: 2; padding: 12px 18px; background: var(--texto); color: var(--fundo); }
+
+/* Topo */
+.topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-block: 20px; }
+.marca { display: flex; align-items: center; gap: 12px; font: 700 18px var(--mono); letter-spacing: -0.03em; text-decoration: none; }
+.topo nav { display: flex; gap: 26px; }
+.topo nav a { padding-block: 11px; text-decoration: none; }
+.topo nav a:hover { color: var(--funcao); }
+
+/* Abertura */
+.abertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: 56px; padding-block: 56px 96px; }
+.abertura h1 { font: 800 clamp(46px, 6.4vw, 82px)/1 var(--mono); letter-spacing: -0.065em; }
+.abertura p { margin-top: 24px; max-width: 480px; text-wrap: pretty; font-size: 21px; line-height: 1.5; color: var(--texto-suave); }
+.redes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.botao { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border: 2px solid var(--linha); border-radius: 8px; font-weight: 600; text-decoration: none; }
+a.botao:hover { border-color: var(--funcao); color: var(--funcao); }
+.botao.principal { background: var(--palavra-chave); border-color: var(--palavra-chave); color: var(--fundo); }
+a.botao.principal:hover { background: var(--texto); border-color: var(--texto); color: var(--fundo); }
+.falta { border-style: dashed; color: var(--texto-suave); }
+.icone { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Editor */
+.editor { overflow: hidden; border-radius: 14px; background: var(--painel); box-shadow: 0 30px 60px #120e1b; }
+.abas { display: flex; overflow-x: auto; background: var(--fundo-escuro); }
+.abas button { flex: none; min-height: 48px; padding: 0 20px; border: 0; border-top: 3px solid transparent; background: none; color: var(--texto-suave); font: 400 15px var(--mono); cursor: pointer; }
+.abas button:hover { color: var(--funcao); }
+.abas button:focus-visible { outline-offset: -4px; }
+.abas [aria-selected="true"] { border-top-color: var(--palavra-chave); background: var(--painel); color: var(--texto); }
+.editor pre { min-height: 368px; margin: 0; padding: 22px 0; overflow-x: auto; font: 400 16px/1.8 var(--mono); counter-reset: linha; }
+.editor pre[hidden] { display: none; }
+.editor code { font: inherit; display: block; width: max-content; min-width: 100%; }
+.editor code > span { display: block; padding-right: 20px; }
+.editor code > span::before { counter-increment: linha; content: counter(linha); display: inline-block; width: 32px; margin-right: 20px; text-align: right; color: var(--comentario); }
+.editor b { font-weight: 400; color: var(--palavra-chave); }
+.editor i { font-style: normal; color: var(--funcao); }
+.editor s { text-decoration: none; color: var(--string); }
+/* O código se escreve uma vez, quando a página abre */
+@media (prefers-reduced-motion: no-preference) {
+  .editor pre:first-of-type code > span { animation: escreve .35s steps(24) backwards; animation-delay: calc(var(--n) * .16s); }
+  @keyframes escreve { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+}
+
+/* Projetos */
+.projetos { background: var(--fundo-escuro); padding-block: 80px; }
+.grade { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; margin-top: 36px; padding: 0; list-style: none; }
+.projeto { position: relative; grid-column: span 2; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: var(--painel); }
+.projeto.medio { grid-column: span 3; }
+.projeto.grande { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
+.projeto img { width: 100%; height: 230px; object-fit: contain; background: #372f4b; }
+.projeto.grande img { height: 100%; min-height: 340px; }
+.projeto div { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 22px 24px 20px; }
+.projeto.grande div { padding: 32px 40px; }
+.projeto.grande h3 { font-size: 40px; letter-spacing: -0.05em; }
+.projeto.grande p { font-size: 19px; }
+.projeto p { margin-top: 10px; color: var(--texto-suave); }
+.projeto .feito { margin-top: 14px; font: 400 15px/1.5 var(--mono); color: var(--funcao); }
+.projeto a, .projeto small { margin-top: auto; padding-top: 18px; font-size: 17px; }
+.projeto a { font-weight: 600; color: var(--palavra-chave); text-underline-offset: 4px; }
+.projeto a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.projeto:has(a:hover) { background: #342c47; }
+.projeto a:focus-visible { outline: 0; }
+.projeto a:focus-visible::after { outline: 3px solid var(--funcao); outline-offset: -3px; }
+.projeto small { color: var(--comentario); }
+.estudos { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; margin-top: 40px; }
+.estudos a { padding-block: 10px; font: 400 16px var(--mono); color: var(--funcao); text-underline-offset: 4px; }
+
+/* Sobre */
+.sobre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px 56px; padding-block: 88px; }
+.sobre p { margin-top: 24px; max-width: 460px; text-wrap: pretty; font-size: 19px; color: var(--texto-suave); }
+.ferramentas { padding: 0; list-style: none; }
+.ferramentas li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; padding-block: 18px; border-bottom: 1px solid var(--linha); }
+.ferramentas li:first-child { padding-top: 6px; }
+.ferramentas strong { font: 700 19px/1.4 var(--mono); letter-spacing: -0.03em; color: var(--string); }
+.ferramentas span { color: var(--texto-suave); }
+
+/* Contato */
+.contato { background: var(--palavra-chave); color: var(--fundo); }
+.contato .miolo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; padding-block: 64px; }
+.contato ul { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; list-style: none; }
+.cartao { display: flex; align-items: center; gap: 14px; min-height: 70px; padding: 10px 22px; border-radius: 8px; background: var(--fundo); color: var(--texto); line-height: 1.35; text-decoration: none; }
+.cartao strong { display: block; font-weight: 600; }
+a.cartao:hover { background: var(--fundo-escuro); color: var(--funcao); }
+.contato :focus-visible { outline-color: var(--fundo); }
+.rodape { padding-block: 26px; color: var(--texto-suave); }
+
+@media (max-width: 960px) {
+  .abertura, .sobre { grid-template-columns: minmax(0, 1fr); }
+  .abertura { padding-block: 32px 72px; gap: 44px; }
+  .editor pre { min-height: 0; }
+  .projeto, .projeto.medio { grid-column: span 3; }
+}
+@media (max-width: 640px) {
+  .miolo { width: calc(100% - 36px); }
+  .grade { gap: 18px; }
+  .projeto, .projeto.medio, .projeto.grande { grid-column: 1 / -1; display: flex; }
+  .projeto.grande { align-items: stretch; }
+  .projeto img, .projeto.grande img { height: 200px; min-height: 0; }
+  .projeto div, .projeto.grande div { padding: 20px; }
+  .projeto.grande h3 { font-size: 30px; }
+  .editor pre { font-size: 14px; }
+  .editor code > span::before { width: 24px; margin-right: 14px; }
+  .contato ul, .contato li { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
