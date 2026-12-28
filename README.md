@@ -5,7 +5,8 @@ Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no comput
 - `index.html`: todo o conteúdo
 - `css/estilo.css`: identidade visual (cores e letras ficam no `:root`)
 - `js/editor.js`: abas do editor da abertura
-- `assets/projetos/`: um desenho por projeto
+- `js/rolagem.js`: as cartas do Galerê, que se abrem com a rolagem (usa o GSAP, em `js/vendor/`)
+- `assets/projetos/`: um desenho por projeto (o do Galerê fica dentro do `index.html`, para poder se mexer)
 
 ## Adicionar um projeto
 

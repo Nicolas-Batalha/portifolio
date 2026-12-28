@@ -19,6 +19,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=JetBrains+Mono:wght@400;700;800&display=swap">
   <link rel="stylesheet" href="css/estilo.css">
   <script src="js/editor.js" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/rolagem.js" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -47,7 +50,8 @@
              <a class="botao" href="https://instagram.com/USUARIO"> e <a class="botao" href="https://wa.me/55DDDNUMERO">,
              com os ícones #i-instagram e #i-whatsapp. Repetir na seção Contato e na aba contato.ts. -->
         <div class="redes">
-          <a class="botao principal" href="https://github.com/Nicolas-Batalha"><svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          <a class="botao principal" href="#projetos">Ver projetos</a>
+          <a class="botao" href="https://github.com/Nicolas-Batalha"><svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
         </div>
       </div>
 
@@ -57,9 +61,9 @@
           <button type="button" role="tab" id="aba-projetos" aria-controls="arq-projetos" aria-selected="false">projetos.ts</button>
           <button type="button" role="tab" id="aba-contato" aria-controls="arq-contato" aria-selected="false">contato.ts</button>
         </div>
-          <pre id="arq-nicolas" role="tabpanel" aria-labelledby="aba-nicolas" tabindex="0"><code><span style="--n:0"><b>export const</b> nicolas = {</span><span style="--n:1">  <i>nome</i>: <s>"Nicolas Batalha"</s>,</span><span style="--n:2">  <i>trabalho</i>: <s>"Desenvolvedor de software"</s>,</span><span style="--n:3">  <i>faz</i>: [<s>"sistemas"</s>, <s>"sites"</s>, <s>"aplicativos"</s>],</span><span style="--n:4">  <i>telas</i>: [<s>"React"</s>, <s>"TypeScript"</s>],</span><span style="--n:5">  <i>dados</i>: [<s>"Supabase"</s>, <s>"Firebase"</s>],</span><span style="--n:6">}</span></code></pre>
-          <pre id="arq-projetos" role="tabpanel" aria-labelledby="aba-projetos" tabindex="0"><code><span style="--n:0"><b>export const</b> projetos = [</span><span style="--n:1">  <s>"Galerê"</s>,</span><span style="--n:2">  <s>"Mercado Pro Clubs"</s>,</span><span style="--n:3">  <s>"Painel de Gestão"</s>,</span><span style="--n:4">  <s>"Mãos na Escola"</s>,</span><span style="--n:5">  <s>"Ofertas que Valem"</s>,</span><span style="--n:6">  <s>"Convitô"</s>,</span><span style="--n:7">  <s>"Thaysa Arquiteta"</s>,</span><span style="--n:8">  <s>"Juntinhos"</s>,</span><span style="--n:9">  <s>"Planejet"</s>,</span><span style="--n:10">]</span></code></pre>
-          <pre id="arq-contato" role="tabpanel" aria-labelledby="aba-contato" tabindex="0"><code><span style="--n:0"><b>export const</b> contato = {</span><span style="--n:1">  <i>github</i>: <s>"Nicolas-Batalha"</s>,</span><span style="--n:2">}</span></code></pre>
+          <pre id="arq-nicolas" role="tabpanel" aria-labelledby="aba-nicolas" tabindex="0"><code><span style="--n:0"><b>export const</b> nicolas = {</span><span style="--n:1">  <i>nome</i>: <span class="str">"Nicolas Batalha"</span>,</span><span style="--n:2">  <i>trabalho</i>: <span class="str">"Desenvolvedor de software"</span>,</span><span style="--n:3">  <i>faz</i>: [<span class="str">"sistemas"</span>, <span class="str">"sites"</span>, <span class="str">"aplicativos"</span>],</span><span style="--n:4">  <i>telas</i>: [<span class="str">"React"</span>, <span class="str">"TypeScript"</span>],</span><span style="--n:5">  <i>dados</i>: [<span class="str">"Supabase"</span>, <span class="str">"Firebase"</span>],</span><span style="--n:6">}</span></code></pre>
+          <pre id="arq-projetos" role="tabpanel" aria-labelledby="aba-projetos" tabindex="0"><code><span style="--n:0"><b>export const</b> projetos = [</span><span style="--n:1">  <span class="str">"Galerê"</span>, <span class="str">"Mercado Pro Clubs"</span>,</span><span style="--n:2">  <span class="str">"Painel de Gestão"</span>, <span class="str">"Mãos na Escola"</span>,</span><span style="--n:3">  <span class="str">"Ofertas que Valem"</span>, <span class="str">"Convitô"</span>,</span><span style="--n:4">  <span class="str">"Thaysa Arquiteta"</span>, <span class="str">"Juntinhos"</span>,</span><span style="--n:5">  <span class="str">"Planejet"</span>,</span><span style="--n:6">]</span></code></pre>
+          <pre id="arq-contato" role="tabpanel" aria-labelledby="aba-contato" tabindex="0"><code><span style="--n:0"><b>export const</b> contato = {</span><span style="--n:1">  <i>github</i>: <span class="str">"Nicolas-Batalha"</span>,</span><span style="--n:2">}</span></code></pre>
       </div>
     </section>
 
@@ -68,7 +72,7 @@
         <h2>Projetos</h2>
         <ul class="grade">
           <li class="projeto grande">
-            <img src="assets/projetos/galere.svg" alt="Três cartas de jogo, a do meio com um ponto de interrogação" width="400" height="240">
+            <svg class="desenho" id="cartas" viewBox="0 0 400 240" role="img" aria-label="Três cartas de jogo, a do meio com um ponto de interrogação"><g id="carta-esquerda"><g transform="rotate(-12 200 330)"><rect x="84" y="52" width="92" height="136" rx="12" fill="#7cd4e6"/><rect x="102" y="72" width="56" height="10" rx="5" fill="#1f1a2b"/><rect x="102" y="92" width="36" height="10" rx="5" fill="#1f1a2b"/></g></g><g id="carta-direita"><g transform="rotate(12 200 330)"><rect x="224" y="52" width="92" height="136" rx="12" fill="#7cd4e6"/><rect x="242" y="72" width="56" height="10" rx="5" fill="#1f1a2b"/><rect x="242" y="92" width="36" height="10" rx="5" fill="#1f1a2b"/></g></g><rect x="150" y="34" width="100" height="150" rx="12" fill="#ff8fa3" stroke="#372f4b" stroke-width="6"/><path d="M180 92a20 20 0 1 1 30 17c-7 4-10 8-10 16" fill="none" stroke="#1f1a2b" stroke-width="11" stroke-linecap="round"/><circle cx="200" cy="146" r="7" fill="#1f1a2b"/></svg>
             <div>
               <h3>Galerê</h3>
               <p>Doze jogos no navegador do celular: sete para jogar com os amigos, passando um aparelho só, e cinco para jogar sozinho. Funciona sem internet depois da primeira vez.</p>
