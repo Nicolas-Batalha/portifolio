@@ -44,7 +44,6 @@ h3 { font: 700 23px/1.2 var(--mono); letter-spacing: -0.03em; }
 a.botao:hover { border-color: var(--funcao); color: var(--funcao); }
 .botao.principal { background: var(--palavra-chave); border-color: var(--palavra-chave); color: var(--fundo); }
 a.botao.principal:hover { background: var(--texto); border-color: var(--texto); color: var(--fundo); }
-.falta { border-style: dashed; color: var(--texto-suave); }
 .icone { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Editor */
