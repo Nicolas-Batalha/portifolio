@@ -19,10 +19,12 @@ const escreverMensagem = () => {
   const { tipo, extras, mensal, soma } = calcular();
   const { antes } = tipo.dataset;
   const nome = pedido.elements.nome.value.trim();
+  const negocio = pedido.elements.negocio.value.trim();
   const texto = pedido.elements.texto.value.trim();
   const linhas = [
     `Oi, Nicolas! ${nome ? `Aqui é ${nome}. ` : ''}Vi seu portfólio e quero fazer um projeto com você.`,
     '',
+    ...(negocio ? [`Negócio: ${negocio}`] : []),
     `Projeto: ${tipo.value} (${antes ? `de ${reais(Number(antes))} por ` : ''}${reais(preco(tipo))})`,
     ...extras.map((extra) => `Incluir: ${extra.value} (${reais(preco(extra))})`),
     `Total: ${reais(soma)}`,

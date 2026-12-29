@@ -7,7 +7,7 @@ document.querySelector('.grade').addEventListener('click', (e) => {
   const capa = e.target.closest('.capa');
   if (!capa) return;
   const { video: nome, link, acao } = capa.dataset;
-  const cartao = capa.parentElement;
+  const cartao = capa.closest('.projeto');
   janela.querySelector('h2').textContent = cartao.querySelector('h3').textContent;
   janela.querySelector('p').textContent = cartao.querySelector('p').textContent;
   const destino = document.createElement(link ? 'a' : 'span');
@@ -21,9 +21,3 @@ document.querySelector('.grade').addEventListener('click', (e) => {
 janela.querySelector('.fecha').addEventListener('click', () => janela.close());
 janela.addEventListener('click', (e) => { if (e.target === janela) janela.close(); });
 janela.addEventListener('close', () => { video.removeAttribute('src'); video.load(); });
-
-const giro = document.querySelector('.giro');
-const pausa = document.querySelector('.pausa');
-pausa.addEventListener('click', () => {
-  pausa.setAttribute('aria-pressed', giro.classList.toggle('parada'));
-});

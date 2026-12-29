@@ -3,12 +3,12 @@
 Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no computador, abra o `index.html`.
 
 - `index.html`: todo o conteúdo
-- `css/estilo.css`: visual (cores no `:root`; letras Asap, Inconsolata e Maven Pro)
-- `js/projetos.js`: janela do vídeo e pausa do giro
+- `css/estilo.css`: visual (cores no `:root`; letra Gabarito)
+- `js/amostra.js`: site de exemplo do topo (nomes, frases e serviços de cada ramo)
+- `js/projetos.js`: janela do vídeo
 - `js/orcamento.js`: soma o orçamento e escreve a mensagem do WhatsApp
-- `js/rolagem.js`: movimento dos traços do fundo (usa o GSAP, em `js/vendor/`)
 
-As telas que giram na abertura ficam em `assets/telas/` (800 × 500). Os ícones são do Phosphor e do Simple Icons.
+Sobraram da versão anterior e não são mais usados: `assets/telas/`, `assets/icones/`, `js/rolagem.js` e `js/vendor/`. Os ícones são do Phosphor e do Simple Icons.
 
 ## Ligar o WhatsApp
 
@@ -22,6 +22,6 @@ No `index.html`, na seção `#orcamento`, cada opção tem o valor em dois lugar
 
 1. Salve uma imagem de 918 × 468 em `assets/projetos/nome.webp`.
 2. Salve um vídeo curto em `assets/videos/nome.mp4` (1120 × 700).
-3. Copie um `<li class="projeto">` e troque a imagem, o `data-video`, o `data-link`, o `data-acao`, o nome e o texto.
+3. Copie um `<li class="projeto">` (com `medio` ou `maior` na classe, ele aparece maior) e troque a imagem, o `data-video`, o `data-link`, o `data-acao`, o nome e o texto.
 
 Os vídeos do Mercado Pro Clubs, do Painel de Gestão, do Mãos na Escola, do Juntinhos e do Planejet usam dados de exemplo.
