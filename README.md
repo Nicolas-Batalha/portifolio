@@ -4,9 +4,11 @@ Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no comput
 
 - `index.html`: todo o conteúdo
 - `css/estilo.css`: visual (cores no `:root`; letras Exo e Orbitron)
-- `js/projetos.js`: fila de projetos, janela do vídeo e menu do celular
+- `js/projetos.js`: fila de projetos, janela do vídeo, menu do celular e pausa do giro
 - `js/contato.js`: formulário que abre o WhatsApp
-- `js/rolagem.js`: linhas atrás dos projetos (usa o GSAP, em `js/vendor/`)
+- `js/rolagem.js`: movimento do código no fundo (usa o GSAP, em `js/vendor/`)
+
+As telas que giram na abertura ficam em `assets/hero/` (600 × 1298), e o fundo é `assets/hero/codigo.webp`.
 
 ## Ligar o WhatsApp
 

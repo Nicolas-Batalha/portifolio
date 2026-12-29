@@ -36,3 +36,10 @@ janela.addEventListener('close', () => { video.removeAttribute('src'); video.loa
 
 const menu = document.querySelector('#menu-celular');
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.hidePopover(); });
+
+const cena = document.querySelector('.cena');
+const pausa = document.querySelector('.pausa');
+pausa.addEventListener('click', () => {
+  const parada = cena.classList.toggle('parada');
+  pausa.setAttribute('aria-pressed', parada);
+});
