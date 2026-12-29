@@ -3,21 +3,25 @@
 Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no computador, abra o `index.html`.
 
 - `index.html`: todo o conteúdo
-- `css/estilo.css`: visual (cores no `:root`; letras Exo e Orbitron)
-- `js/projetos.js`: fila de projetos, janela do vídeo, menu do celular e pausa do giro
-- `js/contato.js`: formulário que abre o WhatsApp
-- `js/rolagem.js`: movimento do código no fundo (usa o GSAP, em `js/vendor/`)
+- `css/estilo.css`: visual (cores no `:root`; letras Asap, Inconsolata e Maven Pro)
+- `js/projetos.js`: janela do vídeo e pausa do giro
+- `js/orcamento.js`: soma o orçamento e escreve a mensagem do WhatsApp
+- `js/rolagem.js`: movimento dos traços do fundo (usa o GSAP, em `js/vendor/`)
 
-As telas que giram na abertura ficam em `assets/hero/` (600 × 1298), e o fundo é `assets/hero/codigo.webp`.
+As telas que giram na abertura ficam em `assets/telas/` (800 × 500). Os ícones são do Phosphor e do Simple Icons.
 
 ## Ligar o WhatsApp
 
-No `index.html`, ponha o número com 55 e DDD em `data-whatsapp` do formulário `#pedido`. Ele aparece sozinho.
+No `index.html`, ponha o número com 55 e DDD em `data-whatsapp`, no `<body>`. Sem número, o botão abre o WhatsApp para a pessoa escolher o contato.
+
+## Mudar os preços
+
+No `index.html`, na seção `#orcamento`, cada opção tem o valor em dois lugares: em `data-preco` (usado na conta) e no `<b>` (mostrado na tela). Troque os dois.
 
 ## Adicionar um projeto
 
-1. Salve uma imagem quadrada de 720 × 720 em `assets/projetos/nome.webp`.
+1. Salve uma imagem de 918 × 468 em `assets/projetos/nome.webp`.
 2. Salve um vídeo curto em `assets/videos/nome.mp4` (1120 × 700).
-3. Copie um `<li class="projeto">` e troque a imagem, o `data-video`, o nome, o texto e o link.
+3. Copie um `<li class="projeto">` e troque a imagem, o `data-video`, o `data-link`, o `data-acao`, o nome e o texto.
 
 Os vídeos do Painel de Gestão, do Mãos na Escola, do Juntinhos e do Planejet usam dados de exemplo.
