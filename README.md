@@ -8,7 +8,7 @@ Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no comput
 - `js/projetos.js`: janela do vídeo
 - `js/divisao.js`: a conta do Juntinhos que funciona na seção `#por-dentro`
 - `robots.txt` e `sitemap.xml`: ajudam o Google a encontrar a página
-- `js/rolagem.js`: o código que vira site (`#codigo`), portas que sobem nos projetos e o site que se monta nos passos (usa o GSAP, em `js/vendor/`)
+- `js/rolagem.js`: o código que vira site (`#codigo`, toca sozinho; o café é inventado e a foto é gratuita, do Unsplash: `photo-1495474472287-4d71bcdd2085`), portas que sobem nos projetos e o site que se monta nos passos (usa o GSAP, em `js/vendor/`)
 - `clinica/`: site de demonstração da clínica fictícia Dente de Leão (usa o GSAP de `js/vendor/`; o WhatsApp do autor fica em `data-autor`)
   - visual inspirado na segunda referência enviada (modelo de clínica em azul, com círculo no topo e galeria); a versão anterior, em mosaico, está no commit `585c74a`; a versão com foto no topo e bolhas, no commit `4942d6a`; o dente girando na rolagem, no commit `e5accd8`; com objetos 3D na página toda, no commit `7c19a28`
   - identidade: títulos em Unbounded, textos em Onest, logo do dente com a flor; resumo em `clinica/marca.html`

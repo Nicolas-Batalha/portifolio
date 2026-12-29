@@ -44,69 +44,64 @@ if (window.gsap && window.ScrollTrigger) {
     };
   });
 
-  // código: cada linha terminada muda a página ao lado
-  mm.add('(prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 961px), (prefers-reduced-motion: no-preference) and (min-height: 700px)', () => {
-    const secao = document.querySelector('.montagem');
-    const pagina = secao.querySelector('.pagina');
-    const navegador = secao.querySelector('.navegador');
-    const etapas = [...secao.querySelectorAll('.etapas li')];
-    const abas = [...secao.querySelectorAll('.abas span')];
-    const folhas = [...secao.querySelectorAll('.folha')].map((el) => ({
-      el,
-      linhas: [...el.querySelectorAll('.l')].map((l) => ({ l, tamanho: l.textContent.length })),
-    }));
-    const parte = (nome) => secao.querySelector(`.pg-${nome}`);
-    const mostra = (el) => (pronta) => el.classList.toggle('falta', !pronta);
-    const estilo = (classe) => (pronta) => pagina.classList.toggle(classe, pronta);
-    // [folha, linha, o que acontece quando ela termina]
-    const efeitos = [
-      [0, 0, mostra(parte('marca'))],
-      [0, 2, mostra(parte('nome'))],
-      [0, 4, mostra(parte('texto'))],
-      [0, 5, mostra(parte('botao'))],
-      [0, 6, mostra(secao.querySelector('.pg img'))],
-      [1, 0, estilo('e-cor')],
-      [1, 1, estilo('e-foto')],
-      [1, 2, estilo('e-marca')],
-      [1, 3, estilo('e-nome')],
-      [1, 5, estilo('e-botao')],
-      [2, 1, estilo('e-cel1')],
-      [2, 2, estilo('e-cel2')],
-      [3, 3, (pronta) => navegador.classList.toggle('publicado', pronta)],
-    ];
-
-    secao.classList.add('viva');
-    pagina.classList.remove('feita');
-
-    const desenhar = (p) => {
-      const etapa = Math.min(3, Math.floor(p * 4));
-      [etapas, abas, folhas.map((f) => f.el)].forEach((lista) => lista.forEach((el, i) => el.classList.toggle('ativa', i === etapa)));
-      navegador.classList.toggle('estreito', etapa === 2);
-      const prontas = folhas.map(({ linhas }, i) => {
-        // escreve em 75% da etapa e deixa o resto para olhar o resultado
-        let letras = gsap.utils.clamp(0, 1, (p * 4 - i) / 0.75) * linhas.reduce((s, x) => s + x.tamanho, 0);
-        return linhas.map(({ l, tamanho }) => {
-          const n = gsap.utils.clamp(0, tamanho, Math.floor(letras));
-          letras -= tamanho;
-          l.style.setProperty('--n', n);
-          return n === tamanho;
-        });
+  // código que vira site: toca sozinho enquanto está na tela
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const cena = document.querySelector('.cena');
+    const pausa = document.querySelector('.pausa');
+    const folhas = [...cena.querySelectorAll('.folha')].map((folha) => {
+      const linhas = [...folha.querySelectorAll('.l')].map((l) => ({ l, tamanho: l.textContent.length }));
+      return { linhas, letras: linhas.reduce((soma, { tamanho }) => soma + tamanho, 0) };
+    });
+    const escrever = (p) => folhas.forEach(({ linhas, letras }) => {
+      let faltam = Math.floor(p * letras);
+      linhas.forEach(({ l, tamanho }) => {
+        l.style.setProperty('--n', gsap.utils.clamp(0, tamanho, faltam));
+        l.classList.toggle('agora', p < 1 && faltam >= 0 && faltam < tamanho);
+        faltam -= tamanho;
       });
-      efeitos.forEach(([folha, linha, aplica]) => aplica(prontas[folha][linha]));
-    };
-
-    const passo = { p: 0 };
-    desenhar(0);
-    gsap.to(passo, {
-      p: 1, ease: 'none', onUpdate: () => desenhar(passo.p),
-      scrollTrigger: { trigger: secao, start: 'top top', end: 'bottom bottom', scrub: 0.5 },
     });
 
+    cena.classList.add('toca');
+    pausa.hidden = false;
+    escrever(0);
+
+    const texto = { p: 0 };
+    const filme = gsap.timeline({ paused: true, repeat: -1 })
+      .to(texto, { p: 1, duration: 5.5, ease: 'none', onUpdate: () => escrever(texto.p) }, 0.3)
+      .set('.fio', { opacity: 1 }, 6.4)
+      .fromTo(cena, { '--abre': 0 }, { '--abre': 100, duration: 1.3, ease: 'power3.inOut' }, 6.4)
+      .to('.fio', { opacity: 0, duration: 0.2 }, 7.6)
+      .to('.pronto', { opacity: 0, duration: 0.4 }, 12.4)
+      .to('.codigos .folha', { opacity: 0, duration: 0.2 }, 12.2);
+
+    let naTela = false;
+    let parado = false;
+    const tocar = () => filme.paused(parado || !naTela);
+    ScrollTrigger.create({
+      trigger: cena,
+      start: 'top 75%',
+      end: 'bottom 15%',
+      onToggle: ({ isActive }) => { naTela = isActive; tocar(); },
+    });
+    const mostrarBotao = () => {
+      pausa.classList.toggle('parada', parado);
+      pausa.querySelector('span').textContent = parado ? 'Continuar' : 'Pausar';
+    };
+    const alternar = () => {
+      parado = !parado;
+      mostrarBotao();
+      tocar();
+    };
+    pausa.addEventListener('click', alternar);
+
     return () => {
-      secao.classList.remove('viva');
-      navegador.classList.remove('estreito');
-      pagina.className = 'pagina feita';
-      secao.querySelectorAll('.falta').forEach((el) => el.classList.remove('falta'));
+      pausa.removeEventListener('click', alternar);
+      parado = false;
+      mostrarBotao();
+      pausa.hidden = true;
+      cena.classList.remove('toca');
+      cena.style.removeProperty('--abre');
+      cena.querySelectorAll('.agora').forEach((l) => l.classList.remove('agora'));
     };
   });
 
