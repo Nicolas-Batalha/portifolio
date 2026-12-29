@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dente de Leão Odontologia | Projeto de demonstração</title>
+  <meta name="description" content="Site de demonstração de uma clínica odontológica fictícia, criado por Nicolas Batalha.">
+  <!-- clínica fictícia: fica fora do Google -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fff9fd">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=Unbounded:wght@400..700&display=swap">
+  <!-- "../clinica/" funciona com e sem a barra no fim do endereço -->
+  <link rel="icon" href="../clinica/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../clinica/estilo.css">
+  <script src="../js/vendor/gsap.min.js" defer></script>
+  <script src="../js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../clinica/clinica.js" defer></script>
+</head>
+<!-- data-autor: WhatsApp de quem fez o site. Num site real, os pedidos iriam para o número da clínica. -->
+<body data-autor="5521982265536">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <p class="demo">Projeto de demonstração: esta clínica não existe. <a data-falar href="https://wa.me/5521982265536">Quero um site assim</a></p>
+
+  <svg class="oculto" aria-hidden="true"><defs><clipPath id="td"><path d="M200 60C160 34 120 10 80 14 30 20 4 70 8 130c4 62 30 96 42 158 12 60 10 142 52 146 46 4 34-132 98-132s52 136 98 132c42-4 40-86 52-146 12-62 38-96 42-158 4-60-22-110-72-116-40-4-80 20-120 46Z"/></clipPath><clipPath id="cb"><circle cx="318" cy="62" r="70"/></clipPath><mask id="mb" maskUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="490"><path d="M-20-20H420V470H-20Z" fill="#fff"/><circle cx="318" cy="62" r="84"/></mask></defs></svg>
+  <header>
+    <a class="marca" href="#conteudo"><svg viewBox="0 0 400 450" aria-hidden="true"><path d="M200 60C160 34 120 10 80 14 30 20 4 70 8 130c4 62 30 96 42 158 12 60 10 142 52 146 46 4 34-132 98-132s52 136 98 132c42-4 40-86 52-146 12-62 38-96 42-158 4-60-22-110-72-116-40-4-80 20-120 46Z" fill="#2f6fd6"/><g fill="#fff"><path d="M200 178C184 150 184 112 200 90 216 112 216 150 200 178Z" transform="rotate(0 200 178)"/><path d="M200 178C184 150 184 112 200 90 216 112 216 150 200 178Z" transform="rotate(45 200 178)"/><path d="M200 178C184 150 184 112 200 90 216 112 216 150 200 178Z" transform="rotate(90 200 178)"/><path d="M200 178C184 150 184 112 200 90 216 112 216 150 200 178Z" transform="rotate(135 200 178)"/><path d="M200 178C184 150 184 112 200 90 216 112 216 150 200 178Z" transform="rotate(180 200 178)"/><path d="M200 178C184 150 184 112 200 90 216 112 216 150 200 178Z" transform="rotate(225 200 178)"/><path d="M200 178C184 150 184 112 200 90 216 112 216 150 200 178Z" transform="rotate(270 200 178)"/><path d="M200 178C184 150 184 112 200 90 216 112 216 150 200 178Z" transform="rotate(315 200 178)"/></g><circle cx="200" cy="178" r="25" fill="#ffc526"/></svg>Dente de Leão</a>
+    <nav aria-label="Principal"><a href="#tratamentos">Tratamentos</a><a href="#primeira">Primeira consulta</a><a href="#clinica">A clínica</a><a href="#duvidas">Dúvidas</a></nav>
+    <a class="botao" href="#marcar">Marcar<span>&nbsp;consulta</span></a>
+    <details class="menu"><summary aria-label="Menu"><i></i></summary><nav aria-label="Menu"><a href="#tratamentos">Tratamentos</a><a href="#primeira">Primeira consulta</a><a href="#clinica">A clínica</a><a href="#duvidas">Dúvidas</a><a href="#marcar">Marcar consulta</a></nav></details>
+  </header>
+
+  <main id="conteudo" class="abertura">
+    <div class="chamada">
+      <h1>Faz tempo que você não vai ao dentista? <span>Tudo bem.</span></h1>
+      <p>Aqui a primeira consulta começa com uma conversa, e nenhum tratamento é feito sem você entender e concordar.</p>
+      <div class="acoes"><a class="botao" href="#marcar">Marcar consulta</a><a class="simples" href="#incomodo">Contar o que incomoda</a></div>
+    </div>
+    <div class="palco">
+      <video class="filme" autoplay muted loop playsinline preload="auto" width="1000" height="1000" poster="../clinica/3d/topo.webp" aria-label="Dente em 3D girando na frente de uma flor dente-de-leão, com sementes voando"><source src="../clinica/3d/topo.mp4" type="video/mp4"></video>
+      <button class="pausa" type="button" aria-label="Pausar o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="t" d="M9 6l9 6-9 6Z"/></svg></button>
+    </div>
+  </main>
+
+  <ul class="faixa">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.6 7-12a7 7 0 0 0-14 0c0 5.400 7 12 7 12Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><div><b>Endereço</b>Rua de Exemplo, 100, sala 2<br>Centro, Nova Iguaçu</div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><div><b>Horário</b>Segunda a sexta, 8h às 19h<br>Sábado, 8h às 13h</div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8.500 8.500 0 1 1 8.500 19Z"/></svg><div><b>WhatsApp</b><a href="#marcar">Monte sua mensagem</a><br>A recepção confirma o horário</div></li>
+  </ul>
+
+  <section class="tratamentos" id="tratamentos">
+    <h2>Nossos tratamentos</h2>
+    <dl>
+      <div class="principal"><svg class="desenho" data-desenho="limpeza" viewBox="0 0 400 400" aria-hidden="true"><g transform="translate(66 128) scale(.6)"><g clip-path="url(#td)"><g data-a="enche" data-o="1"><path d="M0 0H400V450H0Z" fill="#dcedfd"/><path d="M285-10H420V480H255c60-130 80-330 30-490Z" fill="#b3d5f6"/></g></g><path data-a="risca" data-o="0" pathLength="1" d="M200 60C160 34 120 10 80 14 30 20 4 70 8 130c4 62 30 96 42 158 12 60 10 142 52 146 46 4 34-132 98-132s52 136 98 132c42-4 40-86 52-146 12-62 38-96 42-158 4-60-22-110-72-116-40-4-80 20-120 46Z" fill="none" stroke="#2f6fd6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path data-a="risca" data-o="2" pathLength="1" d="M56 118c2-32 12-48 32-54" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g><g data-a="dir" data-o="3"><g transform="rotate(-9 200 90)"><g transform="translate(92 88)"><rect x="0" y="0" width="17" height="38" rx="5" fill="#50c9ea" stroke="#2f6fd6" stroke-width="4"/><rect x="21" y="0" width="17" height="38" rx="5" fill="#fff" stroke="#2f6fd6" stroke-width="4"/><rect x="42" y="0" width="17" height="38" rx="5" fill="#fff" stroke="#2f6fd6" stroke-width="4"/><rect x="63" y="0" width="17" height="38" rx="5" fill="#fff" stroke="#2f6fd6" stroke-width="4"/><rect x="84" y="0" width="17" height="38" rx="5" fill="#fff" stroke="#2f6fd6" stroke-width="4"/><rect x="105" y="0" width="17" height="38" rx="5" fill="#50c9ea" stroke="#2f6fd6" stroke-width="4"/></g><path d="M96 58h122c14 0 20 6 34 8l126 6c22 2 22 34 0 36l-126-4c-14 0-20-10-34-10H96c-20 0-20-36 0-36Z" fill="#2f6fd6"/><path d="M296 70l46 2v35l-46-2Z" fill="#50c9ea"/></g></g><g data-a="cresce" data-o="4"><circle cx="104" cy="150" r="20" fill="#fff" stroke="#2f6fd6" stroke-width="4"/></g><g data-a="cresce" data-o="4.4"><circle cx="140" cy="166" r="14" fill="#dcedfd" stroke="#2f6fd6" stroke-width="4"/></g><g data-a="cresce" data-o="4.8"><circle cx="74" cy="178" r="11" fill="#fff" stroke="#2f6fd6" stroke-width="4"/></g><g data-a="cresce" data-o="5.2"><path d="M346 166Q350.8 191.2 376 196Q350.8 200.8 346 226Q341.2 200.8 316 196Q341.2 191.2 346 166Z" fill="#ffc526"/></g><g data-a="cresce" data-o="5.6"><path d="M40 242Q43.2 258.8 60 262Q43.2 265.2 40 282Q36.8 265.2 20 262Q36.8 258.8 40 242Z" fill="#50c9ea"/></g></svg><dt>Limpeza e prevenção</dt><dd>Remoção de placa e tártaro, com orientação para cuidar em casa. Se faz tempo que você não vai, comece por aqui.</dd></div>
+      <div><svg class="desenho" data-desenho="restauracao" viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(28 19) scale(.36)" mask="url(#mb)"><g clip-path="url(#td)"><g data-a="enche" data-o="1"><path d="M0 0H400V450H0Z" fill="#dcedfd"/><path d="M285-10H420V480H255c60-130 80-330 30-490Z" fill="#b3d5f6"/></g></g><path data-a="risca" data-o="0" pathLength="1" d="M200 60C160 34 120 10 80 14 30 20 4 70 8 130c4 62 30 96 42 158 12 60 10 142 52 146 46 4 34-132 98-132s52 136 98 132c42-4 40-86 52-146 12-62 38-96 42-158 4-60-22-110-72-116-40-4-80 20-120 46Z" fill="none" stroke="#2f6fd6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path data-a="risca" data-o="2" pathLength="1" d="M56 118c2-32 12-48 32-54" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(28 19) scale(.36)"><path data-a="risca" data-o="3" pathLength="1" d="M243 32A72 72 0 0 0 384 118" fill="none" stroke="#50c9ea" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g><g data-a="encaixa" data-o="4"><g transform="translate(28 19) scale(.36)"><g clip-path="url(#cb)"><g clip-path="url(#td)"><path d="M0 0H400V450H0Z" fill="#dcedfd"/><path d="M330-10H420V200H330Z" fill="#b3d5f6"/></g><path d="M200 60C160 34 120 10 80 14 30 20 4 70 8 130c4 62 30 96 42 158 12 60 10 142 52 146 46 4 34-132 98-132s52 136 98 132c42-4 40-86 52-146 12-62 38-96 42-158 4-60-22-110-72-116-40-4-80 20-120 46Z" fill="none" stroke="#2f6fd6" stroke-width="14"/></g></g></g></svg><dt>Restauração e canal</dt><dd>Conserto do dente com cárie ou quebrado, na cor do seu dente, e tratamento por dentro quando precisa.</dd></div>
+      <div><svg class="desenho" data-desenho="aparelho" viewBox="0 0 200 200" aria-hidden="true"><g data-a="sobe" data-o="0.0"><rect x="13" y="62" width="54" height="76" rx="21" fill="#dcedfd" stroke="#2f6fd6" stroke-width="5"/></g><g data-a="sobe" data-o="0.5"><rect x="73" y="58" width="54" height="84" rx="21" fill="#dcedfd" stroke="#2f6fd6" stroke-width="5"/></g><g data-a="sobe" data-o="1.0"><rect x="133" y="62" width="54" height="76" rx="21" fill="#dcedfd" stroke="#2f6fd6" stroke-width="5"/></g><path data-a="risca" data-o="2.4" pathLength="1" d="M4 96Q100 112 196 96" fill="none" stroke="#17306b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g data-a="cresce" data-o="3.0"><rect x="30" y="90" width="20" height="20" rx="5" fill="#2f6fd6"/></g><g data-a="cresce" data-o="3.4"><rect x="90" y="94" width="20" height="20" rx="5" fill="#2f6fd6"/></g><g data-a="cresce" data-o="3.8"><rect x="150" y="90" width="20" height="20" rx="5" fill="#2f6fd6"/></g></svg><dt>Aparelho e alinhadores</dt><dd>Para corrigir a posição dos dentes, em qualquer idade.</dd></div>
+      <div><svg class="desenho" data-desenho="implante" viewBox="0 0 200 200" aria-hidden="true"><g data-a="sobe" data-o="0"><path d="M76 122h48l-9 58c-3 12-27 12-30 0Z" fill="#2f6fd6"/></g><path data-a="risca" data-o="1" pathLength="1" d="M76 138l46-8M79 156l42-8M82 173l36-7" fill="none" stroke="#50c9ea" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g data-a="cresce" data-o="2"><rect x="80" y="104" width="40" height="18" rx="5" fill="#17306b"/></g><g data-a="desce" data-o="3"><path d="M100 26C84 16 58 14 50 34c-8 22 2 52 20 70h60c18-18 28-48 20-70-8-20-34-18-50-8Z" fill="#dcedfd" stroke="#2f6fd6" stroke-width="5" stroke-linejoin="round"/><path d="M62 50c1-9 5-14 12-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g></svg><dt>Implante e prótese</dt><dd>Opções para repor um ou mais dentes e voltar a mastigar bem.</dd></div>
+      <div><svg class="desenho" data-desenho="clareamento" viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(28 19) scale(.36)"><g clip-path="url(#td)"><g data-a="enche" data-o="1"><path d="M0 0H400V450H0Z" fill="#ffe3a0"/><path d="M285-10H420V480H255c60-130 80-330 30-490Z" fill="#ffd277"/></g><g data-a="enche" data-o="3"><path d="M0 0H400V450H0Z" fill="#fff"/><path d="M285-10H420V480H255c60-130 80-330 30-490Z" fill="#e4f1fe"/></g></g><path data-a="risca" data-o="0" pathLength="1" d="M200 60C160 34 120 10 80 14 30 20 4 70 8 130c4 62 30 96 42 158 12 60 10 142 52 146 46 4 34-132 98-132s52 136 98 132c42-4 40-86 52-146 12-62 38-96 42-158 4-60-22-110-72-116-40-4-80 20-120 46Z" fill="none" stroke="#2f6fd6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path data-a="risca" data-o="2" pathLength="1" d="M56 118c2-32 12-48 32-54" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g><g data-a="cresce" data-o="4"><path d="M172 8Q176.16 29.84 198 34Q176.16 38.16 172 60Q167.84 38.16 146 34Q167.84 29.84 172 8Z" fill="#ffc526"/></g><g data-a="cresce" data-o="4.5"><path d="M26 133Q28.72 147.28 43 150Q28.72 152.72 26 167Q23.28 152.72 9 150Q23.28 147.28 26 133Z" fill="#ffc526"/></g><g data-a="cresce" data-o="5"><path d="M182 108Q183.92 118.08 194 120Q183.92 121.92 182 132Q180.08 121.92 170 120Q180.08 118.08 182 108Z" fill="#50c9ea"/></g></svg><dt>Clareamento</dt><dd>Feito com acompanhamento, depois de conferir a saúde da boca.</dd></div>
+      <div><svg class="desenho" data-desenho="crianca" viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(24 28) scale(.38 .34)"><g clip-path="url(#td)"><g data-a="enche" data-o="1"><path d="M0 0H400V450H0Z" fill="#dcedfd"/><path d="M285-10H420V480H255c60-130 80-330 30-490Z" fill="#b3d5f6"/></g></g><path data-a="risca" data-o="0" pathLength="1" d="M200 60C160 34 120 10 80 14 30 20 4 70 8 130c4 62 30 96 42 158 12 60 10 142 52 146 46 4 34-132 98-132s52 136 98 132c42-4 40-86 52-146 12-62 38-96 42-158 4-60-22-110-72-116-40-4-80 20-120 46Z" fill="none" stroke="#2f6fd6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path data-a="risca" data-o="2" pathLength="1" d="M56 118c2-32 12-48 32-54" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g><g data-a="cresce" data-o="3"><ellipse cx="78" cy="84" rx="6" ry="8" fill="#17306b"/></g><g data-a="cresce" data-o="3.3"><ellipse cx="122" cy="84" rx="6" ry="8" fill="#17306b"/></g><path data-a="risca" data-o="4" pathLength="1" d="M86 101q14 14 28 0" fill="none" stroke="#17306b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g data-a="cresce" data-o="4.6"><ellipse cx="62" cy="99" rx="8" ry="5" fill="#ff9db0"/><ellipse cx="138" cy="99" rx="8" ry="5" fill="#ff9db0"/></g></svg><dt>Odontopediatria</dt><dd>Consulta para crianças, no ritmo delas.</dd></div>
+    </dl>
+  </section>
+
+  <section class="primeira" id="primeira">
+    <h2>Como é a primeira consulta</h2>
+    <ol>
+      <li><h3>A conversa</h3><p>Você conta o que sente, do que tem medo e o que já aconteceu em outras consultas. Sem bronca por ter demorado.</p></li>
+      <li><h3>O exame</h3><p>O dentista olha dentes e gengiva com calma e pede radiografia se precisar. Você acompanha tudo e pode pedir uma pausa.</p></li>
+      <li><h3>O plano</h3><p>Você sai com as etapas e os valores por escrito. Leva para casa, pensa e decide quando começar.</p></li>
+    </ol>
+  </section>
+
+  <section class="incomodo" id="incomodo">
+    <div class="escolha">
+      <div><h2>O que está incomodando?</h2>
+      <fieldset><legend class="oculto">Escolha uma opção</legend>
+        <label><input type="radio" name="queixa" value="dor" checked><span>Dor ou sensibilidade</span></label>
+        <label><input type="radio" name="queixa" value="gengiva"><span>Gengiva sangrando</span></label>
+        <label><input type="radio" name="queixa" value="falta"><span>Falta um dente</span></label>
+        <label><input type="radio" name="queixa" value="torto"><span>Dentes tortos</span></label>
+        <label><input type="radio" name="queixa" value="cor"><span>Quero clarear</span></label>
+        <label><input type="radio" name="queixa" value="filho"><span>É para o meu filho</span></label>
+        <label><input type="radio" name="queixa" value="nada"><span>Só quero ver se está tudo bem</span></label>
+      </fieldset></div>
+      <div class="resposta" aria-live="polite">
+        <div id="r-item"></div>
+        <template id="d-nada"><svg class="desenho" data-desenho="nada" viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(28 19) scale(.36)"><g clip-path="url(#td)"><g data-a="enche" data-o="1"><path d="M0 0H400V450H0Z" fill="#dcedfd"/><path d="M285-10H420V480H255c60-130 80-330 30-490Z" fill="#b3d5f6"/></g></g><path data-a="risca" data-o="0" pathLength="1" d="M200 60C160 34 120 10 80 14 30 20 4 70 8 130c4 62 30 96 42 158 12 60 10 142 52 146 46 4 34-132 98-132s52 136 98 132c42-4 40-86 52-146 12-62 38-96 42-158 4-60-22-110-72-116-40-4-80 20-120 46Z" fill="none" stroke="#2f6fd6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path data-a="risca" data-o="2" pathLength="1" d="M56 118c2-32 12-48 32-54" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g><g data-a="cresce" data-o="3"><circle cx="150" cy="140" r="32" fill="#50c9ea" stroke="#fff" stroke-width="6"/></g><path data-a="risca" data-o="4" pathLength="1" d="M136 141l10 10 19-21" fill="none" stroke="#17306b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></template>
+        <h3 id="r-titulo"></h3>
+        <p id="r-texto"></p>
+        <a class="botao" href="#marcar">Marcar uma avaliação</a>
+        <small>É só uma orientação. Quem confirma o que você tem é o dentista, no exame.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="dentista">
+    <figure><img src="../clinica/fotos/dentista.webp" width="900" height="772" loading="lazy" alt="Mulher sorrindo, de uniforme verde-água"><figcaption>Foto ilustrativa</figcaption></figure>
+    <div>
+      <h2>Quem vai cuidar de você</h2>
+      <p>Numa clínica de verdade, esta parte apresenta o dentista. Paciente com medo quer saber quem vai atender antes de marcar.</p>
+      <ul>
+        <li>Nome completo e número do CRO</li>
+        <li>Formação e especialidades</li>
+        <li>Uma frase dele, com as próprias palavras</li>
+        <li>Depoimentos reais, com a autorização de cada paciente</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="clinica" id="clinica">
+    <div class="sementes s2" aria-hidden="true"><svg style="left:8%;top:48%;width:58px" class="desenho" data-desenho="semente" viewBox="0 0 200 200" aria-hidden="true"><g data-a="cresce" data-o="0"><path d="M100 166c9 5 9 20 0 30-9-10-9-25 0-30Z" fill="#ffc526"/></g><path data-a="risca" data-o="1" pathLength="1" d="M100 168V92" fill="none" stroke="#2f6fd6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path data-a="risca" data-o="2" pathLength="1" d="M100 92Q67 67 24 76M100 92Q71 63 34 54M100 92Q79 59 51 36M100 92Q89 57 74 24M100 92Q100 56 100 20M100 92Q111 57 126 24M100 92Q121 59 149 36M100 92Q129 63 166 54M100 92Q133 67 176 76" fill="none" stroke="#2f6fd6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg style="left:40%;top:10%;width:84px" class="desenho" data-desenho="semente" viewBox="0 0 200 200" aria-hidden="true"><g data-a="cresce" data-o="0"><path d="M100 166c9 5 9 20 0 30-9-10-9-25 0-30Z" fill="#ffc526"/></g><path data-a="risca" data-o="1" pathLength="1" d="M100 168V92" fill="none" stroke="#2f6fd6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path data-a="risca" data-o="2" pathLength="1" d="M100 92Q67 67 24 76M100 92Q71 63 34 54M100 92Q79 59 51 36M100 92Q89 57 74 24M100 92Q100 56 100 20M100 92Q111 57 126 24M100 92Q121 59 149 36M100 92Q129 63 166 54M100 92Q133 67 176 76" fill="none" stroke="#2f6fd6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg style="left:74%;top:42%;width:48px" class="desenho" data-desenho="semente" viewBox="0 0 200 200" aria-hidden="true"><g data-a="cresce" data-o="0"><path d="M100 166c9 5 9 20 0 30-9-10-9-25 0-30Z" fill="#ffc526"/></g><path data-a="risca" data-o="1" pathLength="1" d="M100 168V92" fill="none" stroke="#2f6fd6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path data-a="risca" data-o="2" pathLength="1" d="M100 92Q67 67 24 76M100 92Q71 63 34 54M100 92Q79 59 51 36M100 92Q89 57 74 24M100 92Q100 56 100 20M100 92Q111 57 126 24M100 92Q121 59 149 36M100 92Q129 63 166 54M100 92Q133 67 176 76" fill="none" stroke="#2f6fd6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>Conheça a clínica</h2>
+    <ul class="galeria" tabindex="0" aria-label="Fotos da clínica"><li><img src="../clinica/fotos/clinica-1.webp" width="1160" height="800" loading="lazy" alt="Sala com cadeira azul-clara e janelas grandes"></li><li><img src="../clinica/fotos/clinica-2.webp" width="1160" height="800" loading="lazy" alt="Consultório com pia e armários brancos"></li><li><img src="../clinica/fotos/clinica-3.webp" width="1160" height="800" loading="lazy" alt="Cadeira azul ao lado dos equipamentos"></li><li><img src="../clinica/fotos/clinica-4.webp" width="1160" height="800" loading="lazy" alt="Sala ampla com janela para o jardim"></li><li><img src="../clinica/fotos/clinica-5.webp" width="1160" height="800" loading="lazy" alt="Duas cadeiras de atendimento lado a lado"></li></ul>
+    <div class="controles"><small>Fotos ilustrativas</small><button type="button" data-anda="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-anda="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </section>
+
+  <div class="fim">
+    <section class="duvidas" id="duvidas">
+      <h2>Perguntas frequentes</h2>
+      <details><summary>Tenho muito medo. Como funciona?</summary><p>Conte isso logo na mensagem. A primeira consulta pode ser só uma conversa, e você combina um sinal para parar quando quiser.</p></details>
+      <details><summary>Vai doer?</summary><p>Usamos anestesia nos procedimentos que precisam. Antes de cada etapa, o dentista explica o que você pode sentir.</p></details>
+      <details><summary>Vou sair com o orçamento?</summary><p>Sim. Depois do exame, você recebe o plano por escrito, com as etapas e os valores, e decide com calma.</p></details>
+      <details><summary>Atendem convênio?</summary><p>Mande o nome do seu convênio na mensagem, e a recepção confirma antes da consulta.</p></details>
+    </section>
+    <section class="marcar" id="marcar">
+      <div>
+        <h2>Marque pelo WhatsApp</h2>
+        <p class="aberto" id="aberto"></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><div><b>Segunda a sexta</b>8h às 19h</div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><div><b>Sábado</b>8h às 13h</div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.6 7-12a7 7 0 0 0-14 0c0 5.400 7 12 7 12Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><div><b>Endereço</b>Rua de Exemplo, 100, sala 2<br>Centro, Nova Iguaçu</div></li>
+        </ul>
+      </div>
+      <form id="pedido">
+      <svg class="desenho balao-2d" data-desenho="balao" viewBox="0 0 200 200" aria-hidden="true"><g data-a="cresce" data-o="0"><path d="M34 34h132c16 0 24 8 24 24v66c0 16-8 24-24 24H84l-38 32v-32H34c-16 0-24-8-24-24V58c0-16 8-24 24-24Z" fill="#50c9ea"/></g><g data-a="cresce" data-o="1"><circle cx="60" cy="91" r="11" fill="#fff"/></g><g data-a="cresce" data-o="2"><circle cx="100" cy="91" r="11" fill="#fff"/></g><g data-a="cresce" data-o="3"><circle cx="140" cy="91" r="11" fill="#fff"/></g></svg>
+      <h3>Responda três coisas e a mensagem sai pronta</h3>
+      <label>Seu nome<input name="nome" autocomplete="name" required></label>
+      <label>Motivo da consulta<select name="motivo"><option value="dor">Dor ou sensibilidade</option><option value="gengiva">Gengiva sangrando</option><option value="falta">Falta um dente</option><option value="torto">Dentes tortos</option><option value="cor">Quero clarear</option><option value="filho">É para o meu filho</option><option value="nada">Só quero ver se está tudo bem</option></select></label>
+      <fieldset><legend>Melhor horário</legend>
+        <label><input type="radio" name="hora" value="de manhã" checked><span>De manhã</span></label>
+        <label><input type="radio" name="hora" value="à tarde"><span>À tarde</span></label>
+        <label><input type="radio" name="hora" value="no sábado"><span>No sábado</span></label>
+      </fieldset>
+      <label class="medo"><input type="checkbox" name="medo">Tenho medo de dentista, quero ir com calma</label>
+      <button class="botao">Ver minha mensagem</button>
+    </form>
+    </section>
+  </div>
+
+  <figure class="mapa">
+    <svg viewBox="0 0 1400 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa ilustrativo com a clínica marcada no centro">
+      <rect width="1400" height="360" fill="#e8edf4"/><path d="M-20 60C200 10 380 90 620 30S1100 40 1420-10V-40H-20Z" fill="#b9dcf3"/><path d="M120 200h190v110H150ZM980 90l170-20 30 90-180 24Z" fill="#c9e8cf"/>
+      <g class="ruas" fill="none" stroke="#fff" stroke-width="9"><path pathLength="1" d="M60 90V360M210 80V360M340 90L360 360M480 70L500 360M600 50V360M820 40L800 360M930 60V360M1060 50L1080 360M1210 40V360M1330 20V360M0 130L1400 90M0 260L1400 290M0 330L1400 345M430 160H1400"/></g>
+      <g class="ruas" fill="none" stroke="#ffe2a6" stroke-width="18"><path pathLength="1" d="M-10 215C300 190 520 240 760 200S1200 220 1420 190M690-10C720 120 700 240 740 370"/></g>
+      <g class="pino" transform="translate(712 206)"><path d="M0 0C-8-26-34-40-34-70a34 34 0 0 1 68 0C34-40 8-26 0 0Z" fill="#17306b"/><circle cy="-70" r="13" fill="#fff"/></g>
+    </svg>
+    <figcaption>Mapa ilustrativo</figcaption>
+  </figure>
+
+  <footer>
+    <p>Dente de Leão Odontologia. Responsável técnico: nome e CRO do dentista aparecem aqui.</p>
+    <p>Clínica fictícia. Site e <a href="../clinica/marca.html">identidade visual</a> por <a href="../index.html">Nicolas Batalha</a>.</p>
+  </footer>
+
+  <dialog id="janela" aria-labelledby="j-titulo">
+    <h2 id="j-titulo">Sua mensagem está pronta</h2>
+    <p class="balao" id="mensagem"></p>
+    <p>Como este é um site de demonstração, nada foi enviado. Numa clínica de verdade, essa mensagem abriria no WhatsApp da recepção.</p>
+    <div class="acoes"><a class="botao" data-falar href="https://wa.me/5521982265536">Quero um site assim</a><button class="simples" type="button" id="fechar">Voltar ao site</button></div>
+  </dialog>
+</body>
+</html>
