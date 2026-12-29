@@ -24,4 +24,8 @@ No `index.html`, na seção `#orcamento`, cada opção tem o valor em dois lugar
 2. Salve um vídeo curto em `assets/videos/nome.mp4` (1120 × 700).
 3. Copie um `<li class="projeto">` (com `medio` ou `maior` na classe, ele aparece maior) e troque a imagem, o `data-video`, o `data-link`, o `data-acao`, o nome e o texto.
 
-Os vídeos do Mercado Pro Clubs, do Painel de Gestão, do Mãos na Escola, do Juntinhos e do Planejet usam dados de exemplo.
+Para marcar um projeto como em construção, ponha `<span class="obra">Em construção</span>` depois do `<h3>`.
+
+O Convitô, o Ofertas que Valem e o Planejet saíram da página, mas as imagens e os vídeos continuam em `assets/`.
+
+Os vídeos do Mercado Pro Clubs, do Painel de Gestão, do Mãos na Escola e do Juntinhos usam dados de exemplo.
