@@ -5,7 +5,6 @@ Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no comput
 - `index.html`: todo o conteúdo
 - `css/estilo.css`: visual (cores no `:root`; letras Martian Mono nos títulos, Geist no texto e Inconsolata nos códigos)
 - `js/amostra.js`: site de exemplo do topo (nomes, frases e serviços de cada ramo)
-- `js/letreiro.js`: o letreiro de LED do topo, que mostra o nome digitado
 - `js/projetos.js`: janela do vídeo
 - `js/divisao.js`: a conta do Juntinhos que funciona na seção `#por-dentro`
 - `robots.txt` e `sitemap.xml`: ajudam o Google a encontrar a página
