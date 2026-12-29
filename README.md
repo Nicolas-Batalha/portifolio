@@ -3,8 +3,9 @@
 Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no computador, abra o `index.html`.
 
 - `index.html`: todo o conteúdo
-- `css/estilo.css`: visual (cores no `:root`; letra Gabarito, e Inconsolata nos códigos)
+- `css/estilo.css`: visual (cores no `:root`; letras Martian Mono nos títulos, Geist no texto e Inconsolata nos códigos)
 - `js/amostra.js`: site de exemplo do topo (nomes, frases e serviços de cada ramo)
+- `js/letreiro.js`: o letreiro de LED do topo, que mostra o nome digitado
 - `js/projetos.js`: janela do vídeo
 - `js/divisao.js`: a conta do Juntinhos que funciona na seção `#por-dentro`
 - `robots.txt` e `sitemap.xml`: ajudam o Google a encontrar a página
@@ -25,7 +26,7 @@ No `index.html`, ponha o número com 55 e DDD em `data-whatsapp`, no `<body>`. S
 
 ## Mudar os preços
 
-No `index.html`, na seção `#orcamento`, cada opção tem o valor em dois lugares: em `data-preco` (usado na conta) e no `<b>` (mostrado na tela). Troque os dois. O preço antigo, riscado, fica em `data-antes` e no `<s>`; para tirar a promoção, apague os dois. Os preços também aparecem na primeira pergunta de `#duvidas` e no bloco `application/ld+json`, no `<head>`, que o Google lê: mude lá também.
+No `index.html`, na seção `#orcamento`, cada opção tem o valor em dois lugares: em `data-preco` (usado na conta) e no `<b>` (mostrado na tela). Troque os dois. O preço antigo, riscado, fica em `data-antes` e no `<s>`; para tirar a promoção, apague os dois. Com `data-minimo`, o valor aparece como "a partir de". Os preços também aparecem na primeira pergunta de `#duvidas` e no bloco `application/ld+json`, no `<head>`, que o Google lê: mude lá também.
 
 ## Trocar de endereço
 

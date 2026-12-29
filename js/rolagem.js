@@ -47,7 +47,7 @@ if (window.gsap && window.ScrollTrigger) {
   // código que vira site: toca sozinho enquanto está na tela
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const cena = document.querySelector('.cena');
-    const pausa = document.querySelector('.pausa');
+    const pausa = document.querySelector('.montagem .pausa');
     const folhas = [...cena.querySelectorAll('.folha')].map((folha) => {
       const linhas = [...folha.querySelectorAll('.l')].map((l) => ({ l, tamanho: l.textContent.length }));
       return { linhas, letras: linhas.reduce((soma, { tamanho }) => soma + tamanho, 0) };

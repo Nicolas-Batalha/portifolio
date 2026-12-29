@@ -2,6 +2,7 @@
 const numero = document.body.dataset.whatsapp;
 const pedido = document.querySelector('#pedido');
 const total = document.querySelector('#total');
+const rotulo = document.querySelector('#rotulo-total');
 const porMes = document.querySelector('#por-mes');
 const previa = document.querySelector('#previa');
 
@@ -17,7 +18,8 @@ const calcular = () => {
 
 const escreverMensagem = () => {
   const { tipo, extras, mensal, soma } = calcular();
-  const { antes } = tipo.dataset;
+  const { antes, minimo } = tipo.dataset;
+  const partir = minimo === undefined ? '' : 'a partir de ';
   const nome = pedido.elements.nome.value.trim();
   const negocio = pedido.elements.negocio.value.trim();
   const texto = pedido.elements.texto.value.trim();
@@ -25,9 +27,9 @@ const escreverMensagem = () => {
     `Oi, Nicolas! ${nome ? `Aqui é ${nome}. ` : ''}Vi seu portfólio e quero fazer um projeto com você.`,
     '',
     ...(negocio ? [`Negócio: ${negocio}`] : []),
-    `Projeto: ${tipo.value} (${antes ? `de ${reais(Number(antes))} por ` : ''}${reais(preco(tipo))})`,
+    `Projeto: ${tipo.value} (${antes ? `de ${reais(Number(antes))} por ` : partir}${reais(preco(tipo))})`,
     ...extras.map((extra) => `Incluir: ${extra.value} (${reais(preco(extra))})`),
-    `Total: ${reais(soma)}`,
+    `Total: ${partir}${reais(soma)}`,
   ];
   if (mensal) linhas.push(`Manutenção: ${reais(preco(mensal))} por mês`);
   if (texto) linhas.push('', `Sobre o projeto: ${texto}`);
@@ -36,7 +38,8 @@ const escreverMensagem = () => {
 };
 
 const atualizar = () => {
-  const { mensal, soma } = calcular();
+  const { tipo, mensal, soma } = calcular();
+  rotulo.textContent = tipo.dataset.minimo === undefined ? 'Total' : 'A partir de';
   total.textContent = reais(soma);
   porMes.textContent = mensal ? `mais ${reais(preco(mensal))} por mês` : '';
   previa.textContent = escreverMensagem();
