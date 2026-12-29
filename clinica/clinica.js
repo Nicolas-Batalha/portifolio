@@ -7,7 +7,11 @@ const respostas = {
   filho: ['No ritmo da criança', 'A primeira visita é para conhecer a sala, a cadeira e o dentista. Se ela quiser só olhar nesse dia, já valeu.'],
   nada: ['Ótimo motivo para vir', 'Uma revisão encontra problemas pequenos antes de virarem dor. Se estiver tudo bem, você sai com a limpeza encaminhada.'],
 };
-const itens = { dor: 'restauracao', gengiva: 'escova', falta: 'implante', torto: 'aparelho', cor: 'estrela', filho: 'crianca', nada: 'dente' };
+const itens = { dor: 'restauracao', gengiva: 'limpeza', falta: 'implante', torto: 'aparelho', cor: 'clareamento', filho: 'crianca' };
+// guarda os desenhos prontos antes de a animação mexer neles
+const prontos = {};
+document.querySelectorAll('dl .desenho').forEach((d) => { prontos[d.dataset.desenho] = d.cloneNode(true); });
+prontos.nada = document.querySelector('#d-nada').content.firstElementChild;
 const pedido = document.querySelector('#pedido');
 const janela = document.querySelector('#janela');
 const escolha = document.querySelector('.escolha');
@@ -17,7 +21,7 @@ const responder = () => {
   const [titulo, texto] = respostas[queixa];
   document.querySelector('#r-titulo').textContent = titulo;
   document.querySelector('#r-texto').textContent = texto;
-  document.querySelector('#r-item').src = `../clinica/3d/${itens[queixa]}.webp`;
+  document.querySelector('#r-item').replaceChildren(prontos[itens[queixa] || 'nada'].cloneNode(true));
   // leva a escolha para o formulário
   pedido.elements.motivo.value = queixa;
 };
@@ -73,22 +77,66 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 marcarPausa();
 
-// movimento na rolagem, do meio da página para baixo
+// cada peça do desenho entra de um jeito (data-a) e na sua vez (data-o)
+const entradas = {
+  risca: { strokeDashoffset: 1, autoAlpha: 0 },
+  enche: { scaleY: 0, transformOrigin: '50% 100%' },
+  cresce: { scale: 0, transformOrigin: '50% 50%' },
+  sobe: { y: 70, autoAlpha: 0 },
+  desce: { y: -70, autoAlpha: 0 },
+  dir: { x: 150, y: -30, rotation: 12, autoAlpha: 0 },
+  encaixa: { x: 46, y: -46, rotation: 28, transformOrigin: '50% 50%', autoAlpha: 0 },
+};
+const montar = (desenho, opcoes) => {
+  const linha = gsap.timeline({ defaults: { duration: 1.2, ease: 'power2.out' }, ...opcoes });
+  desenho.querySelectorAll('[data-a]').forEach((peca) => {
+    if (peca.dataset.a === 'risca') gsap.set(peca, { strokeDasharray: '1 1' });
+    linha.from(peca, entradas[peca.dataset.a], Number(peca.dataset.o));
+  });
+  return linha;
+};
+
+// da segunda dobra para baixo, a página se constrói conforme a pessoa rola
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const solta = { ease: 'none' };
-    const estreita = window.innerWidth <= 960;
-    gsap.utils.toArray('.s2 img').forEach((semente, i) => {
-      gsap.fromTo(semente, { x: 90 + i * 40, y: -150, rotation: 35 }, { ...solta, x: -60 - i * 30, y: estreita ? -60 : -10, rotation: -35, scrollTrigger: { trigger: '.s2', start: 'top bottom', end: 'bottom top', scrub: 0.5 + i * 0.25 } });
+    const rola = (trigger, end = 'top 45%', start = 'top 92%') => ({ trigger, start, end, scrub: 0.6 });
+    gsap.utils.toArray('dl .desenho, .balao-2d').forEach((d) => montar(d, { scrollTrigger: rola(d) }));
+
+    // o caminho liga os três passos, e cada cartão se abre quando a linha chega
+    const passos = gsap.utils.toArray('.primeira li');
+    const caminho = gsap.timeline({ scrollTrigger: rola('.primeira ol', 'top 35%', 'top 88%') });
+    caminho.fromTo('.primeira ol', { '--linha': 0 }, { '--linha': 1, duration: 3, ease: 'none' }, 0);
+    passos.forEach((li, i) => {
+      const parte = window.innerWidth > 960 ? caminho : gsap.timeline({ scrollTrigger: rola(li, 'top 62%', 'top 98%') });
+      const quando = window.innerWidth > 960 ? i : 0;
+      parte.fromTo(li, { '--bola': 0 }, { '--bola': 1, duration: 0.5, ease: 'back.out(2)' }, quando)
+        .fromTo(li, { clipPath: 'inset(-40px -40px 100% -40px)' }, { clipPath: 'inset(-40px -40px -40px -40px)', duration: 1, ease: 'none' }, quando + 0.2);
     });
-    gsap.utils.toArray('dl img, .balao-3d').forEach((item, i) => {
-      gsap.fromTo(item, { y: 46, rotation: i % 2 ? 16 : -16 }, { ...solta, y: -6, rotation: 0, scrollTrigger: { trigger: item.parentElement, start: 'top bottom', end: 'top 35%', scrub: 0.6 } });
+
+    gsap.fromTo('.resposta', { clipPath: 'inset(-120px 0px 100% 0px)' }, { clipPath: 'inset(-120px 0px 0% 0px)', ease: 'none', scrollTrigger: rola('.resposta', 'top 58%', 'top 98%') });
+    montar(document.querySelector('#r-item .desenho'), { scrollTrigger: rola('.resposta', 'top 45%', 'top 90%') });
+    gsap.fromTo('.dentista img', { clipPath: 'inset(0% 0% 100% 0% round 14px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', ease: 'none', scrollTrigger: rola('.dentista figure', 'top 50%', 'top 98%') });
+    gsap.fromTo('.dentista li', { '--bola': 0 }, { '--bola': 1, stagger: 0.3, ease: 'back.out(2)', scrollTrigger: rola('.dentista ul', 'top 55%') });
+
+    gsap.utils.toArray('.s2 .desenho').forEach((semente, i) => {
+      montar(semente, { scrollTrigger: rola('.s2', 'top 45%') });
+      gsap.fromTo(semente, { x: 60 + i * 30, y: -90, rotation: 40 }, { x: -40 - i * 30, y: -20, rotation: -10, ease: 'none', scrollTrigger: rola('.s2', 'bottom top', 'top bottom') });
     });
-    const trocar = () => gsap.fromTo('#r-item', { scale: 0.5, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(2)', overwrite: true });
+
+    const mapa = gsap.timeline({ scrollTrigger: rola('.mapa', 'bottom bottom', 'top 90%') });
+    gsap.set('.ruas path', { strokeDasharray: '1 1' });
+    mapa.from('.ruas path', { strokeDashoffset: 1, duration: 2, stagger: 0.4, ease: 'none' })
+      .from('.pino path, .pino circle', { y: -120, autoAlpha: 0, duration: 0.8, ease: 'bounce.out' }, 1.8);
+
+    // ao trocar a queixa, o desenho novo se monta na hora
+    let atual;
+    const trocar = () => {
+      if (atual) atual.kill();
+      atual = montar(document.querySelector('#r-item .desenho')).timeScale(4.5);
+    };
     escolha.addEventListener('change', trocar);
-    gsap.from('.pino path, .pino circle', { y: -120, autoAlpha: 0, duration: 0.7, ease: 'bounce.out', scrollTrigger: { trigger: '.mapa', start: 'top 65%', once: true } });
     return () => escolha.removeEventListener('change', trocar);
   });
 }

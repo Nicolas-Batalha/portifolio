@@ -1,4 +1,4 @@
-/* Dente de Leão: azuis sobre branco rosado, amarelo só no miolo da flor; títulos em Unbounded e objetos 3D */
+/* Dente de Leão: azuis sobre branco rosado, amarelo só no miolo da flor; títulos em Unbounded; 3D só no vídeo do topo, desenhos em 2D no resto */
 :root {
   --marinho: #17306b; --azul: #2f6fd6; --ciano: #50c9ea; --faixa: #d4e4f4; --fundo: #fff9fd; --branco: #fff; --flor: #ffc526; --texto: #46506b;
   --lado: max(20px, calc((100vw - 1180px) / 2), 4vw);
@@ -50,7 +50,8 @@ header > .botao { min-height: 46px; padding: 8px 20px; background: none; box-sha
 .pausa svg { width: 22px; height: 22px; fill: none; stroke: var(--marinho); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .pausa .t, .pausa.parado .p { display: none; }
 .pausa.parado .t { display: block; fill: var(--marinho); }
-.sementes img { position: absolute; height: auto; }
+.desenho { overflow: visible; }
+.sementes svg { position: absolute; height: auto; }
 
 .faixa { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px 40px; padding: 32px var(--lado); background: var(--faixa); color: #2f3a58; }
 .faixa li, .marcar li { display: flex; gap: 14px; }
@@ -61,20 +62,23 @@ b { display: block; font-size: 18px; }
 dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 64px; margin-top: 44px; }
 dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 24px; align-content: center; padding: 14px 0; }
 dl > div + div + div { border-top: 1px solid #cfdef2; }
-dl img { grid-row: 1 / 3; width: 104px; height: 104px; }
+dl svg { grid-row: 1 / 3; width: 104px; height: 104px; }
 dt { align-self: end; color: #235cbb; font-size: 18px; }
 dd { margin: 6px 0 0; }
 .principal { grid-row: 1 / 6; display: flex; flex-direction: column; justify-content: flex-end; padding: 36px; border-radius: 28px 28px 28px 4px; background: linear-gradient(200deg, #bfe9f7, var(--faixa) 60%); color: #2f3a58; }
-.principal img { width: min(400px, 100%); height: auto; margin: auto; }
+.principal { overflow: clip; }
+.principal svg { width: min(370px, 100%); height: auto; margin: auto; }
 .principal dt { align-self: start; color: var(--marinho); font-size: 26px; }
 .principal dd { font-size: 18px; }
 
 /* primeira consulta */
 .primeira { padding-top: 60px; text-align: center; }
-.primeira ol { counter-reset: p; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 60px; text-align: left; }
+.primeira ol { counter-reset: p; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 60px; text-align: left; }
 .primeira li { counter-increment: p; position: relative; padding: 44px 28px 28px; border-radius: 14px; background: var(--branco); box-shadow: var(--sombra); }
-.primeira li::before { content: counter(p); position: absolute; left: 28px; top: -26px; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(#8fdcf2, var(--ciano)); color: #0f2354; font: 500 19px/1 var(--titulo); }
+.primeira li::before { content: counter(p); position: absolute; left: 28px; top: -26px; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(#8fdcf2, var(--ciano)); color: #0f2354; font: 500 19px/1 var(--titulo); transform: scale(var(--bola, 1)); }
 .primeira li p { margin-top: 8px; }
+
+.primeira ol::before { content: ""; position: absolute; left: 60px; right: 30%; top: -4px; height: 4px; border-radius: 2px; background: var(--ciano); transform: scaleX(var(--linha, 1)); transform-origin: 0 50%; }
 
 /* o que incomoda */
 .incomodo { padding-block: 20px 60px; }
@@ -87,7 +91,7 @@ fieldset span { display: flex; align-items: center; min-height: 48px; padding: 0
 fieldset :checked + span { border-color: var(--marinho); background: var(--marinho); color: var(--branco); }
 fieldset :focus-visible + span { outline: 3px solid var(--azul); outline-offset: 3px; }
 .resposta { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 340px; padding: 36px; border-radius: 28px 28px 28px 4px; background: var(--faixa); color: #2f3a58; }
-.resposta img { width: 170px; height: 170px; margin: -110px 0 10px -14px; }
+#r-item { width: 160px; height: 160px; margin: -110px 0 14px -10px; }
 .resposta h3 { font-size: 22px; }
 .resposta p { margin: 12px 0 24px; font-size: 18px; }
 .resposta small { margin-top: 16px; }
@@ -99,7 +103,7 @@ figcaption { margin-top: 8px; font-size: 15px; }
 .dentista p { max-width: 52ch; margin-top: 18px; font-size: 18px; }
 .dentista ul { display: grid; gap: 12px; margin-top: 24px; }
 .dentista li { display: flex; gap: 14px; }
-.dentista li::before { content: ""; width: 14px; height: 14px; flex: none; margin-top: 7px; border-radius: 50%; background: linear-gradient(#8fdcf2, var(--ciano)); }
+.dentista li::before { content: ""; transform: scale(var(--bola, 1)); width: 14px; height: 14px; flex: none; margin-top: 7px; border-radius: 50%; background: linear-gradient(#8fdcf2, var(--ciano)); }
 
 /* clínica */
 .clinica { padding-block: 130px 80px; overflow-x: clip; }
@@ -128,7 +132,7 @@ summary::-webkit-details-marker { display: none; }
 .marcar ul { display: grid; gap: 22px; }
 form { position: relative; display: grid; gap: 22px; padding: 36px; border-radius: 20px; background: linear-gradient(200deg, #2f6fd6, var(--marinho) 75%); color: var(--branco); }
 form h3 { max-width: 15em; color: var(--branco); font-size: 21px; }
-.balao-3d { position: absolute; right: -18px; top: -72px; width: 150px; height: 150px; }
+.balao-2d { position: absolute; right: -14px; top: -62px; width: 124px; height: 124px; }
 form > label:not(.medo) { display: grid; gap: 6px; }
 form input:not([type]), form select { width: 100%; min-height: 52px; padding: 10px 14px; border: 0; border-radius: 10px; background: var(--branco); color: var(--marinho); }
 form legend { margin-bottom: 6px; padding: 0; }
@@ -171,9 +175,10 @@ dialog .acoes { margin-top: 20px; }
   .escolha, .marcar { gap: 110px; }
   .palco { justify-self: center; order: -1; width: min(100%, 480px); }
   .faixa { grid-template-columns: auto; justify-content: start; }
-  dl { grid-template-columns: minmax(0, 1fr); margin-top: 90px; }
+  dl { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
   .principal { grid-row: auto; margin-bottom: 14px; }
-  .principal img { width: min(320px, 90%); margin: -90px auto 20px; }
+  .principal svg { width: min(300px, 92%); margin: 0 auto 20px; }
+  .primeira ol::before { display: none; }
   .primeira ol { grid-template-columns: minmax(0, 1fr); gap: 44px; }
   .incomodo { padding-top: 0; }
   .dentista figure { max-width: 460px; }
@@ -186,9 +191,9 @@ dialog .acoes { margin-top: 20px; }
   header > .botao { min-height: 44px; padding: 8px 14px; font-size: 16px; }
   header > .botao span { display: none; }
   .palco { width: 88%; }
-  .balao-3d { right: 0; top: -92px; width: 124px; height: 124px; }
+  .balao-2d { right: 4px; top: -78px; width: 104px; height: 104px; }
   dl > div:not(.principal) { grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; }
-  dl > div:not(.principal) img { width: 84px; height: 84px; }
+  dl > div:not(.principal) svg { width: 84px; height: 84px; }
   .principal { padding: 28px 22px; }
   .principal dt { font-size: 22px; }
   .resposta, form { padding: 28px 22px; }
@@ -196,6 +201,7 @@ dialog .acoes { margin-top: 20px; }
   .duvidas summary { padding-inline: 20px; }
   .duvidas details p { padding-inline: 20px; }
   .s2 { height: 130px; }
+  .s2 svg:last-child { display: none; }
 }
 @media (max-width: 345px) { header > .botao { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
