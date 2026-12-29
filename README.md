@@ -16,7 +16,7 @@ No `index.html`, ponha o número com 55 e DDD em `data-whatsapp`, no `<body>`. S
 
 ## Mudar os preços
 
-No `index.html`, na seção `#orcamento`, cada opção tem o valor em dois lugares: em `data-preco` (usado na conta) e no `<b>` (mostrado na tela). Troque os dois.
+No `index.html`, na seção `#orcamento`, cada opção tem o valor em dois lugares: em `data-preco` (usado na conta) e no `<b>` (mostrado na tela). Troque os dois. O preço antigo, riscado, fica em `data-antes` e no `<s>`; para tirar a promoção, apague os dois.
 
 ## Adicionar um projeto
 

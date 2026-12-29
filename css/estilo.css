@@ -99,6 +99,8 @@ legend { font-size: 20px; margin-bottom: 16px; padding: 0; }
 .opcao strong { display: block; color: var(--claro); font-weight: 600; }
 .opcao small { display: block; font-size: 14px; }
 .opcao b { color: var(--claro); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.opcao b { text-align: right; }
+.opcao b small { color: var(--texto); font-weight: 400; }
 .mensal { margin-top: 12px; }
 .campos { display: grid; gap: 20px; }
 .campos label { display: grid; gap: 8px; color: var(--claro); }
