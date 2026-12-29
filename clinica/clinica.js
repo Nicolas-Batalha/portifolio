@@ -7,6 +7,7 @@ const respostas = {
   filho: ['No ritmo da criança', 'A primeira visita é para conhecer a sala, a cadeira e o dentista. Se ela quiser só olhar nesse dia, já valeu.'],
   nada: ['Ótimo motivo para vir', 'Uma revisão encontra problemas pequenos antes de virarem dor. Se estiver tudo bem, você sai com a limpeza encaminhada.'],
 };
+const itens = { dor: 'restauracao', gengiva: 'escova', falta: 'implante', torto: 'aparelho', cor: 'estrela', filho: 'crianca', nada: 'dente' };
 const pedido = document.querySelector('#pedido');
 const janela = document.querySelector('#janela');
 const escolha = document.querySelector('.escolha');
@@ -16,6 +17,7 @@ const responder = () => {
   const [titulo, texto] = respostas[queixa];
   document.querySelector('#r-titulo').textContent = titulo;
   document.querySelector('#r-texto').textContent = texto;
+  document.querySelector('#r-item').src = `../clinica/3d/${itens[queixa]}.webp`;
   // leva a escolha para o formulário
   pedido.elements.motivo.value = queixa;
 };
@@ -55,25 +57,55 @@ document.querySelectorAll('[data-anda]').forEach((b) => b.addEventListener('clic
   galeria.scrollBy({ left: b.dataset.anda * (c.offsetLeft - a.offsetLeft), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }));
 
-// movimento: o dente enche como um copo, as bolhas sobem
+// dente 3D: 30 quadros de uma volta completa, numa folha de 6 por 5
+const tela = document.querySelector('.giro');
+const folha = new Image();
+const giro = { quadro: 0 };
+const desenhar = () => {
+  const w = folha.naturalWidth / 6;
+  const h = folha.naturalHeight / 5;
+  const q = ((Math.round(giro.quadro) % 30) + 30) % 30;
+  const pincel = tela.getContext('2d');
+  pincel.clearRect(0, 0, w, h);
+  pincel.drawImage(folha, (q % 6) * w, Math.floor(q / 6) * h, w, h, 0, 0, w, h);
+};
+folha.onload = () => {
+  tela.width = folha.naturalWidth / 6;
+  tela.height = folha.naturalHeight / 5;
+  desenhar();
+};
+folha.src = tela.dataset.folha;
+
+// movimento: os objetos 3D giram e sobem, o dente grande enche
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.timeline({ defaults: { ease: 'power3.out' } })
       .from('.circulo', { scale: 0, duration: 1.1 })
-      .from('.palco img', { yPercent: 14, autoAlpha: 0, duration: 0.9 }, 0.35)
-      .from('.b1 i', { scale: 0, duration: 0.7, stagger: 0.08, ease: 'back.out(2)' }, 0.7);
+      .from('.palco .foto', { yPercent: 14, autoAlpha: 0, duration: 0.9 }, 0.35)
+      .from('.giro', { yPercent: 60, autoAlpha: 0, duration: 1 }, 0.6)
+      .from(giro, { quadro: -30, duration: 1.8, onUpdate: desenhar }, 0.6)
+      .from('.brilho', { scale: 0, rotation: -120, duration: 0.8, ease: 'back.out(1.8)' }, 1)
+      .from('.b1 img', { scale: 0, duration: 0.7, stagger: 0.08, ease: 'back.out(2)' }, 0.7)
+      // só depois da entrada a rolagem assume o giro
+      .add(() => gsap.fromTo(giro, { quadro: 0 }, { quadro: 30, ease: 'none', onUpdate: desenhar, scrollTrigger: { trigger: '.palco', start: 'top top', end: 'bottom top', scrub: 0.6 } }));
 
     const solta = { ease: 'none' };
     gsap.to('.circulo', { ...solta, yPercent: 14, scrollTrigger: { trigger: '.palco', start: 'top top', end: 'bottom top', scrub: 0.6 } });
     gsap.fromTo('.nivel', { y: 450, x: -300 }, { ...solta, y: 0, x: 200, scrollTrigger: { trigger: '.tratamentos', start: 'top 75%', end: 'bottom 85%', scrub: 0.6 } });
-    ['.b1', '.b2'].forEach((grupo) => gsap.utils.toArray(`${grupo} i`).forEach((b, i) => {
+    ['.b1', '.b2'].forEach((grupo) => gsap.utils.toArray(`${grupo} img`).forEach((b, i) => {
       gsap.fromTo(b, { y: grupo === '.b1' ? 0 : 160 + i * 34 }, {
         ...solta, y: grupo === '.b1' ? -120 - i * 40 : -20 - i * 12, immediateRender: grupo === '.b2',
         scrollTrigger: { trigger: grupo, start: grupo === '.b1' ? 'top top' : 'top bottom', end: 'bottom top', scrub: 0.4 + (i % 4) * 0.25 },
       });
     }));
+    gsap.utils.toArray('dl img, .balao-3d').forEach((item, i) => {
+      gsap.fromTo(item, { y: 46, rotation: i % 2 ? 16 : -16 }, { ...solta, y: -6, rotation: 0, scrollTrigger: { trigger: item.parentElement, start: 'top bottom', end: 'top 35%', scrub: 0.6 } });
+    });
+    const trocar = () => gsap.fromTo('#r-item', { scale: 0.5, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(2)', overwrite: true });
+    escolha.addEventListener('change', trocar);
     gsap.from('.pino path, .pino circle', { y: -120, autoAlpha: 0, duration: 0.7, ease: 'bounce.out', scrollTrigger: { trigger: '.mapa', start: 'top 65%', once: true } });
+    return () => escolha.removeEventListener('change', trocar);
   });
 }

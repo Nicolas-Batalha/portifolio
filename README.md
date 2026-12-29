@@ -9,6 +9,8 @@ Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no comput
 - `js/rolagem.js`: portas que sobem nos projetos e o site que se monta nos passos (usa o GSAP, em `js/vendor/`)
 - `clinica/`: site de demonstração da clínica fictícia Dente de Leão (usa o GSAP de `js/vendor/`; o WhatsApp do autor fica em `data-autor`)
   - visual inspirado na segunda referência enviada (modelo de clínica em azul, com círculo no topo e galeria); a versão anterior, em mosaico, está no commit `585c74a`
+  - identidade: títulos em Unbounded, textos em Onest, logo do dente com a flor; resumo em `clinica/marca.html`
+  - `clinica/3d/`: objetos modelados e renderizados no Blender para este projeto; `dente-giro.webp` tem 30 quadros (6 por 5) do dente girando
   - fotos gratuitas do Unsplash (`https://images.unsplash.com/photo-<código>`): consulta `1606811841689-23dfddce3e95`, dentista `1606265752439-1f18756aa5fc`, clinica-1 `1629909615184-74f495363b67`, clinica-2 `1629909613654-28e377c37b09`, clinica-3 `1643660526741-094639fbe53a`, clinica-4 `1609207825181-52d3214556dd`, clinica-5 `1445527815219-ecbfec67492e`
 - `js/orcamento.js`: soma o orçamento e escreve a mensagem do WhatsApp
 
