@@ -6,9 +6,10 @@ Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no comput
 - `css/estilo.css`: visual (cores no `:root`; letra Gabarito)
 - `js/amostra.js`: site de exemplo do topo (nomes, frases e serviços de cada ramo)
 - `js/projetos.js`: janela do vídeo
+- `js/rolagem.js`: portas que sobem nos projetos e o site que se monta nos passos (usa o GSAP, em `js/vendor/`)
 - `js/orcamento.js`: soma o orçamento e escreve a mensagem do WhatsApp
 
-Sobraram da versão anterior e não são mais usados: `assets/telas/`, `assets/icones/`, `js/rolagem.js` e `js/vendor/`. Os ícones são do Phosphor e do Simple Icons.
+Sobraram da versão anterior e não são mais usados: `assets/telas/` e `assets/icones/`. Os ícones são do Phosphor e do Simple Icons.
 
 ## Ligar o WhatsApp
 

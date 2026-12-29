@@ -8,30 +8,34 @@ const ramos = {
   loja: { titulo: 'Escolha em casa e retire na loja', acao: 'Ver novidades', servicos: ['Novidades', 'Promoções', 'Entrega'] },
 };
 const amostra = document.querySelector('#amostra');
-const mini = document.querySelector('#mini');
+// o do topo, o que se monta nos passos e o do celular
+const minis = document.querySelectorAll('.mini');
 const campoNome = document.querySelector('#amostra-nome');
 const campoNegocio = document.querySelector('#pedido').elements.negocio;
 
 const endereco = (nome) => nome.normalize('NFD').replace(/[^a-z0-9]/gi, '').toLowerCase() || 'seunegocio';
+const escrever = (seletor, texto) => document.querySelectorAll(seletor).forEach((el) => { el.textContent = texto; });
 
 const mostrarNome = () => {
   const nome = campoNome.value.trim();
-  mini.querySelector('[data-nome]').textContent = nome || 'Seu negócio';
-  document.querySelector('#amostra-endereco').textContent = `${endereco(nome)}.com.br`;
+  escrever('[data-nome]', nome || 'Seu negócio');
+  escrever('[data-endereco]', `${endereco(nome)}.com.br`);
 };
 
 const mostrarRamo = () => {
   const ramo = amostra.querySelector('[name=ramo]:checked').value;
   const { titulo, acao, servicos } = ramos[ramo];
-  mini.dataset.ramo = ramo;
-  mini.querySelector('[data-titulo]').textContent = titulo;
-  mini.querySelectorAll('[data-acao]').forEach((el) => { el.textContent = acao; });
-  mini.querySelector('.mini-figura use').setAttribute('href', `#i-${ramo}`);
-  mini.querySelector('[data-servicos]').replaceChildren(...servicos.map((servico) => {
-    const item = document.createElement('li');
-    item.textContent = servico;
-    return item;
-  }));
+  escrever('[data-titulo]', titulo);
+  escrever('.mini [data-acao]', acao);
+  minis.forEach((mini) => {
+    mini.dataset.ramo = ramo;
+    mini.querySelector('.mini-figura use').setAttribute('href', `#i-${ramo}`);
+    mini.querySelector('[data-servicos]').replaceChildren(...servicos.map((servico) => {
+      const item = document.createElement('li');
+      item.textContent = servico;
+      return item;
+    }));
+  });
 };
 
 campoNome.addEventListener('input', () => {
@@ -43,7 +47,7 @@ campoNome.addEventListener('input', () => {
 amostra.querySelector('.ramos').addEventListener('change', () => {
   mostrarRamo();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  mini.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], { duration: 450, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+  minis[0].animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], { duration: 450, easing: 'cubic-bezier(.23, 1, .32, 1)' });
 });
 mostrarNome();
 mostrarRamo();

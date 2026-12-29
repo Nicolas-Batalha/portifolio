@@ -21,6 +21,9 @@
   <script src="js/amostra.js" defer></script>
   <script src="js/projetos.js" defer></script>
   <script src="js/orcamento.js" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/rolagem.js" defer></script>
 </head>
 <!-- WhatsApp: ponha aqui o número com 55 e DDD, só algarismos -->
 <body id="inicio" data-whatsapp="5521982265536">
@@ -66,8 +69,8 @@
           </fieldset>
         </div>
         <div class="navegador" role="group" aria-label="Exemplo de site">
-          <div class="barra"><span id="amostra-endereco"></span></div>
-          <div class="mini" id="mini">
+          <div class="barra"><span data-endereco></span></div>
+          <div class="mini">
             <div class="mini-topo"><b data-nome></b><span data-acao></span></div>
             <div class="mini-meio">
               <div><p class="mini-titulo" data-titulo></p><span class="mini-botao"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-acao></span></span></div>
@@ -113,13 +116,46 @@
     </section>
 
     <section class="passos" id="como-funciona">
-      <h2>Do primeiro contato ao site no ar</h2>
-      <ol>
-        <li><h3>Conversa</h3><p>Você conta o que o negócio faz e o que o cliente precisa encontrar.</p></li>
-        <li><h3>Desenho</h3><p>Eu mostro como as telas vão ficar, no celular e no computador.</p></li>
-        <li><h3>Construção</h3><p>Programo o site e, quando precisa, o login, o painel e o banco de dados.</p></li>
-        <li><h3>No ar</h3><p>Publico no seu endereço e posso continuar cuidando dele.</p></li>
-      </ol>
+      <div class="fixo">
+        <h2>Do primeiro contato ao site no ar</h2>
+        <ol>
+          <li><h3>Conversa</h3><p>Você conta o que o negócio faz e o que o cliente precisa encontrar.</p></li>
+          <li><h3>Desenho</h3><p>Eu mostro como as telas vão ficar, no celular e no computador.</p></li>
+          <li><h3>Construção</h3><p>Programo o site e, quando precisa, o login, o painel e o banco de dados.</p></li>
+          <li><h3>No ar</h3><p>Publico no seu endereço e posso continuar cuidando dele.</p></li>
+        </ol>
+        <!-- O site que se monta com a rolagem (js/rolagem.js). Sem movimento, aparece pronto. -->
+        <div class="palco" aria-hidden="true">
+          <div class="papo">
+            <p>Oi! Quero um site para o meu negócio</p>
+            <p class="minha">Boa! O que o seu cliente mais procura?</p>
+            <p>Ver os serviços e chamar no WhatsApp</p>
+          </div>
+          <div class="navegador">
+            <div class="barra"><span data-endereco></span></div>
+            <div class="obra-site">
+              <div class="rascunho"><i></i><i></i><div><i></i><i></i><i></i></div><i></i><i></i><i></i><i></i></div>
+              <div class="mini">
+              <div class="mini-topo"><b data-nome></b><span data-acao></span></div>
+              <div class="mini-meio">
+                <div><p class="mini-titulo" data-titulo></p><span class="mini-botao"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-acao></span></span></div>
+                <svg class="mini-figura" aria-hidden="true"><use href="#i-salao"/></svg>
+              </div>
+              <ul data-servicos></ul>
+            </div>
+            </div>
+          </div>
+          <div class="celular"><div class="mini">
+              <div class="mini-topo"><b data-nome></b><span data-acao></span></div>
+              <div class="mini-meio">
+                <div><p class="mini-titulo" data-titulo></p><span class="mini-botao"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-acao></span></span></div>
+                <svg class="mini-figura" aria-hidden="true"><use href="#i-salao"/></svg>
+              </div>
+              <ul data-servicos></ul>
+            </div></div>
+          <span class="no-ar">No ar</span>
+        </div>
+      </div>
     </section>
 
     <section class="orcamento" id="orcamento">
