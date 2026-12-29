@@ -17,7 +17,7 @@ main .logos { margin-top: 44px; }
 .grande { color: var(--azul); font: 500 clamp(40px, 5.6vw, 78px)/1.1 var(--titulo); letter-spacing: -.03em; }
 .texto { color: var(--marinho); font-size: 32px; line-height: 1.3; }
 .letras p + p { margin-top: 14px; }
-.objetos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; margin-top: 40px; }
+.objetos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 36px; margin-top: 40px; }
 .objetos img { width: 100%; height: auto; }
 @media (max-width: 700px) {
   .logos, .letras { grid-template-columns: minmax(0, 1fr); }

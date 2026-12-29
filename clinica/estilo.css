@@ -41,30 +41,31 @@ header > .botao { min-height: 46px; padding: 8px 20px; background: none; box-sha
 .menu { display: none; }
 
 /* topo */
-.abertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; align-items: center; padding: 8px var(--lado) 48px; }
+.abertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; align-items: center; padding: 8px var(--lado) 48px; overflow-x: clip; }
+.chamada { position: relative; z-index: 1; }
 .chamada p { max-width: 46ch; margin-top: 22px; font-size: 19px; }
-.palco { position: relative; justify-self: end; width: min(100%, 540px, 74vh); aspect-ratio: 1.02; }
-.circulo { position: absolute; inset: 7% 0; border-radius: 50%; background: linear-gradient(#e4f4fb, var(--ciano) 45%, #1f56c4); }
-.foto { position: absolute; left: 18%; top: 0; width: 64%; height: 100%; object-fit: cover; border-radius: 10px; }
-.bolhas img { position: absolute; aspect-ratio: 1; }
-.giro { position: absolute; left: -9%; bottom: -5%; height: 58%; filter: drop-shadow(0 18px 22px #17306b59); }
-.brilho { position: absolute; right: 1%; top: 0; width: 25%; }
-.b1 { position: absolute; inset: 0; }
+.palco { position: relative; justify-self: end; width: min(100%, 580px, 78vh); aspect-ratio: 1; }
+.flor { position: absolute; inset: 0; width: 100%; height: 100%; }
+.giro { position: absolute; inset: 14% 0 auto; margin-inline: auto; height: 74%; width: auto; filter: drop-shadow(0 26px 30px #17306b4d); }
+.sementes img { position: absolute; height: auto; }
+.s1 { position: absolute; inset: 0; }
 
 .faixa { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px 40px; padding: 32px var(--lado); background: var(--faixa); color: #2f3a58; }
 .faixa li, .marcar li { display: flex; gap: 14px; }
 .faixa svg, .marcar li svg { width: 30px; height: 30px; flex: none; fill: none; stroke: var(--marinho); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
 b { display: block; font-size: 18px; }
 
-/* tratamentos: o dente atrás dos cartões enche na rolagem */
-.tratamentos { overflow: clip; }
-.dente { position: absolute; right: max(-40px, calc((100vw - 1320px) / 2)); top: 40px; height: calc(100% - 80px); width: auto; }
-.tratamentos h2, .tratamentos dl { position: relative; }
-dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 84px 18px; margin-top: 96px; }
-dl > div { padding: 0 28px 28px; border-radius: 14px; background: #ffffffd9; box-shadow: var(--sombra); }
-dl img { width: 150px; height: 150px; margin: -64px 0 14px -10px; }
-dt { color: #235cbb; font-size: 18px; }
-dd { margin: 8px 0 0; }
+/* tratamentos: a limpeza em destaque, o resto em lista */
+dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 64px; margin-top: 44px; }
+dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 24px; align-content: center; padding: 14px 0; }
+dl > div + div + div { border-top: 1px solid #cfdef2; }
+dl img { grid-row: 1 / 3; width: 104px; height: 104px; }
+dt { align-self: end; color: #235cbb; font-size: 18px; }
+dd { margin: 6px 0 0; }
+.principal { grid-row: 1 / 6; display: flex; flex-direction: column; justify-content: flex-end; padding: 36px; border-radius: 28px 28px 28px 4px; background: linear-gradient(200deg, #bfe9f7, var(--faixa) 60%); color: #2f3a58; }
+.principal img { width: min(400px, 100%); height: auto; margin: auto; }
+.principal dt { align-self: start; color: var(--marinho); font-size: 26px; }
+.principal dd { font-size: 18px; }
 
 /* primeira consulta */
 .primeira { padding-top: 60px; text-align: center; }
@@ -100,7 +101,7 @@ figcaption { margin-top: 8px; font-size: 15px; }
 
 /* clínica */
 .clinica { padding-block: 130px 80px; overflow-x: clip; }
-.b2 { position: absolute; right: 0; top: 0; width: min(440px, 46vw); height: 200px; }
+.s2 { position: absolute; right: 0; top: 0; width: min(440px, 46vw); height: 200px; }
 .galeria { position: relative; display: flex; gap: 14px; margin: 36px calc(var(--lado) * -1) 0; padding-inline: var(--lado); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--lado); scrollbar-width: none; }
 .galeria::-webkit-scrollbar { display: none; }
 .galeria li { flex: none; width: min(760px, 82vw); scroll-snap-align: start; }
@@ -168,8 +169,9 @@ dialog .acoes { margin-top: 20px; }
   .escolha, .marcar { gap: 110px; }
   .palco { justify-self: center; order: -1; width: min(100%, 480px); }
   .faixa { grid-template-columns: auto; justify-content: start; }
-  dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dente { right: -20%; opacity: .8; }
+  dl { grid-template-columns: minmax(0, 1fr); margin-top: 90px; }
+  .principal { grid-row: auto; margin-bottom: 14px; }
+  .principal img { width: min(320px, 90%); margin: -90px auto 20px; }
   .primeira ol { grid-template-columns: minmax(0, 1fr); gap: 44px; }
   .incomodo { padding-top: 0; }
   .dentista figure { max-width: 460px; }
@@ -182,15 +184,17 @@ dialog .acoes { margin-top: 20px; }
   header > .botao { min-height: 44px; padding: 8px 14px; font-size: 16px; }
   header > .botao span { display: none; }
   .palco { width: 88%; }
-  .giro { left: -7%; }
   .balao-3d { right: 0; top: -92px; width: 124px; height: 124px; }
-  dl { grid-template-columns: minmax(0, 1fr); }
-  .dente { height: auto; width: 130%; right: -40%; top: 18%; }
+  dl > div:not(.principal) { grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; }
+  dl > div:not(.principal) img { width: 84px; height: 84px; }
+  .principal { padding: 28px 22px; }
+  .principal dt { font-size: 22px; }
   .resposta, form { padding: 28px 22px; }
   form { padding-top: 40px; }
   .duvidas summary { padding-inline: 20px; }
   .duvidas details p { padding-inline: 20px; }
-  .b2 { height: 130px; }
+  .s1 img { scale: .72; }
+  .s2 { height: 130px; }
 }
 @media (max-width: 345px) { header > .botao { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
