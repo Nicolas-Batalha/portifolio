@@ -52,8 +52,7 @@ pedido.addEventListener('submit', (e) => {
 });
 atualizar();
 
+// Botões que abrem a conversa direto. Sem número, eles levam ao orçamento.
 if (numero) {
-  const linha = document.querySelector('#linha-whatsapp');
-  linha.querySelector('a').href = `https://wa.me/${numero}`;
-  linha.hidden = false;
+  document.querySelectorAll('[data-zap]').forEach((botao) => { botao.href = `https://wa.me/${numero}`; });
 }

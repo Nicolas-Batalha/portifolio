@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Criação de sites para o seu negócio | Nicolas Batalha</title>
   <meta name="description" content="Crio sites, landing pages, aplicativos e sistemas para o seu negócio. Veja projetos prontos, conheça os preços e monte o orçamento na hora.">
-  <meta name="theme-color" content="#0b1126">
+  <meta name="theme-color" content="#15130f">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Criação de sites para o seu negócio | Nicolas Batalha">
@@ -17,15 +17,11 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Inconsolata&family=Martian+Mono:wdth,wght@75,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..800&display=swap">
   <link rel="stylesheet" href="css/estilo.css">
-  <script src="js/amostra.js" defer></script>
   <script src="js/projetos.js" defer></script>
   <script src="js/orcamento.js" defer></script>
-  <script src="js/divisao.js" defer></script>
-  <script src="js/vendor/gsap.min.js" defer></script>
-  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="js/rolagem.js" defer></script>
+  <script src="js/loja.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://portifolio-eight-orcin.vercel.app/#site", "url": "https://portifolio-eight-orcin.vercel.app/", "name": "Nicolas Batalha", "inLanguage": "pt-BR"}, {"@type": "Person", "@id": "https://portifolio-eight-orcin.vercel.app/#nicolas", "name": "Nicolas Batalha", "url": "https://portifolio-eight-orcin.vercel.app/", "jobTitle": "Desenvolvedor de sites e sistemas", "sameAs": ["https://github.com/Nicolas-Batalha"]}, {"@type": "Service", "name": "Criação de sites e sistemas", "provider": {"@id": "https://portifolio-eight-orcin.vercel.app/#nicolas"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Preços", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Landing page"}, "price": "800", "priceCurrency": "BRL"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Site completo"}, "price": "2200", "priceCurrency": "BRL"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Aplicativo"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": "4900", "priceCurrency": "BRL"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sistema"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": "6900", "priceCurrency": "BRL"}}]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa fazer um site?", "acceptedAnswer": {"@type": "Answer", "text": "Uma landing page custa R$ 800. Um site completo, com até cinco páginas, custa R$ 2.200. Aplicativo sai a partir de R$ 4.900 e sistema com login e banco de dados, a partir de R$ 6.900. No orçamento você soma o que precisa e vê o total."}}, {"@type": "Question", "name": "Quanto tempo leva?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do tamanho do projeto. Eu digo a data de entrega antes de você fechar."}}, {"@type": "Question", "name": "Como é o pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "A gente combina na conversa, antes de começar. Pedir o orçamento não custa nada."}}, {"@type": "Question", "name": "E o endereço do site e a hospedagem?", "acceptedAnswer": {"@type": "Answer", "text": "Eu cuido da configuração e coloco o site no seu endereço, como seunegocio.com.br. O custo do endereço e da hospedagem eu explico na conversa."}}, {"@type": "Question", "name": "Não tenho logo nem textos prontos. E agora?", "acceptedAnswer": {"@type": "Answer", "text": "Posso fazer os dois. É só marcar “Logo e cores da marca” e “Escrever os textos” no orçamento."}}, {"@type": "Question", "name": "Consigo mudar o site depois?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Com o painel, você mesmo edita. Se preferir não mexer, a manutenção mensal deixa os ajustes comigo."}}]}]}</script>
 </head>
 <!-- WhatsApp: ponha aqui o número com 55 e DDD, só algarismos -->
@@ -34,88 +30,32 @@
     <symbol id="i-whatsapp" viewBox="0 0 256 256"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol>
     <symbol id="i-gh" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol>
-    <symbol id="i-pausa" viewBox="0 0 256 256"><path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z"/></symbol>
     <symbol id="i-play" viewBox="0 0 256 256"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></symbol>
     <symbol id="i-fechar" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
-    <symbol id="i-clinica" viewBox="0 0 256 256"><path d="M168,24H88A56,56,0,0,0,32,79.75c0,42.72,8,75.4,14.7,95.28,8.72,25.8,20.62,45.49,32.64,54A15.67,15.67,0,0,0,88.47,232a16.09,16.09,0,0,0,16-14.9c.85-11.52,5-49.11,23.53-49.11s22.68,37.59,23.53,49.11a16.09,16.09,0,0,0,9.18,13.36,15.69,15.69,0,0,0,15.95-1.41c12-8.53,23.92-28.22,32.64-54C216,155.15,224,122.47,224,79.75A56,56,0,0,0,168,24Zm3,56.57A8,8,0,1,1,165,95.42L128,80.61,91,95.42A8,8,0,1,1,85,80.57L106.46,72,85,63.42A8,8,0,1,1,91,48.57l37,14.81,37-14.81A8,8,0,1,1,171,63.42L149.54,72Z"/></symbol>
-    <symbol id="i-restaurante" viewBox="0 0 256 256"><path d="M216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40Zm-96.11-1.31a8,8,0,1,0-15.78,2.63L111.89,88H88V40a8,8,0,0,0-16,0V88H48.11l7.78-46.68a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/></symbol>
-    <symbol id="i-salao" viewBox="0 0 256 256"><path d="M236.52,187.09l-143-97.87a36,36,0,1,0-14.38,17.27l21.39,21.69L79.15,149.54l0,0a35.91,35.91,0,1,0,14.38,17.27l26.91-18.41L170,198.64a32.26,32.26,0,0,0,22.7,9.37,31.52,31.52,0,0,0,4.11-.27l.28,0,36.27-6.11a8,8,0,0,0,3.19-14.5Zm-162.38-97A20,20,0,1,1,80,76,20,20,0,0,1,74.14,90.13Zm0,104A20,20,0,1,1,80,180,20,20,0,0,1,74.14,194.15Zm61-101.5L169.94,57.4a32.19,32.19,0,0,1,26.84-9.14l.28,0,36,6.07a8.21,8.21,0,0,1,6.09,4.42,8,8,0,0,1-2.67,10.12l-69.93,47.85a4,4,0,0,1-4.51,0l-26.31-18A4,4,0,0,1,135.18,92.65Z"/></symbol>
-    <symbol id="i-obras" viewBox="0 0 256 256"><path d="M152,152H104V40a16,16,0,0,1,16-16h16a16,16,0,0,1,16,16Zm72,16H32a16,16,0,0,0-16,16v8a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16v-8A16,16,0,0,0,224,168Zm0-20V136a96.44,96.44,0,0,0-50.11-84.31A4,4,0,0,0,168,55.22V152h52A4,4,0,0,0,224,148ZM36,152H88V55.22a4,4,0,0,0-5.89-3.53A96.44,96.44,0,0,0,32,136v12A4,4,0,0,0,36,152Z"/></symbol>
-    <symbol id="i-advocacia" viewBox="0 0 256 256"><path d="M239.43,133l-32-80A8,8,0,0,0,200,48a8.27,8.27,0,0,0-1.73.21L136,62V40a8,8,0,0,0-16,0V65.58L54.27,80.21A8,8,0,0,0,48.57,85l-32,80a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133Zm-160,35H32.62L56,109.54Zm97.24-32L200,77.54,223.38,136Z"/></symbol>
-    <symbol id="i-loja" viewBox="0 0 256 256"><path d="M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM88,112a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8H88Zm64,0a24,24,0,0,1-48,0v-8h48Zm64,0a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z"/></symbol>
+    <symbol id="onda" viewBox="0 0 3960 48" overflow="visible"><path d="M0 24Q30 2 60 24Q90 46 120 24Q150 2 180 24Q210 46 240 24Q270 2 300 24Q330 46 360 24Q390 2 420 24Q450 46 480 24Q510 2 540 24Q570 46 600 24Q630 2 660 24Q690 46 720 24Q750 2 780 24Q810 46 840 24Q870 2 900 24Q930 46 960 24Q990 2 1020 24Q1050 46 1080 24Q1110 2 1140 24Q1170 46 1200 24Q1230 2 1260 24Q1290 46 1320 24Q1350 2 1380 24Q1410 46 1440 24Q1470 2 1500 24Q1530 46 1560 24Q1590 2 1620 24Q1650 46 1680 24Q1710 2 1740 24Q1770 46 1800 24Q1830 2 1860 24Q1890 46 1920 24Q1950 2 1980 24Q2010 46 2040 24Q2070 2 2100 24Q2130 46 2160 24Q2190 2 2220 24Q2250 46 2280 24Q2310 2 2340 24Q2370 46 2400 24Q2430 2 2460 24Q2490 46 2520 24Q2550 2 2580 24Q2610 46 2640 24Q2670 2 2700 24Q2730 46 2760 24Q2790 2 2820 24Q2850 46 2880 24Q2910 2 2940 24Q2970 46 3000 24Q3030 2 3060 24Q3090 46 3120 24Q3150 2 3180 24Q3210 46 3240 24Q3270 2 3300 24Q3330 46 3360 24Q3390 2 3420 24Q3450 46 3480 24Q3510 2 3540 24Q3570 46 3600 24Q3630 2 3660 24Q3690 46 3720 24Q3750 2 3780 24Q3810 46 3840 24Q3870 2 3900 24Q3930 46 3960 24V50H0z" fill="currentColor"/><path d="M0 24Q30 2 60 24Q90 46 120 24Q150 2 180 24Q210 46 240 24Q270 2 300 24Q330 46 360 24Q390 2 420 24Q450 46 480 24Q510 2 540 24Q570 46 600 24Q630 2 660 24Q690 46 720 24Q750 2 780 24Q810 46 840 24Q870 2 900 24Q930 46 960 24Q990 2 1020 24Q1050 46 1080 24Q1110 2 1140 24Q1170 46 1200 24Q1230 2 1260 24Q1290 46 1320 24Q1350 2 1380 24Q1410 46 1440 24Q1470 2 1500 24Q1530 46 1560 24Q1590 2 1620 24Q1650 46 1680 24Q1710 2 1740 24Q1770 46 1800 24Q1830 2 1860 24Q1890 46 1920 24Q1950 2 1980 24Q2010 46 2040 24Q2070 2 2100 24Q2130 46 2160 24Q2190 2 2220 24Q2250 46 2280 24Q2310 2 2340 24Q2370 46 2400 24Q2430 2 2460 24Q2490 46 2520 24Q2550 2 2580 24Q2610 46 2640 24Q2670 2 2700 24Q2730 46 2760 24Q2790 2 2820 24Q2850 46 2880 24Q2910 2 2940 24Q2970 46 3000 24Q3030 2 3060 24Q3090 46 3120 24Q3150 2 3180 24Q3210 46 3240 24Q3270 2 3300 24Q3330 46 3360 24Q3390 2 3420 24Q3450 46 3480 24Q3510 2 3540 24Q3570 46 3600 24Q3630 2 3660 24Q3690 46 3720 24Q3750 2 3780 24Q3810 46 3840 24Q3870 2 3900 24Q3930 46 3960 24" fill="none" stroke="#15130f" stroke-width="3"/></symbol>
   </svg>
 
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topo">
-    <a class="nome" href="#inicio">Nicolas Batalha</a>
-    <nav aria-label="Principal"><a href="#codigo">Código</a><a href="#projetos">Projetos</a><a href="#orcamento">Preços</a><a href="#duvidas">Dúvidas</a></nav>
+    <a href="#inicio">Nicolas Batalha</a>
+    <nav aria-label="Principal"><a class="some" href="#projetos">Projetos</a><a href="#orcamento">Preços</a><a class="some" href="#sobre">Sobre</a><a class="some" href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
   </header>
 
   <main id="conteudo">
     <section class="abertura">
       <div class="chamada">
-        <h1>Sites que levam o cliente até o seu WhatsApp</h1>
-        <p>Sou Nicolas Batalha. Desenho, programo e coloco o seu site no ar. Já fiz site para escritório de arquitetura e sistema para a Prefeitura de Nova Iguaçu.</p>
-        <div class="acoes"><a class="botao" href="#orcamento">Montar meu orçamento</a><a class="botao vazado" href="#projetos">Ver projetos</a></div>
+        <h1><span class="grito">Faço <br>sites </span><span class="frase">para o seu negócio receber clientes no WhatsApp</span></h1>
+        <p>Sou Nicolas Batalha. Desenho, programo e coloco no ar. Já fiz site para escritório de arquitetura e sistema para a Prefeitura de Nova Iguaçu.</p>
+        <div class="acoes"><a class="botao cheio" data-zap href="#orcamento"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chamar no WhatsApp</a><a class="botao" href="#orcamento">Ver preços</a></div>
       </div>
-
-      <div class="amostra" id="amostra">
-        <div class="ajustes">
-          <label class="campo-nome">Digite o nome do seu negócio<input id="amostra-nome" maxlength="28" placeholder="Ex.: Studio da Ana" autocomplete="organization"></label>
-          <fieldset class="ramos"><legend>Escolha o ramo</legend>
-            <label><input type="radio" name="ramo" value="clinica"><span>Clínica</span></label>
-            <label><input type="radio" name="ramo" value="restaurante"><span>Restaurante</span></label>
-            <label><input type="radio" name="ramo" value="salao" checked><span>Salão</span></label>
-            <label><input type="radio" name="ramo" value="obras"><span>Reformas</span></label>
-            <label><input type="radio" name="ramo" value="advocacia"><span>Advocacia</span></label>
-            <label><input type="radio" name="ramo" value="loja"><span>Loja</span></label>
-          </fieldset>
-        </div>
-        <div class="navegador" role="group" aria-label="Exemplo de site">
-          <div class="barra"><span data-endereco></span></div>
-          <div class="mini">
-            <div class="mini-topo"><b data-nome></b><span data-acao></span></div>
-            <div class="mini-meio">
-              <div><p class="mini-titulo" data-titulo></p><span class="mini-botao"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-acao></span></span></div>
-              <svg class="mini-figura" aria-hidden="true"><use href="#i-salao"/></svg>
-            </div>
-            <ul data-servicos></ul>
-          </div>
-        </div>
-        <p class="legenda">Um exemplo rápido. O seu é desenhado do zero. <a href="#orcamento">Quero um para o meu negócio</a></p>
-      </div>
-    </section>
-
-    <!-- Animação em js/rolagem.js: escreve o código, vira o site e recomeça. Sem movimento, mostra os dois. -->
-    <section class="montagem" id="codigo" aria-labelledby="montagem-titulo">
-      <div class="montagem-topo">
-        <h2 id="montagem-titulo">Veja o código virar site</h2>
-        <button class="pausa" type="button" hidden><svg class="icone" aria-hidden="true"><use href="#i-pausa"/></svg><svg class="icone" aria-hidden="true"><use href="#i-play"/></svg><span>Pausar</span></button>
-      </div>
-      <div class="cena">
-        <div class="codigos" role="img" aria-label="Código em HTML e CSS do site de um café">
-            <div class="painel"><span class="arquivo">index.html</span><pre class="folha"><code><span class="l"><i class="k">&lt;header</i><i class="k">&gt;</i>Café da Esquina<i class="k">&lt;/header</i><i class="k">&gt;</i></span><span class="l"><i class="k">&lt;h1</i><i class="k">&gt;</i>Café passado na hora<i class="k">&lt;/h1</i><i class="k">&gt;</i></span><span class="l"><i class="k">&lt;p</i><i class="k">&gt;</i>Moído na frente de quem pede.<i class="k">&lt;/p</i><i class="k">&gt;</i></span><span class="l"><i class="k">&lt;a</i> <i class="a">href</i>=<i class="s">"#cardapio"</i><i class="k">&gt;</i>Ver cardápio<i class="k">&lt;/a</i><i class="k">&gt;</i></span><span class="l"><i class="k">&lt;img</i> <i class="a">src</i>=<i class="s">"cafe.webp"</i> <i class="a">alt</i>=<i class="s">"Três cafés"</i><i class="k">&gt;</i></span><span class="l"><i class="k">&lt;ul</i> id=<i class="s">"cardapio"</i><i class="k">&gt;</i></span><span class="l">  <i class="k">&lt;li</i><i class="k">&gt;</i>Coado <i class="k">&lt;b</i><i class="k">&gt;</i>R$ 6<i class="k">&lt;/b</i><i class="k">&gt;</i><i class="k">&lt;/li</i><i class="k">&gt;</i></span><span class="l">  <i class="k">&lt;li</i><i class="k">&gt;</i>Cappuccino <i class="k">&lt;b</i><i class="k">&gt;</i>R$ 12<i class="k">&lt;/b</i><i class="k">&gt;</i><i class="k">&lt;/li</i><i class="k">&gt;</i></span><span class="l">  <i class="k">&lt;li</i><i class="k">&gt;</i>Pão de queijo <i class="k">&lt;b</i><i class="k">&gt;</i>R$ 7<i class="k">&lt;/b</i><i class="k">&gt;</i><i class="k">&lt;/li</i><i class="k">&gt;</i></span><span class="l"><i class="k">&lt;/ul</i><i class="k">&gt;</i></span></code></pre></div>
-            <div class="painel"><span class="arquivo">estilo.css</span><pre class="folha"><code><span class="l"><i class="k">body</i> { <i class="a">background</i>: <i class="n">#17402f</i>; <i class="a">color</i>: <i class="n">#fff</i>; }</span><span class="l"><i class="k">header</i> { <i class="a">font-weight</i>: <i class="n">700</i>; }</span><span class="l"><i class="k">h1</i> { <i class="a">font-size</i>: <i class="n">64px</i>; <i class="a">line-height</i>: <i class="n">1</i>; }</span><span class="l"><i class="k">p</i> { <i class="a">font-size</i>: <i class="n">20px</i>; }</span><span class="l"><i class="k">a</i> { <i class="a">background</i>: <i class="n">#f4a63a</i>; <i class="a">color</i>: <i class="n">#1d1306</i>;</span><span class="l">    <i class="a">border-radius</i>: <i class="n">99px</i>; }</span><span class="l"><i class="k">img</i> { <i class="a">width</i>: <i class="n">50%</i>; <i class="a">object-fit</i>: cover; }</span><span class="l"><i class="k">ul</i> { <i class="a">display</i>: flex; <i class="a">background</i>: <i class="n">#fff</i>;</span><span class="l">    <i class="a">color</i>: <i class="n">#17402f</i>; }</span><span class="l"><i class="k">b</i> { <i class="a">color</i>: <i class="n">#a5480f</i>; }</span></code></pre></div>
-        </div>
-        <div class="pronto" role="img" aria-label="O site pronto do Café da Esquina, com foto, botão e cardápio">
-          <div class="cafe">
-            <div class="cafe-texto">
-              <b class="cafe-marca">Café da Esquina</b>
-              <p class="cafe-nome">Café passado na hora</p>
-              <p>Moído na frente de quem pede.</p>
-              <span class="cafe-botao">Ver cardápio</span>
-            </div>
-            <img src="assets/cafe.webp" alt="" width="900" height="800">
-            <ul><li>Coado <b>R$ 6</b></li><li>Cappuccino <b>R$ 12</b></li><li>Pão de queijo <b>R$ 7</b></li></ul>
-          </div>
-        </div>
-        <span class="fio" aria-hidden="true"></span>
-      </div>
-      <p class="nota">O Café da Esquina é inventado, só para este exemplo.</p>
+      <!-- Desenho feito por desenhos/gerar.py -->
+      <div><svg class="loja" viewBox="-323 -346 749 775" role="img" aria-label="Desenho de uma loja em que a fachada é a janela de um site, com clientes chegando"><polygon points="-315.2,156.0 102.2,397.0 102.2,421.0 -315.2,180.0" fill="#e8b91a" stroke="#15130f" stroke-width="3" stroke-linejoin="round" /><polygon points="102.2,397.0 417.4,215.0 417.4,239.0 102.2,421.0" fill="#c99c0c" stroke="#15130f" stroke-width="3" stroke-linejoin="round" /><polygon points="0.0,-26.0 417.4,215.0 102.2,397.0 -315.2,156.0" fill="#fff4d6" stroke="#15130f" stroke-width="3" stroke-linejoin="round" /><path d="M-169.7 168.0L-232.1 204.0" stroke="#15130f" stroke-width="2" opacity=".35"/><path d="M-86.6 216.0L-149.0 252.0" stroke="#15130f" stroke-width="2" opacity=".35"/><path d="M-3.5 264.0L-65.8 300.0" stroke="#15130f" stroke-width="2" opacity=".35"/><path d="M79.7 312.0L17.3 348.0" stroke="#15130f" stroke-width="2" opacity=".35"/><path d="M-252.9 120.0L164.5 361.0" stroke="#15130f" stroke-width="2" opacity=".35"/><polygon points="-147.2,-215.0 164.5,-35.0 164.5,265.0 -147.2,85.0" fill="#fff" stroke="#15130f" stroke-width="3" stroke-linejoin="round" /><polygon points="164.5,-35.0 311.8,-120.0 311.8,180.0 164.5,265.0" fill="#ffb3d9" stroke="#15130f" stroke-width="3" stroke-linejoin="round" /><polygon points="0.0,-300.0 311.8,-120.0 164.5,-35.0 -147.2,-215.0" fill="#fff" stroke="#15130f" stroke-width="3" stroke-linejoin="round" /><polygon points="0.0,-286.0 287.5,-120.0 164.5,-49.0 -123.0,-215.0" fill="#ffe3f1" stroke="#15130f" stroke-width="2.4" stroke-linejoin="round" /><g transform="matrix(0.866,-.5,0,1,183.6,6.0)"><path d="M34 26L6 58l28 32M92 26l28 32-28 32M74 12L52 104" fill="none" stroke="#15130f" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="matrix(0.866,-.5,0,1,190.5,138.0)"><rect width="110" height="66" fill="#4aa8ff" stroke="#15130f" stroke-width="3"/><path d="M55 0v66" stroke="#15130f" stroke-width="3"/><path d="M12 50L40 12M68 50L96 12" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></g><g transform="matrix(0.866,.5,0,1,-147.2,-215.0)"><rect width="360" height="30" fill="#15130f"/><circle cx="17" cy="15" r="5" fill="#ff6f22"/><circle cx="33" cy="15" r="5" fill="#ffd02e"/><circle cx="49" cy="15" r="5" fill="#4fcf85"/><rect x="68" y="6" width="276" height="18" rx="5" fill="#fff"/><text x="78" y="19.5" font-size="13" font-weight="600" fill="#15130f" id="endereco">Galerê</text><svg x="0" y="30" width="360" height="168" viewBox="0 0 360 168" preserveAspectRatio="none"><rect width="360" height="168" fill="#eee"/><image id="site" href="assets/telas/galere.webp" width="360" height="225"/></svg><path d="M0 30H360M0 198H360" stroke="#15130f" stroke-width="3"/><rect width="360" height="300" fill="none" stroke="#15130f" stroke-width="3"/></g><g transform="matrix(0.866,.5,0,1,-147.2,-7.0)"><rect x="28" y="6" width="186" height="60" fill="#4aa8ff" stroke="#15130f" stroke-width="3"/><path d="M50 54L82 14M66 58l30-38" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/><rect x="250" y="0" width="74" height="92" fill="#ff6f22" stroke="#15130f" stroke-width="3"/><circle cx="262" cy="54" r="4" fill="#15130f"/></g><polygon points="-147.2,-19.0 -112.6,1.0 -152.4,52.0 -187.1,32.0" fill="#ff93c9" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round" /><path d="M-187.1 32.0v7Q-169.7 64.0 -152.4 59.0v-7z" fill="#ff93c9" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round"/><polygon points="-112.6,1.0 -77.9,21.0 -117.8,72.0 -152.4,52.0" fill="#fff" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round" /><path d="M-152.4 52.0v7Q-135.1 84.0 -117.8 79.0v-7z" fill="#fff" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round"/><polygon points="-77.9,21.0 -43.3,41.0 -83.1,92.0 -117.8,72.0" fill="#ff93c9" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round" /><path d="M-117.8 72.0v7Q-100.5 104.0 -83.1 99.0v-7z" fill="#ff93c9" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round"/><polygon points="-43.3,41.0 -8.7,61.0 -48.5,112.0 -83.1,92.0" fill="#fff" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round" /><path d="M-83.1 92.0v7Q-65.8 124.0 -48.5 119.0v-7z" fill="#fff" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round"/><polygon points="-8.7,61.0 26.0,81.0 -13.9,132.0 -48.5,112.0" fill="#ff93c9" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round" /><path d="M-48.5 112.0v7Q-31.2 144.0 -13.9 139.0v-7z" fill="#ff93c9" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round"/><polygon points="26.0,81.0 60.6,101.0 20.8,152.0 -13.9,132.0" fill="#fff" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round" /><path d="M-13.9 132.0v7Q3.5 164.0 20.8 159.0v-7z" fill="#fff" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round"/><polygon points="60.6,101.0 95.3,121.0 55.4,172.0 20.8,152.0" fill="#ff93c9" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round" /><path d="M20.8 152.0v7Q38.1 184.0 55.4 179.0v-7z" fill="#ff93c9" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round"/><polygon points="95.3,121.0 129.9,141.0 90.1,192.0 55.4,172.0" fill="#fff" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round" /><path d="M55.4 172.0v7Q72.7 204.0 90.1 199.0v-7z" fill="#fff" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round"/><polygon points="129.9,141.0 164.5,161.0 124.7,212.0 90.1,192.0" fill="#ff93c9" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round" /><path d="M90.1 192.0v7Q107.4 224.0 124.7 219.0v-7z" fill="#ff93c9" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round"/><polygon points="164.5,161.0 124.7,212.0 164.5,189.0" fill="#ff93c9" stroke="#15130f" stroke-width="2.6" stroke-linejoin="round" /><g class="balao"><g transform="matrix(0.866,.5,0,1,65.8,-336.0)"><path d="M14 0H156q14 0 14 14V72q0 14-14 14H62L34 112V86H14Q0 86 0 72V14Q0 0 14 0z" fill="#15130f" stroke="#15130f" stroke-width="3" stroke-linejoin="round"/></g><g transform="matrix(0.866,.5,0,1,64.1,-335.0)"><path d="M14 0H156q14 0 14 14V72q0 14-14 14H62L34 112V86H14Q0 86 0 72V14Q0 0 14 0z" fill="#15130f" stroke="#15130f" stroke-width="3" stroke-linejoin="round"/></g><g transform="matrix(0.866,.5,0,1,62.4,-334.0)"><path d="M14 0H156q14 0 14 14V72q0 14-14 14H62L34 112V86H14Q0 86 0 72V14Q0 0 14 0z" fill="#15130f" stroke="#15130f" stroke-width="3" stroke-linejoin="round"/></g><g transform="matrix(0.866,.5,0,1,60.6,-333.0)"><path d="M14 0H156q14 0 14 14V72q0 14-14 14H62L34 112V86H14Q0 86 0 72V14Q0 0 14 0z" fill="#15130f" stroke="#15130f" stroke-width="3" stroke-linejoin="round"/></g><g transform="matrix(0.866,.5,0,1,58.9,-332.0)"><path d="M14 0H156q14 0 14 14V72q0 14-14 14H62L34 112V86H14Q0 86 0 72V14Q0 0 14 0z" fill="#15130f" stroke="#15130f" stroke-width="3" stroke-linejoin="round"/></g><g transform="matrix(0.866,.5,0,1,57.2,-331.0)"><path d="M14 0H156q14 0 14 14V72q0 14-14 14H62L34 112V86H14Q0 86 0 72V14Q0 0 14 0z" fill="#15130f" stroke="#15130f" stroke-width="3" stroke-linejoin="round"/></g><g transform="matrix(0.866,.5,0,1,55.4,-330.0)"><path d="M14 0H156q14 0 14 14V72q0 14-14 14H62L34 112V86H14Q0 86 0 72V14Q0 0 14 0z" fill="#15130f" stroke="#15130f" stroke-width="3" stroke-linejoin="round"/></g><g transform="matrix(0.866,.5,0,1,53.7,-329.0)"><path d="M14 0H156q14 0 14 14V72q0 14-14 14H62L34 112V86H14Q0 86 0 72V14Q0 0 14 0z" fill="#15130f" stroke="#15130f" stroke-width="3" stroke-linejoin="round"/></g><g transform="matrix(0.866,.5,0,1,52.0,-328.0)"><path d="M14 0H156q14 0 14 14V72q0 14-14 14H62L34 112V86H14Q0 86 0 72V14Q0 0 14 0z" fill="#15130f" stroke="#15130f" stroke-width="3" stroke-linejoin="round"/></g><g transform="matrix(0.866,.5,0,1,50.2,-327.0)"><path d="M14 0H156q14 0 14 14V72q0 14-14 14H62L34 112V86H14Q0 86 0 72V14Q0 0 14 0z" fill="#15130f" stroke="#15130f" stroke-width="3" stroke-linejoin="round"/></g><g transform="matrix(0.866,.5,0,1,48.5,-326.0)"><path d="M14 0H156q14 0 14 14V72q0 14-14 14H62L34 112V86H14Q0 86 0 72V14Q0 0 14 0z" fill="#15130f" stroke="#15130f" stroke-width="3" stroke-linejoin="round"/></g><g transform="matrix(0.866,.5,0,1,46.8,-325.0)"><path d="M14 0H156q14 0 14 14V72q0 14-14 14H62L34 112V86H14Q0 86 0 72V14Q0 0 14 0z" fill="#15130f" stroke="#15130f" stroke-width="3" stroke-linejoin="round"/></g><g transform="matrix(0.866,.5,0,1,45.0,-324.0)"><path d="M14 0H156q14 0 14 14V72q0 14-14 14H62L34 112V86H14Q0 86 0 72V14Q0 0 14 0z" fill="#15130f" stroke="#15130f" stroke-width="3" stroke-linejoin="round"/></g><g transform="matrix(0.866,.5,0,1,43.3,-323.0)"><path d="M14 0H156q14 0 14 14V72q0 14-14 14H62L34 112V86H14Q0 86 0 72V14Q0 0 14 0z" fill="#fff" stroke="#15130f" stroke-width="3" stroke-linejoin="round"/><text x="85" y="36" font-size="23" font-weight="800" text-anchor="middle" fill="#15130f">Oi! Quero</text><text x="85" y="64" font-size="21" font-weight="800" text-anchor="middle" fill="#15130f">um orçamento</text></g></g><path d="M-184.6 131.7L-158.6 146.7" fill="none" stroke="#15130f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-184.6 131.7L-158.6 146.7" fill="none" stroke="#ffd02e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-180.3 110.3L-154.3 125.3" fill="none" stroke="#15130f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-180.3 110.3L-154.3 125.3" fill="none" stroke="#ffd02e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-176.1 89.0L-150.1 104.0" fill="none" stroke="#15130f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-176.1 89.0L-150.1 104.0" fill="none" stroke="#ffd02e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-171.9 67.7L-145.9 82.7" fill="none" stroke="#15130f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-171.9 67.7L-145.9 82.7" fill="none" stroke="#ffd02e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-167.6 46.3L-141.6 61.3" fill="none" stroke="#15130f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-167.6 46.3L-141.6 61.3" fill="none" stroke="#ffd02e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-163.4 25.0L-137.4 40.0" fill="none" stroke="#15130f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-163.4 25.0L-137.4 40.0" fill="none" stroke="#ffd02e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-159.2 3.7L-133.2 18.7" fill="none" stroke="#15130f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-159.2 3.7L-133.2 18.7" fill="none" stroke="#ffd02e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-154.9 -17.7L-128.9 -2.7" fill="none" stroke="#15130f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-154.9 -17.7L-128.9 -2.7" fill="none" stroke="#ffd02e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-188.8 153.0L-150.7 -39.0" fill="none" stroke="#15130f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-188.8 153.0L-150.7 -39.0" fill="none" stroke="#ffd02e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-162.8 168.0L-124.7 -24.0" fill="none" stroke="#15130f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-162.8 168.0L-124.7 -24.0" fill="none" stroke="#ffd02e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(-155.9 66.0) scale(1)"><path d="M-4-24L-5-2M4-24L5-2" fill="none" stroke="#15130f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4-24L-5-2M4-24L5-2" fill="none" stroke="#2b3a8c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10-44q0-6 10-6t10 6l1 22h-22z" fill="#ff6f22" stroke="#15130f" stroke-width="2.4" stroke-linejoin="round"/><path d="M-7-42L-14-30" fill="none" stroke="#15130f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7-42L-14-30" fill="none" stroke="#ff6f22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7-42L20-58" fill="none" stroke="#15130f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7-42L20-58" fill="none" stroke="#ff6f22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-60" r="9.5" fill="#8d5a3b" stroke="#15130f" stroke-width="2.4"/><path d="M-9.6-61a9.6 9.6 0 0 1 19.2 0q-7-1-10-5-3 5-9.2 5z" fill="#15130f" stroke="#15130f" stroke-width="2"/><path d="M20-58L31-70" fill="none" stroke="#15130f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M20-58L31-70" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="-84" width="20" height="11" rx="3" transform="rotate(28 34 -78)" fill="#ff93c9" stroke="#15130f" stroke-width="2.4"/></g><g transform="translate(-67.5 235.0) scale(1)"><ellipse cx="0" cy="0" rx="17" ry="7" fill="#15130f" opacity=".18"/><path d="M-4-24L-5-2M4-24L5-2" fill="none" stroke="#15130f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4-24L-5-2M4-24L5-2" fill="none" stroke="#15130f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10-44q0-6 10-6t10 6l1 22h-22z" fill="#4aa8ff" stroke="#15130f" stroke-width="2.4" stroke-linejoin="round"/><path d="M-7-42L-11-27" fill="none" stroke="#15130f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7-42L-11-27" fill="none" stroke="#4aa8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7-42L14-44" fill="none" stroke="#15130f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7-42L14-44" fill="none" stroke="#4aa8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-11-60q0-13 11-13t11 13v14h-22z" fill="#7a3b16" stroke="#15130f" stroke-width="2.4"/><circle cx="0" cy="-60" r="9.5" fill="#f2c39b" stroke="#15130f" stroke-width="2.4"/><path d="M-9.6-61a9.6 9.6 0 0 1 19.2 0q-7-1-10-5-3 5-9.2 5z" fill="#7a3b16" stroke="#15130f" stroke-width="2"/><rect x="9" y="-53" width="9" height="15" rx="2" fill="#15130f"/></g><g transform="translate(13.9 260.0) scale(1)"><ellipse cx="0" cy="0" rx="17" ry="7" fill="#15130f" opacity=".18"/><path d="M-4-24L-5-2M4-24L5-2" fill="none" stroke="#15130f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4-24L-5-2M4-24L5-2" fill="none" stroke="#c2410c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10-44q0-6 10-6t10 6l1 22h-22z" fill="#fff" stroke="#15130f" stroke-width="2.4" stroke-linejoin="round"/><path d="M-7-42L-17-54" fill="none" stroke="#15130f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7-42L-17-54" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7-42L12-28" fill="none" stroke="#15130f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7-42L12-28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-60" r="9.5" fill="#6b4128" stroke="#15130f" stroke-width="2.4"/><path d="M-9.6-61a9.6 9.6 0 0 1 19.2 0q-7-1-10-5-3 5-9.2 5z" fill="#15130f" stroke="#15130f" stroke-width="2"/></g><g transform="translate(263.3 288.0) scale(1)"><ellipse cx="0" cy="0" rx="17" ry="7" fill="#15130f" opacity=".18"/><path d="M-4-24L-5-2M4-24L5-2" fill="none" stroke="#15130f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4-24L-5-2M4-24L5-2" fill="none" stroke="#2b3a8c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10-44q0-6 10-6t10 6l1 22h-22z" fill="#ffd02e" stroke="#15130f" stroke-width="2.4" stroke-linejoin="round"/><path d="M-7-42L-15-56" fill="none" stroke="#15130f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7-42L-15-56" fill="none" stroke="#ffd02e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7-42L15-56" fill="none" stroke="#15130f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7-42L15-56" fill="none" stroke="#ffd02e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-60" r="9.5" fill="#f2c39b" stroke="#15130f" stroke-width="2.4"/><path d="M-9.6-61a9.6 9.6 0 0 1 19.2 0q-7-1-10-5-3 5-9.2 5z" fill="#d98a1f" stroke="#15130f" stroke-width="2"/></g><g transform="matrix(0.866,-.5,0,1,190.5,166.0)"><path d="M0 0L0 92L22 72L38 106L56 98L40 64L70 62z" fill="#15130f" stroke="#15130f" stroke-width="4" stroke-linejoin="round"/></g><g transform="matrix(0.866,-.5,0,1,192.3,167.0)"><path d="M0 0L0 92L22 72L38 106L56 98L40 64L70 62z" fill="#15130f" stroke="#15130f" stroke-width="4" stroke-linejoin="round"/></g><g transform="matrix(0.866,-.5,0,1,194.0,168.0)"><path d="M0 0L0 92L22 72L38 106L56 98L40 64L70 62z" fill="#15130f" stroke="#15130f" stroke-width="4" stroke-linejoin="round"/></g><g transform="matrix(0.866,-.5,0,1,195.7,169.0)"><path d="M0 0L0 92L22 72L38 106L56 98L40 64L70 62z" fill="#15130f" stroke="#15130f" stroke-width="4" stroke-linejoin="round"/></g><g transform="matrix(0.866,-.5,0,1,197.4,170.0)"><path d="M0 0L0 92L22 72L38 106L56 98L40 64L70 62z" fill="#15130f" stroke="#15130f" stroke-width="4" stroke-linejoin="round"/></g><g transform="matrix(0.866,-.5,0,1,199.2,171.0)"><path d="M0 0L0 92L22 72L38 106L56 98L40 64L70 62z" fill="#15130f" stroke="#15130f" stroke-width="4" stroke-linejoin="round"/></g><g transform="matrix(0.866,-.5,0,1,200.9,172.0)"><path d="M0 0L0 92L22 72L38 106L56 98L40 64L70 62z" fill="#15130f" stroke="#15130f" stroke-width="4" stroke-linejoin="round"/></g><g transform="matrix(0.866,-.5,0,1,202.6,173.0)"><path d="M0 0L0 92L22 72L38 106L56 98L40 64L70 62z" fill="#fff" stroke="#15130f" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(180.1 312.0) scale(1)"><ellipse cx="0" cy="0" rx="17" ry="7" fill="#15130f" opacity=".18"/><path d="M-4-24L-5-2M4-24L5-2" fill="none" stroke="#15130f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4-24L-5-2M4-24L5-2" fill="none" stroke="#15130f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10-44q0-6 10-6t10 6l1 22h-22z" fill="#ff93c9" stroke="#15130f" stroke-width="2.4" stroke-linejoin="round"/><path d="M-7-42L4-62" fill="none" stroke="#15130f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7-42L4-62" fill="none" stroke="#ff93c9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7-42L17-62" fill="none" stroke="#15130f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7-42L17-62" fill="none" stroke="#ff93c9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-11-60q0-13 11-13t11 13v14h-22z" fill="#15130f" stroke="#15130f" stroke-width="2.4"/><circle cx="0" cy="-60" r="9.5" fill="#8d5a3b" stroke="#15130f" stroke-width="2.4"/><path d="M-9.6-61a9.6 9.6 0 0 1 19.2 0q-7-1-10-5-3 5-9.2 5z" fill="#15130f" stroke="#15130f" stroke-width="2"/></g><g transform="translate(-249.4 164.0) scale(1)"><ellipse cx="0" cy="0" rx="17" ry="7" fill="#15130f" opacity=".18"/><path d="M-4-24L-5-2M4-24L5-2" fill="none" stroke="#15130f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4-24L-5-2M4-24L5-2" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10-44q0-6 10-6t10 6l1 22h-22z" fill="#4fcf85" stroke="#15130f" stroke-width="2.4" stroke-linejoin="round"/><path d="M-7-42L-13-30" fill="none" stroke="#15130f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7-42L-13-30" fill="none" stroke="#4fcf85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7-42L16-56" fill="none" stroke="#15130f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7-42L16-56" fill="none" stroke="#4fcf85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-60" r="9.5" fill="#f2c39b" stroke="#15130f" stroke-width="2.4"/><path d="M-9.6-61a9.6 9.6 0 0 1 19.2 0q-7-1-10-5-3 5-9.2 5z" fill="#15130f" stroke="#15130f" stroke-width="2"/></g></svg></div><!-- fim da loja -->
+      <svg class="onda" aria-hidden="true"><use href="#onda"/></svg>
     </section>
 
     <section class="projetos" id="projetos">
+      <div class="fachada"><p id="rotulo-fachada">Troque o site da fachada</p><div class="troca" role="group" aria-labelledby="rotulo-fachada"><button type="button" aria-pressed="true" data-tela="galere">Galerê</button><button type="button" aria-pressed="false" data-tela="thaysa">Thaysa Arquiteta</button><button type="button" aria-pressed="false" data-tela="mercado">Mercado Pro Clubs</button><button type="button" aria-pressed="false" data-tela="maos">Mãos na Escola</button></div></div>
       <h2>Projetos que já fiz</h2>
       <p class="sub">Toque em um projeto para ver o vídeo dele funcionando.</p>
       <ul class="grade">
@@ -123,98 +63,47 @@
           <button class="capa" type="button" data-video="thaysa" data-link="https://thaysa-arquiteta.vercel.app/" data-acao="Abrir o site" aria-label="Ver o vídeo: Thaysa Arquiteta"><img src="assets/projetos/thaysa.webp" alt="Telas do projeto Thaysa Arquiteta no computador e no celular" width="918" height="468" loading="lazy"><span class="ver"><svg class="icone" aria-hidden="true"><use href="#i-play"/></svg>Ver funcionando</span></button>
           <div><h3>Thaysa Arquiteta</h3><p>Site de um escritório de arquitetura de Nova Iguaçu, com projetos e pedido de orçamento</p></div>
         </li>
-        <li class="projeto medio">
+        <li class="projeto">
           <button class="capa" type="button" data-video="clinica" data-link="clinica/index.html" data-acao="Abrir o site" aria-label="Ver o vídeo: Dente de Leão"><img src="assets/projetos/clinica.webp" alt="Telas do projeto Dente de Leão no computador e no celular" width="918" height="468" loading="lazy"><span class="ver"><svg class="icone" aria-hidden="true"><use href="#i-play"/></svg>Ver funcionando</span></button>
           <div><h3>Dente de Leão</h3><p>Site de clínica odontológica para quem tem medo de dentista. Projeto de demonstração, com uma clínica fictícia</p></div>
         </li>
-        <li class="projeto medio">
+        <li class="projeto">
           <button class="capa" type="button" data-video="painel" data-link="" data-acao="Sem acesso público" aria-label="Ver o vídeo: Painel de Gestão"><img src="assets/projetos/painel.webp" alt="Telas do projeto Painel de Gestão no computador e no celular" width="918" height="468" loading="lazy"><span class="ver"><svg class="icone" aria-hidden="true"><use href="#i-play"/></svg>Ver funcionando</span></button>
           <div><h3>Painel de Gestão</h3><p>Sistema interno das secretarias da Prefeitura de Nova Iguaçu, mostrado com dados de exemplo</p></div>
         </li>
-        <li class="projeto medio">
+        <li class="projeto">
           <button class="capa" type="button" data-video="mercado" data-link="https://www.mercadoproclubs.com/" data-acao="Abrir o site" aria-label="Ver o vídeo: Mercado Pro Clubs"><img src="assets/projetos/mercado.webp" alt="Telas do projeto Mercado Pro Clubs no computador e no celular" width="918" height="468" loading="lazy"><span class="ver"><svg class="icone" aria-hidden="true"><use href="#i-play"/></svg>Ver funcionando</span></button>
           <div><h3>Mercado Pro Clubs</h3><p>Quem joga Pro Clubs no EA FC monta sua carta, procura clube e entra em torneios. Clubes e vagas do vídeo são de exemplo</p></div>
         </li>
-        <li class="projeto medio">
+        <li class="projeto">
           <button class="capa" type="button" data-video="galere" data-link="https://www.xn--galer-lsa.com/" data-acao="Abrir o site" aria-label="Ver o vídeo: Galerê"><img src="assets/projetos/galere.webp" alt="Telas do projeto Galerê no computador e no celular" width="918" height="468" loading="lazy"><span class="ver"><svg class="icone" aria-hidden="true"><use href="#i-play"/></svg>Ver funcionando</span></button>
           <div><h3>Galerê</h3><p>Doze jogos no navegador do celular: sete para jogar com os amigos, cinco para jogar sozinho</p></div>
         </li>
-        <li class="projeto medio">
+        <li class="projeto">
           <button class="capa" type="button" data-video="maos" data-link="" data-acao="Em construção" aria-label="Ver o vídeo: Mãos na Escola"><img src="assets/projetos/maos.webp" alt="Telas do projeto Mãos na Escola no computador e no celular" width="918" height="468" loading="lazy"><span class="ver"><svg class="icone" aria-hidden="true"><use href="#i-play"/></svg>Ver funcionando</span></button>
           <div><h3>Mãos na Escola</h3><span class="obra">Em construção</span><p>Aplicativo para mutirões de sábado nas escolas, uma proposta para a Prefeitura com dados de exemplo</p></div>
         </li>
-        <li class="projeto medio">
+        <li class="projeto">
           <button class="capa" type="button" data-video="juntinhos" data-link="https://github.com/Nicolas-Batalha/la-os" data-acao="Ver o código" aria-label="Ver o vídeo: Juntinhos"><img src="assets/projetos/juntinhos.webp" alt="Telas do projeto Juntinhos no computador e no celular" width="918" height="468" loading="lazy"><span class="ver"><svg class="icone" aria-hidden="true"><use href="#i-play"/></svg>Ver funcionando</span></button>
           <div><h3>Juntinhos</h3><p>Aplicativo para um casal guardar dinheiro junto, mostrado com dados de exemplo</p></div>
         </li>
       </ul>
-      <p class="estudos">Trabalho com HTML, CSS, JavaScript, TypeScript, React, Supabase e Firebase. Do começo, quando eu estava estudando: <a href="https://github.com/Nicolas-Batalha/jornada-viagem-">Jornada Viagem</a>, <a href="https://github.com/Nicolas-Batalha/alurabooks">AluraBooks</a> e <a href="https://github.com/Nicolas-Batalha/aluraplus">AluraPlus</a>.</p>
+      <svg class="onda" aria-hidden="true"><use href="#onda"/></svg>
     </section>
 
     <section class="passos" id="como-funciona">
-      <div class="fixo">
-        <h2>Do primeiro contato ao site no ar</h2>
-        <ol>
-          <li><h3>Conversa</h3><p>Você conta o que o negócio faz e o que o cliente precisa encontrar.</p></li>
-          <li><h3>Desenho</h3><p>Eu mostro como as telas vão ficar, no celular e no computador.</p></li>
-          <li><h3>Construção</h3><p>Programo o site e, quando precisa, o login, o painel e o banco de dados.</p></li>
-          <li><h3>No ar</h3><p>Publico no seu endereço e posso continuar cuidando dele.</p></li>
-        </ol>
-        <!-- O site que se monta com a rolagem (js/rolagem.js). Sem movimento, aparece pronto. -->
-        <div class="palco" aria-hidden="true">
-          <div class="papo">
-            <p>Oi! Quero um site para o meu negócio</p>
-            <p class="minha">Boa! O que o seu cliente mais procura?</p>
-            <p>Ver os serviços e chamar no WhatsApp</p>
-          </div>
-          <div class="navegador">
-            <div class="barra"><span data-endereco></span></div>
-            <div class="obra-site">
-              <div class="rascunho"><i></i><i></i><div><i></i><i></i><i></i></div><i></i><i></i><i></i><i></i></div>
-              <div class="mini">
-              <div class="mini-topo"><b data-nome></b><span data-acao></span></div>
-              <div class="mini-meio">
-                <div><p class="mini-titulo" data-titulo></p><span class="mini-botao"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-acao></span></span></div>
-                <svg class="mini-figura" aria-hidden="true"><use href="#i-salao"/></svg>
-              </div>
-              <ul data-servicos></ul>
-            </div>
-            </div>
-          </div>
-          <div class="celular"><div class="mini">
-              <div class="mini-topo"><b data-nome></b><span data-acao></span></div>
-              <div class="mini-meio">
-                <div><p class="mini-titulo" data-titulo></p><span class="mini-botao"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-acao></span></span></div>
-                <svg class="mini-figura" aria-hidden="true"><use href="#i-salao"/></svg>
-              </div>
-              <ul data-servicos></ul>
-            </div></div>
-          <span class="no-ar">No ar</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="dentro" id="por-dentro">
-      <div class="dentro-texto">
-        <h2>Este código está funcionando agora</h2>
-        <p>É do Juntinhos, meu aplicativo para casais. Ele divide a conta da casa pelo que cada um ganha, sem perder nem um centavo. Mexa nos valores e veja o cálculo mudar.</p>
-        <div class="conta">
-          <label>Ana ganha <output id="v-ana"></output><input type="range" id="r-ana" min="0" max="8000" step="50" value="3200"></label>
-          <label>Beto ganha <output id="v-beto"></output><input type="range" id="r-beto" min="0" max="8000" step="50" value="2100"></label>
-          <label>Conta da casa <output id="v-total"></output><input type="range" id="r-total" min="100" max="4000" step="10" value="2000"></label>
-          <div class="divisao" aria-hidden="true"><span id="d-ana"></span><span id="d-beto"></span></div>
-          <p class="resposta" id="resposta" role="status"></p>
-        </div>
-      </div>
-      <figure class="editor">
-        <div class="abas"><span class="ativa">plan.ts</span></div>
-        <pre class="folha" tabindex="0" aria-label="Trecho do código da divisão"><code><span class="l"><i class="k">export</i> <i class="k">function</i> <i class="f">suggestContributions</i>(incomes, total) {</span><span class="l" data-valor="soma">  <i class="k">const</i> sum = incomes.<i class="f">reduce</i>(</span><span class="l">    (s, x) =&gt; s + <i class="t">Math</i>.<i class="f">max</i>(<i class="n">0</i>, x.income), <i class="n">0</i>)</span><span class="l" data-valor="peso">  <i class="k">const</i> weights = incomes.<i class="f">map</i>((x) =&gt; sum &gt; <i class="n">0</i></span><span class="l">    ? <i class="t">Math</i>.<i class="f">max</i>(<i class="n">0</i>, x.income) / sum</span><span class="l">    : <i class="n">1</i> / incomes.length)</span><span class="l" data-valor="base">  <i class="k">const</i> base = weights.<i class="f">map</i>(</span><span class="l">    (w) =&gt; <i class="t">Math</i>.<i class="f">floor</i>(total * w))</span><span class="l" data-valor="sobra">  <i class="k">let</i> leftover = total - base.<i class="f">reduce</i>(</span><span class="l">    (s, v) =&gt; s + v, <i class="n">0</i>)</span></code></pre>
-        <figcaption>Trecho sem os tipos do TypeScript. <a href="https://github.com/Nicolas-Batalha/la-os/blob/HEAD/src/domain/plan.ts">Ver o arquivo no GitHub</a></figcaption>
-      </figure>
+      <h2>Como funciona</h2>
+      <ol>
+        <li><div class="quadro"><img src="assets/desenhos/conversa.svg" alt="" width="408" height="432" loading="lazy"></div><h3>Conversa</h3><p>Você conta o que o negócio faz e o que o cliente precisa encontrar.</p></li>
+        <li><div class="quadro"><img src="assets/desenhos/desenho.svg" alt="" width="408" height="432" loading="lazy"></div><h3>Desenho</h3><p>Eu mostro como as telas vão ficar, no celular e no computador.</p></li>
+        <li><div class="quadro"><img src="assets/desenhos/construcao.svg" alt="" width="408" height="432" loading="lazy"></div><h3>Construção</h3><p>Programo o site e, quando precisa, o login, o painel e o banco de dados.</p></li>
+        <li><div class="quadro"><img src="assets/desenhos/no-ar.svg" alt="" width="408" height="432" loading="lazy"></div><h3>No ar</h3><p>Publico no seu endereço e posso continuar cuidando dele.</p></li>
+      </ol>
+      <svg class="onda" aria-hidden="true"><use href="#onda"/></svg>
     </section>
 
     <section class="orcamento" id="orcamento">
-      <h2>Monte o seu e veja o valor na hora</h2>
+      <h2>Escolha e veja o valor na hora</h2>
       <form id="pedido">
         <div class="escolhas">
           <fieldset>
@@ -245,10 +134,32 @@
         <div class="resumo">
           <p class="total" aria-live="polite"><span id="rotulo-total">Total</span> <strong id="total"></strong> <small id="por-mes"></small></p>
           <p class="aviso" id="aviso-previa">Sua mensagem fica assim:</p>
-          <div class="balao" id="previa" role="group" aria-labelledby="aviso-previa"></div>
-          <button class="botao zap"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Enviar no WhatsApp</button>
+          <div class="balao-msg" id="previa" role="group" aria-labelledby="aviso-previa"></div>
+          <button class="botao cheio zap"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Enviar no WhatsApp</button>
         </div>
       </form>
+      <svg class="onda" aria-hidden="true"><use href="#onda"/></svg>
+    </section>
+
+    <section class="sobre" id="sobre">
+      <!-- Quando houver uma foto do Nicolas, ponha antes do texto: <img src="assets/nicolas.webp" alt="Nicolas Batalha" width="480" height="560"> -->
+      <h2>Nicolas <br>Batalha</h2>
+      <div class="sobre-texto">
+        <p class="fala">Você fala direto comigo, do primeiro oi até o site no ar.</p>
+        <p>Sou desenvolvedor. Desenho as telas, escrevo o código e publico. Trabalho com HTML, CSS, JavaScript, TypeScript, React, Supabase e Firebase.</p>
+        <p>Do começo, quando eu estava estudando: <a href="https://github.com/Nicolas-Batalha/jornada-viagem-">Jornada Viagem</a>, <a href="https://github.com/Nicolas-Batalha/alurabooks">AluraBooks</a> e <a href="https://github.com/Nicolas-Batalha/aluraplus">AluraPlus</a>.</p>
+      </div>
+      <figure><pre tabindex="0" role="region" aria-label="Trecho de código do Juntinhos"><code><i class="k">export</i> <i class="k">function</i> <i class="f">suggestContributions</i>(incomes, total) {
+  <i class="k">const</i> sum = incomes.<i class="f">reduce</i>(
+    (s, x) =&gt; s + <i class="t">Math</i>.<i class="f">max</i>(<i class="n">0</i>, x.income), <i class="n">0</i>)
+  <i class="k">const</i> weights = incomes.<i class="f">map</i>((x) =&gt; sum &gt; <i class="n">0</i>
+    ? <i class="t">Math</i>.<i class="f">max</i>(<i class="n">0</i>, x.income) / sum
+    : <i class="n">1</i> / incomes.length)
+  <i class="k">const</i> base = weights.<i class="f">map</i>(
+    (w) =&gt; <i class="t">Math</i>.<i class="f">floor</i>(total * w))
+  <i class="k">let</i> leftover = total - base.<i class="f">reduce</i>(
+    (s, v) =&gt; s + v, <i class="n">0</i>)</code></pre><figcaption>Código do Juntinhos: divide a conta da casa pelo que cada um ganha. <a href="https://github.com/Nicolas-Batalha/la-os">Ver no GitHub</a></figcaption></figure>
+      <svg class="onda" aria-hidden="true"><use href="#onda"/></svg>
     </section>
 
     <section class="duvidas" id="duvidas">
@@ -261,19 +172,21 @@
         <details><summary>Não tenho logo nem textos prontos. E agora?</summary><p>Posso fazer os dois. É só marcar “Logo e cores da marca” e “Escrever os textos” no orçamento.</p></details>
         <details><summary>Consigo mudar o site depois?</summary><p>Sim. Com o painel, você mesmo edita. Se preferir não mexer, a manutenção mensal deixa os ajustes comigo.</p></details>
       </div>
+      <svg class="onda" aria-hidden="true"><use href="#onda"/></svg>
     </section>
 
     <section class="contato" id="contato">
-      <!-- Quando houver uma foto do Nicolas: <img class="foto" src="assets/nicolas.webp" alt="Nicolas Batalha" width="160" height="160"> -->
       <h2>Vamos colocar o seu negócio no ar?</h2>
-      <a class="botao" href="#orcamento">Montar meu orçamento</a>
-      <ul>
-        <li id="linha-whatsapp" hidden><a href="#"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a></li>
-        <!-- Instagram: <li><a href="https://instagram.com/USUARIO"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li> -->
-        <li><a href="https://github.com/Nicolas-Batalha"><svg class="icone" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a></li>
-      </ul>
+      <div class="acoes"><a class="botao cheio" data-zap href="#orcamento"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chamar no WhatsApp</a><a class="botao" href="#orcamento">Montar meu orçamento</a></div>
+      <img class="gente" src="assets/desenhos/gente.svg" alt="" width="380" height="86" loading="lazy">
     </section>
   </main>
+
+  <footer class="rodape">
+    <span>Nicolas Batalha</span>
+    <!-- Instagram: <a href="https://instagram.com/USUARIO"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a> -->
+    <a href="https://github.com/Nicolas-Batalha"><svg class="icone" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+  </footer>
 
   <dialog id="janela" aria-labelledby="janela-nome">
     <button class="fecha" type="button" aria-label="Fechar"><svg class="icone" aria-hidden="true"><use href="#i-fechar"/></svg></button>
