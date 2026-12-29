@@ -5,8 +5,10 @@ Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no comput
 - `index.html`: todo o conteúdo
 - `css/estilo.css`: visual (cores no `:root`; letra Gabarito)
 - `js/amostra.js`: site de exemplo do topo (nomes, frases e serviços de cada ramo)
+- `js/filme.js`: vídeo em 3D do topo (toca sozinho, tem botão de pausa)
+- `assets/3d/`: esse vídeo, feito no Blender, com 6 s que se repetem sem emenda; `topo` é o largo e `topo-celular` é o em pé. O site de exemplo é HTML por cima dele, encaixado na janela pela classe `.site`
 - `js/projetos.js`: janela do vídeo
-- `js/rolagem.js`: portas que sobem nos projetos e o site que se monta nos passos (usa o GSAP, em `js/vendor/`)
+- `js/rolagem.js`: portas que sobem nos projetos, o site que se monta nos passos e os desenhos em 2D do orçamento, das dúvidas e da lojinha do final (usa o GSAP, em `js/vendor/`). Nos desenhos, `data-a` diz como cada peça entra e `data-o`, a ordem; o letreiro da lojinha leva o nome digitado no topo
 - `clinica/`: site de demonstração da clínica fictícia Dente de Leão (usa o GSAP de `js/vendor/`; o WhatsApp do autor fica em `data-autor`)
   - visual inspirado na segunda referência enviada (modelo de clínica em azul, com círculo no topo e galeria); a versão anterior, em mosaico, está no commit `585c74a`; a versão com foto no topo e bolhas, no commit `4942d6a`; o dente girando na rolagem, no commit `e5accd8`; com objetos 3D na página toda, no commit `7c19a28`
   - identidade: títulos em Unbounded, textos em Onest, logo do dente com a flor; resumo em `clinica/marca.html`
@@ -16,6 +18,8 @@ Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no comput
 - `js/orcamento.js`: soma o orçamento e escreve a mensagem do WhatsApp
 
 Sobraram da versão anterior e não são mais usados: `assets/telas/` e `assets/icones/`. Os ícones são do Phosphor e do Simple Icons.
+
+A versão do portfólio sem 3D está no commit `3bab433`.
 
 ## Ligar o WhatsApp
 

@@ -11,6 +11,27 @@ if (window.gsap && window.ScrollTrigger) {
     return porta;
   };
 
+  // desenhos em 2D: cada peça entra de um jeito (data-a) e na sua vez (data-o)
+  const entradas = {
+    risca: { strokeDashoffset: 1, autoAlpha: 0 },
+    enche: { scaleY: 0, transformOrigin: '50% 100%' },
+    abre: { scaleY: 7, transformOrigin: '50% 0%' },
+    cresce: { scale: 0, transformOrigin: '50% 50%' },
+    sobe: { y: 60, autoAlpha: 0 },
+    desce: { y: -60, autoAlpha: 0 },
+    esq: { x: 80, autoAlpha: 0 },
+    dir: { x: -80, autoAlpha: 0 },
+  };
+  const montar = (desenho, opcoes) => {
+    const linha = gsap.timeline({ defaults: { duration: 1, ease: 'power2.out' }, ...opcoes });
+    desenho.querySelectorAll('[data-a]').forEach((peca) => {
+      if (peca.dataset.a === 'risca') gsap.set(peca, { strokeDasharray: '1 1' });
+      linha.from(peca, entradas[peca.dataset.a], Number(peca.dataset.o));
+    });
+    return linha;
+  };
+  const rola = (trigger, start, end) => ({ trigger, start, end, scrub: 0.6 });
+
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     // topo: a porta do site de exemplo abre uma vez, ao carregar
     const entrada = porPorta(document.querySelector('.amostra .mini'));
@@ -38,8 +59,31 @@ if (window.gsap && window.ScrollTrigger) {
     const pedido = document.querySelector('#pedido');
     pedido.addEventListener('input', pular);
 
+    // orçamento: o desenho do projeto escolhido se monta na rolagem e de novo a cada troca
+    const tipo = document.querySelector('.tipo');
+    let desenhando = montar(tipo.querySelector('.desenho:not([hidden])'), { scrollTrigger: rola(tipo, 'top 88%', 'top 38%') });
+    const trocar = (e) => {
+      if (e.target.name !== 'tipo') return;
+      desenhando.scrollTrigger?.kill();
+      desenhando.progress(1).kill();
+      desenhando = montar(tipo.querySelector('.desenho:not([hidden])')).timeScale(3.5);
+    };
+    pedido.addEventListener('change', trocar);
+
+    // dúvidas: a conversa aparece e as linhas se traçam
+    const conversa = document.querySelector('.conversa');
+    montar(conversa, { scrollTrigger: rola(conversa, 'top 90%', 'top 38%') });
+    gsap.utils.toArray('.duvidas details').forEach((duvida) => {
+      gsap.fromTo(duvida, { '--traco': 0 }, { '--traco': 1, ease: 'none', scrollTrigger: rola(duvida, 'top 96%', 'top 62%') });
+    });
+
+    // final: a lojinha se constrói e abre a porta
+    const lojinha = document.querySelector('.lojinha');
+    montar(lojinha, { scrollTrigger: rola(lojinha, 'top 92%', 'bottom bottom') });
+
     return () => {
       pedido.removeEventListener('input', pular);
+      pedido.removeEventListener('change', trocar);
       [entrada, ...portas].forEach((porta) => porta.remove());
     };
   });

@@ -43,6 +43,10 @@ const atualizar = () => {
 };
 
 pedido.addEventListener('input', atualizar);
+pedido.addEventListener('change', (e) => {
+  if (e.target.name !== 'tipo') return;
+  document.querySelectorAll('.tipo .desenho').forEach((desenho) => { desenho.toggleAttribute('hidden', desenho.dataset.tipo !== e.target.value); });
+});
 pedido.addEventListener('submit', (e) => {
   e.preventDefault();
   location.href = `https://wa.me/${numero}?text=${encodeURIComponent(escreverMensagem())}`;

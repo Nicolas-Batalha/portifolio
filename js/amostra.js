@@ -19,6 +19,9 @@ const escrever = (seletor, texto) => document.querySelectorAll(seletor).forEach(
 const mostrarNome = () => {
   const nome = campoNome.value.trim();
   escrever('[data-nome]', nome || 'Seu negócio');
+  // no letreiro da lojinha, nome comprido usa letra menor
+  const letreiro = document.querySelector('[data-letreiro]');
+  letreiro.style.fontSize = `${Math.min(46, 740 / letreiro.textContent.length)}px`;
   escrever('[data-endereco]', `${endereco(nome)}.com.br`);
 };
 
