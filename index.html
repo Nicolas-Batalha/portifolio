@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nicolas Batalha | Desenvolvedor de software</title>
+  <title>Nicolas Batalha | Desenvolvedor de sistemas</title>
   <meta name="description" content="Portfólio de Nicolas Batalha: sistemas, sites e aplicativos, do banco de dados até a tela.">
-  <meta name="theme-color" content="#1f1a2b">
+  <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Nicolas Batalha | Desenvolvedor de software">
+  <meta property="og:title" content="Nicolas Batalha | Desenvolvedor de sistemas">
   <meta property="og:description" content="Sistemas, sites e aplicativos, do banco de dados até a tela.">
   <meta property="og:url" content="https://portifolio-eight-orcin.vercel.app/">
   <meta property="og:image" content="https://portifolio-eight-orcin.vercel.app/assets/previa.png">
@@ -16,16 +16,17 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=JetBrains+Mono:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo:wght@400;700&family=Orbitron:wght@500;900&display=swap">
   <link rel="stylesheet" href="css/estilo.css">
-  <script src="js/editor.js" defer></script>
+  <script src="js/projetos.js" defer></script>
+  <script src="js/contato.js" defer></script>
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="js/rolagem.js" defer></script>
 </head>
-<body>
+<body id="inicio">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.500 1.400-4.500-2.300-6-3m12 5v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.6-.6 1.200-.5 2V21"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></symbol>
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="m3 21 1.700-5A9 9 0 1 1 8 19.300z"/><path d="M9 9c0 3.500 2.500 6 6 6l1-2-2.200-1-1 .8a5 5 0 0 1-1.600-1.600l.8-1L11 8z"/></symbol>
   </svg>
@@ -33,150 +34,153 @@
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topo miolo">
-    <a class="marca" href="./"><img src="assets/logo.svg" alt="" width="44" height="44">nicolas batalha</a>
-    <nav aria-label="Principal">
-      <a href="#projetos">Projetos</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#contato">Contato</a>
-    </nav>
+    <a class="marca" href="#inicio">NicolasBatalha</a>
+    <nav class="menu" aria-label="Principal"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#servicos">O que faço</a><a href="#contato">Contato</a></nav>
+    <a class="rede" href="https://github.com/Nicolas-Batalha" aria-label="GitHub"><svg class="icone" aria-hidden="true"><use href="#i-github"/></svg></a>
+    <button class="abre-menu" type="button" popovertarget="menu-celular" aria-label="Abrir o menu"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+    <nav class="menu-celular" id="menu-celular" popover aria-label="Menu"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#servicos">O que faço</a><a href="#contato">Contato</a></nav>
   </header>
 
   <main id="conteudo">
-    <section class="abertura miolo">
-      <div>
-        <h1>Nicolas Batalha</h1>
-        <p>Desenvolvedor de software. Faço sistemas, sites e aplicativos, do banco de dados até a tela.</p>
-        <!-- Instagram e WhatsApp: quando tiver os dados, acrescentar aqui
-             <a class="botao" href="https://instagram.com/USUARIO"> e <a class="botao" href="https://wa.me/55DDDNUMERO">,
-             com os ícones #i-instagram e #i-whatsapp. Repetir na seção Contato e na aba contato.ts. -->
-        <div class="redes">
-          <a class="botao principal" href="#projetos">Ver projetos</a>
-          <a class="botao" href="https://github.com/Nicolas-Batalha"><svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+    <section class="abertura">
+      <div class="miolo">
+        <div class="chamada">
+          <h1><span class="nome">Nicolas Batalha</span> Desenvolvedor de sistemas</h1>
+          <p>Faço sistemas, sites e aplicativos, do banco de dados até a tela.</p>
+          <a class="botao" href="#contato">Vamos conversar</a>
+        </div>
+        <!-- Quando houver uma foto do Nicolas (recortada, fundo transparente), ela entra no lugar de .fones -->
+        <div class="cena">
+          <img class="raio" src="assets/hero/raio.webp" alt="" width="960" height="990">
+          <img class="raio direito" src="assets/hero/raio.webp" alt="" width="960" height="990">
+          <div class="fones">
+            <img src="assets/hero/juntinhos.webp" alt="Tela do Juntinhos no celular" width="600" height="1298">
+            <img src="assets/hero/mercado.webp" alt="Tela do Mercado Pro Clubs no celular" width="600" height="1298">
+            <img src="assets/hero/galere.webp" alt="Tela do Galerê no celular" width="600" height="1298">
+          </div>
+          <img class="bloco ts" src="assets/hero/ts.webp" alt="" width="520" height="520">
+          <img class="bloco sql" src="assets/hero/sql.webp" alt="" width="520" height="520">
         </div>
       </div>
+    </section>
 
-      <div class="editor">
-        <div class="abas" role="tablist" aria-label="Arquivos">
-          <button type="button" role="tab" id="aba-nicolas" aria-controls="arq-nicolas" aria-selected="true">nicolas.ts</button>
-          <button type="button" role="tab" id="aba-projetos" aria-controls="arq-projetos" aria-selected="false">projetos.ts</button>
-          <button type="button" role="tab" id="aba-contato" aria-controls="arq-contato" aria-selected="false">contato.ts</button>
-        </div>
-          <pre id="arq-nicolas" role="tabpanel" aria-labelledby="aba-nicolas" tabindex="0"><code><span style="--n:0"><b>export const</b> nicolas = {</span><span style="--n:1">  <i>nome</i>: <span class="str">"Nicolas Batalha"</span>,</span><span style="--n:2">  <i>trabalho</i>: <span class="str">"Desenvolvedor de software"</span>,</span><span style="--n:3">  <i>faz</i>: [<span class="str">"sistemas"</span>, <span class="str">"sites"</span>, <span class="str">"aplicativos"</span>],</span><span style="--n:4">  <i>telas</i>: [<span class="str">"React"</span>, <span class="str">"TypeScript"</span>],</span><span style="--n:5">  <i>dados</i>: [<span class="str">"Supabase"</span>, <span class="str">"Firebase"</span>],</span><span style="--n:6">}</span></code></pre>
-          <pre id="arq-projetos" role="tabpanel" aria-labelledby="aba-projetos" tabindex="0"><code><span style="--n:0"><b>export const</b> projetos = [</span><span style="--n:1">  <span class="str">"Galerê"</span>, <span class="str">"Mercado Pro Clubs"</span>,</span><span style="--n:2">  <span class="str">"Painel de Gestão"</span>, <span class="str">"Mãos na Escola"</span>,</span><span style="--n:3">  <span class="str">"Ofertas que Valem"</span>, <span class="str">"Convitô"</span>,</span><span style="--n:4">  <span class="str">"Thaysa Arquiteta"</span>, <span class="str">"Juntinhos"</span>,</span><span style="--n:5">  <span class="str">"Planejet"</span>,</span><span style="--n:6">]</span></code></pre>
-          <pre id="arq-contato" role="tabpanel" aria-labelledby="aba-contato" tabindex="0"><code><span style="--n:0"><b>export const</b> contato = {</span><span style="--n:1">  <i>github</i>: <span class="str">"Nicolas-Batalha"</span>,</span><span style="--n:2">}</span></code></pre>
+    <section class="sobre" id="sobre">
+      <div class="miolo">
+        <h2>Sobre mim</h2>
+        <p>Cuido do projeto inteiro: o desenho das telas, o código, o banco de dados e a publicação. Já fiz sistema para a Prefeitura de Nova Iguaçu, site para escritório de arquitetura e jogos para a roda de amigos.</p>
+      </div>
+      <div class="fita" role="group" aria-label="Ferramentas que uso">
+        <ul><li>HTML, CSS e JavaScript</li><li>React</li><li>TypeScript</li><li>Supabase</li><li>Firebase</li><li>Vercel</li></ul><ul aria-hidden="true"><li>HTML, CSS e JavaScript</li><li>React</li><li>TypeScript</li><li>Supabase</li><li>Firebase</li><li>Vercel</li></ul>
       </div>
     </section>
 
     <section class="projetos" id="projetos">
-      <div class="miolo">
-        <h2>Projetos</h2>
-        <ul class="grade">
-          <li class="projeto grande">
-            <svg class="desenho" id="cartas" viewBox="0 0 400 240" role="img" aria-label="Três cartas de jogo, a do meio com um ponto de interrogação"><g id="carta-esquerda"><g transform="rotate(-12 200 330)"><rect x="84" y="52" width="92" height="136" rx="12" fill="#7cd4e6"/><rect x="102" y="72" width="56" height="10" rx="5" fill="#1f1a2b"/><rect x="102" y="92" width="36" height="10" rx="5" fill="#1f1a2b"/></g></g><g id="carta-direita"><g transform="rotate(12 200 330)"><rect x="224" y="52" width="92" height="136" rx="12" fill="#7cd4e6"/><rect x="242" y="72" width="56" height="10" rx="5" fill="#1f1a2b"/><rect x="242" y="92" width="36" height="10" rx="5" fill="#1f1a2b"/></g></g><rect x="150" y="34" width="100" height="150" rx="12" fill="#ff8fa3" stroke="#372f4b" stroke-width="6"/><path d="M180 92a20 20 0 1 1 30 17c-7 4-10 8-10 16" fill="none" stroke="#1f1a2b" stroke-width="11" stroke-linecap="round"/><circle cx="200" cy="146" r="7" fill="#1f1a2b"/></svg>
-            <div>
-              <h3>Galerê</h3>
-              <p>Doze jogos no navegador do celular: sete para jogar com os amigos, passando um aparelho só, e cinco para jogar sozinho. Funciona sem internet depois da primeira vez.</p>
-              <a href="https://www.xn--galer-lsa.com/">Jogar em galerê.com</a>
-            </div>
-          </li>
-          <li class="projeto medio">
-            <img src="assets/projetos/mercado.svg" alt="Campo de futebol com dez jogadores e uma vaga aberta" width="400" height="240" loading="lazy">
-            <div>
-              <h3>Mercado Pro Clubs</h3>
-              <p>Quem joga Pro Clubs no EA FC monta a própria carta, acha vaga em clubes e disputa torneios da comunidade.</p>
-              <a href="https://www.mercadoproclubs.com/">Abrir mercadoproclubs.com</a>
-            </div>
-          </li>
-          <li class="projeto medio">
-            <img src="assets/projetos/painel.svg" alt="Quadro de tarefas em três colunas" width="400" height="240" loading="lazy">
-            <div>
-              <h3>Painel de Gestão</h3>
-              <p>Sistema interno das secretarias da Prefeitura de Nova Iguaçu, com quadros, prazos, demandas e chat da equipe.</p>
-              <small>Sistema interno, sem acesso público</small>
-            </div>
-          </li>
-          <li class="projeto">
-            <img src="assets/projetos/maos.svg" alt="Ingresso com QR code na tela do celular" width="400" height="240" loading="lazy">
-            <div>
-              <h3>Mãos na Escola</h3>
-              <p>App dos mutirões de sábado nas escolas de Nova Iguaçu: inscrição, ingresso com QR code e painel da equipe.</p>
-              <small>Proposta para a Prefeitura</small>
-            </div>
-          </li>
-          <li class="projeto">
-            <img src="assets/projetos/ofertas.svg" alt="Dois produtos comparados lado a lado" width="400" height="240" loading="lazy">
-            <div>
-              <h3>Ofertas que Valem</h3>
-              <p>Guias de compra e comparação de produtos lado a lado, com os critérios da nota à mostra.</p>
-              <a href="https://www.ofertasquevalem.shop/">Abrir ofertasquevalem.shop</a>
-            </div>
-          </li>
-          <li class="projeto">
-            <img src="assets/projetos/convito.svg" alt="Envelope aberto com um convite" width="400" height="240" loading="lazy">
-            <div>
-              <h3>Convitô</h3>
-              <p>Site de convites digitais personalizados para casamentos, aniversários e formaturas.</p>
-              <a href="https://convito-red.vercel.app/">Abrir o site</a>
-            </div>
-          </li>
-          <li class="projeto">
-            <img src="assets/projetos/thaysa.svg" alt="Planta baixa de um apartamento" width="400" height="240" loading="lazy">
-            <div>
-              <h3>Thaysa Arquiteta</h3>
-              <p>Site de um escritório de arquitetura e interiores em Nova Iguaçu.</p>
-              <a href="https://thaysa-arquiteta.vercel.app/">Abrir o site</a>
-            </div>
-          </li>
-          <li class="projeto">
-            <img src="assets/projetos/juntinhos.svg" alt="Anel de progresso de uma meta" width="400" height="240" loading="lazy">
-            <div>
-              <h3>Juntinhos</h3>
-              <p>App para um casal guardar dinheiro junto, com metas divididas e plano do mês.</p>
-              <a href="https://github.com/Nicolas-Batalha/la-os">Ver o código no GitHub</a>
-            </div>
-          </li>
-          <li class="projeto">
-            <img src="assets/projetos/planejet.svg" alt="Gráfico de barras com os gastos" width="400" height="240" loading="lazy">
-            <div>
-              <h3>Planejet</h3>
-              <p>Controle financeiro pessoal, com lançamentos, cartões, orçamento e metas.</p>
-              <small>Uso pessoal, com senha</small>
-            </div>
-          </li>
-        </ul>
-        <div class="estudos">
-          <p>Páginas de estudo, com o código aberto:</p>
-          <a href="https://github.com/Nicolas-Batalha/jornada-viagem-">Jornada Viagem</a>
-          <a href="https://github.com/Nicolas-Batalha/alurabooks">AluraBooks</a>
-          <a href="https://github.com/Nicolas-Batalha/aluraplus">AluraPlus</a>
+      <svg class="ramos" viewBox="0 0 1512 620" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <defs><linearGradient id="rgb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1512" y2="0"><stop stop-color="#c00"/><stop offset=".5" stop-color="#1f9a1f"/><stop offset="1" stop-color="#3030e0"/></linearGradient></defs>
+        <g stroke="url(#rgb)" stroke-width="10"><path d="M-20 420C260 420 320 130 600 130S1010 330 1532 210"/><path d="M160 385C420 330 520 480 760 480S1010 270 1130 262"/><path d="M600 130C760 130 820 40 1000 40S1300 60 1532 40"/></g>
+        <g fill="#000" stroke="url(#rgb)" stroke-width="8"><circle cx="160" cy="385" r="17"/><circle cx="600" cy="130" r="17"/><circle cx="760" cy="480" r="17"/><circle cx="1130" cy="262" r="17"/><circle cx="1000" cy="40" r="17"/></g>
+      </svg>
+      <div class="miolo cabeca">
+        <h2>Meus projetos</h2>
+        <div class="setas">
+          <button type="button" data-anda="-1" aria-label="Projetos anteriores"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button>
+          <button type="button" data-anda="1" aria-label="Próximos projetos"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
         </div>
       </div>
+      <ul class="fila" tabindex="0" aria-label="Projetos">
+          <li class="projeto">
+            <button class="capa" type="button" data-video="galere" aria-label="Ver o vídeo: Galerê"><img src="assets/projetos/galere.webp" alt="" width="720" height="720"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M40 28v44l33-22z"/></svg></button>
+            <h3>Galerê</h3>
+            <p>Doze jogos no navegador do celular: sete para jogar com os amigos, cinco para jogar sozinho. Depois da primeira vez, funciona sem internet.</p>
+            <a href="https://www.xn--galer-lsa.com/">Abrir o site</a>
+          </li>
+          <li class="projeto">
+            <button class="capa" type="button" data-video="mercado" aria-label="Ver o vídeo: Mercado Pro Clubs"><img src="assets/projetos/mercado.webp" alt="" width="720" height="720"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M40 28v44l33-22z"/></svg></button>
+            <h3>Mercado Pro Clubs</h3>
+            <p>Quem joga Pro Clubs no EA FC monta sua carta, procura vaga em clubes e entra em torneios.</p>
+            <a href="https://www.mercadoproclubs.com/">Abrir o site</a>
+          </li>
+          <li class="projeto">
+            <button class="capa" type="button" data-video="painel" aria-label="Ver o vídeo: Painel de Gestão"><img src="assets/projetos/painel.webp" alt="" width="720" height="720"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M40 28v44l33-22z"/></svg></button>
+            <h3>Painel de Gestão</h3>
+            <p>Sistema interno das secretarias da Prefeitura de Nova Iguaçu, com quadros, prazos, demandas e chat. O vídeo usa dados de exemplo.</p>
+            <span>Sem acesso público</span>
+          </li>
+          <li class="projeto">
+            <button class="capa" type="button" data-video="maos" aria-label="Ver o vídeo: Mãos na Escola"><img src="assets/projetos/maos.webp" alt="" width="720" height="720"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M40 28v44l33-22z"/></svg></button>
+            <h3>Mãos na Escola</h3>
+            <p>Aplicativo para os mutirões de sábado nas escolas: inscrição, ingresso com QR code e painel da equipe. É uma proposta para a Prefeitura, com dados de exemplo.</p>
+            <span>Proposta para a Prefeitura</span>
+          </li>
+          <li class="projeto">
+            <button class="capa" type="button" data-video="ofertas" aria-label="Ver o vídeo: Ofertas que Valem"><img src="assets/projetos/ofertas.webp" alt="" width="720" height="720" loading="lazy"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M40 28v44l33-22z"/></svg></button>
+            <h3>Ofertas que Valem</h3>
+            <p>Guias de compra e comparação de produtos lado a lado.</p>
+            <a href="https://www.ofertasquevalem.shop/">Abrir o site</a>
+          </li>
+          <li class="projeto">
+            <button class="capa" type="button" data-video="convito" aria-label="Ver o vídeo: Convitô"><img src="assets/projetos/convito.webp" alt="" width="720" height="720" loading="lazy"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M40 28v44l33-22z"/></svg></button>
+            <h3>Convitô</h3>
+            <p>Site de convites digitais para casamentos, aniversários e outras festas.</p>
+            <a href="https://convito-red.vercel.app/">Abrir o site</a>
+          </li>
+          <li class="projeto">
+            <button class="capa" type="button" data-video="thaysa" aria-label="Ver o vídeo: Thaysa Arquiteta"><img src="assets/projetos/thaysa.webp" alt="" width="720" height="720" loading="lazy"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M40 28v44l33-22z"/></svg></button>
+            <h3>Thaysa Arquiteta</h3>
+            <p>Site de um escritório de arquitetura de Nova Iguaçu, com projetos e pedido de orçamento.</p>
+            <a href="https://thaysa-arquiteta.vercel.app/">Abrir o site</a>
+          </li>
+          <li class="projeto">
+            <button class="capa" type="button" data-video="juntinhos" aria-label="Ver o vídeo: Juntinhos"><img src="assets/projetos/juntinhos.webp" alt="" width="720" height="720" loading="lazy"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M40 28v44l33-22z"/></svg></button>
+            <h3>Juntinhos</h3>
+            <p>Aplicativo para um casal guardar dinheiro junto, com metas e gastos do mês. O vídeo usa dados de exemplo.</p>
+            <a href="https://github.com/Nicolas-Batalha/la-os">Ver o código</a>
+          </li>
+          <li class="projeto">
+            <button class="capa" type="button" data-video="planejet" aria-label="Ver o vídeo: Planejet"><img src="assets/projetos/planejet.webp" alt="" width="720" height="720" loading="lazy"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M40 28v44l33-22z"/></svg></button>
+            <h3>Planejet</h3>
+            <p>Meu controle financeiro: contas, cartões, metas e relatórios. O vídeo usa dados de exemplo.</p>
+            <span>Uso pessoal, com senha</span>
+          </li>
+      </ul>
+      <p class="miolo estudos">Do começo, quando eu estava estudando: <a href="https://github.com/Nicolas-Batalha/jornada-viagem-">Jornada Viagem</a>, <a href="https://github.com/Nicolas-Batalha/alurabooks">AluraBooks</a> e <a href="https://github.com/Nicolas-Batalha/aluraplus">AluraPlus</a>.</p>
     </section>
 
-    <section class="sobre miolo" id="sobre">
-      <div>
-        <h2>Sobre mim</h2>
-        <p>Cuido do projeto inteiro: o desenho das telas, o código, o banco de dados e a publicação. Já fiz sistema para a Prefeitura de Nova Iguaçu, site para escritório de arquitetura e jogos para a roda de amigos.</p>
-      </div>
-      <ul class="ferramentas" aria-label="Ferramentas que uso e onde">
-        <li><strong>HTML, CSS e JavaScript</strong><span>Galerê, Convitô e Ofertas que Valem</span></li>
-        <li><strong>React e TypeScript</strong><span>Juntinhos</span></li>
-        <li><strong>Supabase</strong><span>Banco de dados e login do Juntinhos</span></li>
-        <li><strong>Firebase</strong><span>Mercado Pro Clubs</span></li>
-        <li><strong>Vercel</strong><span>Publicação de todos eles</span></li>
+    <section class="servicos miolo" id="servicos">
+      <h2>O que eu faço</h2>
+      <ul>
+        <li><h3>Sistemas</h3><p>Com login, banco de dados e painel para a equipe.</p><p>Como o Painel de Gestão e o Mercado Pro Clubs.</p></li>
+        <li><h3>Sites</h3><p>Para mostrar o trabalho e receber pedidos.</p><p>Como o da Thaysa Arquiteta e o da Convitô.</p></li>
+        <li><h3>Aplicativos</h3><p>Abrem no navegador e ficam na tela inicial do celular.</p><p>Como o Galerê e o Juntinhos.</p></li>
       </ul>
     </section>
 
-    <section class="contato" id="contato">
-      <div class="miolo">
-        <h2>Vamos conversar</h2>
-        <ul>
-          <li><a class="cartao" href="https://github.com/Nicolas-Batalha"><svg class="icone" aria-hidden="true"><use href="#i-github"/></svg><span><strong>GitHub</strong>Nicolas-Batalha</span></a></li>
+    <div class="faixa"></div>
+
+    <section class="contato miolo" id="contato">
+      <div>
+        <h2>Vamos fazer o seu sistema</h2>
+        <!-- WhatsApp: ponha o número com 55 e DDD em data-whatsapp e o formulário aparece sozinho -->
+        <form id="pedido" data-whatsapp="" hidden>
+          <label for="nome">Meu nome é</label> <input id="nome" name="nome" autocomplete="name" required placeholder="Nome">
+          <label for="pedido-texto">e eu preciso de</label> <input id="pedido-texto" name="texto" required placeholder="Um sistema para…">
+          <button class="botao">Enviar</button>
+        </form>
+        <!-- Instagram: <li><a href="https://instagram.com/USUARIO"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg>@USUARIO</a></li> -->
+        <ul class="redes">
+          <li><a href="https://github.com/Nicolas-Batalha"><svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>github.com/Nicolas-Batalha</a></li>
         </ul>
       </div>
+      <a class="volta" href="#inicio">Voltar ao topo</a>
     </section>
   </main>
 
-  <footer class="rodape miolo">Desenvolvido por Nicolas Batalha.</footer>
+  <dialog id="janela" aria-labelledby="janela-nome">
+    <button class="fecha" type="button" aria-label="Fechar"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <video controls muted loop playsinline></video>
+    <h2 id="janela-nome"></h2>
+    <p></p>
+    <div class="destino"></div>
+  </dialog>
 </body>
 </html>

@@ -3,13 +3,19 @@
 Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no computador, abra o `index.html`.
 
 - `index.html`: todo o conteúdo
-- `css/estilo.css`: identidade visual (cores e letras ficam no `:root`)
-- `js/editor.js`: abas do editor da abertura
-- `js/rolagem.js`: as cartas do Galerê, que se abrem com a rolagem (usa o GSAP, em `js/vendor/`)
-- `assets/projetos/`: um desenho por projeto (o do Galerê fica dentro do `index.html`, para poder se mexer)
+- `css/estilo.css`: visual (cores no `:root`; letras Exo e Orbitron)
+- `js/projetos.js`: fila de projetos, janela do vídeo e menu do celular
+- `js/contato.js`: formulário que abre o WhatsApp
+- `js/rolagem.js`: linhas atrás dos projetos (usa o GSAP, em `js/vendor/`)
+
+## Ligar o WhatsApp
+
+No `index.html`, ponha o número com 55 e DDD em `data-whatsapp` do formulário `#pedido`. Ele aparece sozinho.
 
 ## Adicionar um projeto
 
-1. Salve um desenho de 400 × 240 em `assets/projetos/`.
-2. Copie um `<li class="projeto">` no `index.html` e troque imagem, nome, texto e link.
-3. Inclua o nome na aba `projetos.ts`, no mesmo arquivo.
+1. Salve uma imagem quadrada de 720 × 720 em `assets/projetos/nome.webp`.
+2. Salve um vídeo curto em `assets/videos/nome.mp4` (1120 × 700).
+3. Copie um `<li class="projeto">` e troque a imagem, o `data-video`, o nome, o texto e o link.
+
+Os vídeos do Painel de Gestão, do Mãos na Escola, do Juntinhos e do Planejet usam dados de exemplo.
