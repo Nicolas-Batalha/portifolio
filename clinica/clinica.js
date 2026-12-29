@@ -46,39 +46,34 @@ const hoje = partes.weekday in horarios ? horarios[partes.weekday] : [8, 19];
 const aberta = hoje && Number(partes.hour) >= hoje[0] && Number(partes.hour) < hoje[1];
 document.querySelector('#aberto').textContent = aberta ? `Aberta agora, até as ${hoje[1]}h` : 'Fechada agora. Mande mensagem e respondemos na abertura';
 
-// movimento: os quadradinhos do mosaico descobrem e cobrem as fotos
+// menu do celular fecha ao escolher; galeria anda uma foto por vez
+const menu = document.querySelector('.menu');
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
+const galeria = document.querySelector('.galeria');
+document.querySelectorAll('[data-anda]').forEach((b) => b.addEventListener('click', () => {
+  const [a, c] = galeria.children;
+  galeria.scrollBy({ left: b.dataset.anda * (c.offsetLeft - a.offsetLeft), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}));
+
+// movimento: o dente enche como um copo, as bolhas sobem
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const quadros = gsap.utils.toArray('.quadros i');
-    const final = (i, q) => Number(q.style.getPropertyValue('--a'));
-    const espalhado = { amount: 0.8, from: 'random' };
-    gsap.fromTo(quadros, { opacity: 1 }, {
-      opacity: final, duration: 0.5, ease: 'power1.out', stagger: { amount: 0.9, from: 'random' },
-      // só depois da entrada a rolagem assume os quadros
-      onComplete: () => gsap.fromTo(quadros, { opacity: final }, {
-        opacity: 1, ease: 'none', duration: 0.3, stagger: espalhado,
-        scrollTrigger: { trigger: '.mosaico', start: 'top top', end: 'bottom 12%', scrub: 0.5 },
-      }),
-    });
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.circulo', { scale: 0, duration: 1.1 })
+      .from('.palco img', { yPercent: 14, autoAlpha: 0, duration: 0.9 }, 0.35)
+      .from('.b1 i', { scale: 0, duration: 0.7, stagger: 0.08, ease: 'back.out(2)' }, 0.7);
 
-    const cores = ['#fff', '#fff', '#e6f1f6', '#a9cfdc', '#5ba3bb'];
-    const capas = gsap.utils.toArray('[data-revela]').map((foto) => {
-      const capa = document.createElement('div');
-      capa.className = 'capa-foto';
-      for (let i = 0; i < 25; i++) {
-        const q = document.createElement('i');
-        q.style.background = cores[(i * 7 + (i % 3)) % cores.length];
-        capa.append(q);
-      }
-      foto.append(capa);
-      gsap.to(capa.children, {
-        opacity: 0, ease: 'none', duration: 0.3, stagger: espalhado,
-        scrollTrigger: { trigger: foto, start: 'top 88%', end: 'top 25%', scrub: 0.5 },
+    const solta = { ease: 'none' };
+    gsap.to('.circulo', { ...solta, yPercent: 14, scrollTrigger: { trigger: '.palco', start: 'top top', end: 'bottom top', scrub: 0.6 } });
+    gsap.fromTo('.nivel', { y: 450, x: -300 }, { ...solta, y: 0, x: 200, scrollTrigger: { trigger: '.tratamentos', start: 'top 75%', end: 'bottom 85%', scrub: 0.6 } });
+    ['.b1', '.b2'].forEach((grupo) => gsap.utils.toArray(`${grupo} i`).forEach((b, i) => {
+      gsap.fromTo(b, { y: grupo === '.b1' ? 0 : 160 + i * 34 }, {
+        ...solta, y: grupo === '.b1' ? -120 - i * 40 : -20 - i * 12, immediateRender: grupo === '.b2',
+        scrollTrigger: { trigger: grupo, start: grupo === '.b1' ? 'top top' : 'top bottom', end: 'bottom top', scrub: 0.4 + (i % 4) * 0.25 },
       });
-      return capa;
-    });
-    return () => capas.forEach((capa) => capa.remove());
+    }));
+    gsap.from('.pino path, .pino circle', { y: -120, autoAlpha: 0, duration: 0.7, ease: 'bounce.out', scrollTrigger: { trigger: '.mapa', start: 'top 65%', once: true } });
   });
 }
