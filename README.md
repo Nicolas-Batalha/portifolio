@@ -7,6 +7,7 @@ Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no comput
 - `js/amostra.js`: site de exemplo do topo (nomes, frases e serviços de cada ramo)
 - `js/projetos.js`: janela do vídeo
 - `js/rolagem.js`: portas que sobem nos projetos e o site que se monta nos passos (usa o GSAP, em `js/vendor/`)
+- `clinica/`: site de demonstração da clínica fictícia Dente de Leão (usa o GSAP de `js/vendor/`; o WhatsApp do autor fica em `data-autor`)
 - `js/orcamento.js`: soma o orçamento e escreve a mensagem do WhatsApp
 
 Sobraram da versão anterior e não são mais usados: `assets/telas/` e `assets/icones/`. Os ícones são do Phosphor e do Simple Icons.
