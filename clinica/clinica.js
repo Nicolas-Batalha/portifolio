@@ -46,31 +46,39 @@ const hoje = partes.weekday in horarios ? horarios[partes.weekday] : [8, 19];
 const aberta = hoje && Number(partes.hour) >= hoje[0] && Number(partes.hour) < hoje[1];
 document.querySelector('#aberto').textContent = aberta ? `Aberta agora, até as ${hoje[1]}h` : 'Fechada agora. Mande mensagem e respondemos na abertura';
 
-// movimento: sementes que voam e planta que cresce
+// movimento: os quadradinhos do mosaico descobrem e cobrem as fotos
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const sementes = gsap.utils.toArray('.sem');
-    gsap.from('.flor g', { scale: 0.2, autoAlpha: 0, rotation: -40, svgOrigin: '0 0', duration: 1.6, ease: 'power3.out' });
-    gsap.to(sementes, {
-      x: (i) => 160 + ((i * 67) % 340),
-      y: (i) => -140 - ((i * 131) % 460),
-      rotation: (i) => 30 + ((i * 47) % 110),
-      transformOrigin: '50% 50%',
-      autoAlpha: 0,
-      ease: 'power1.in',
-      stagger: { amount: 0.8, from: 'random' },
-      scrollTrigger: { trigger: '.capa', start: 'top top', end: 'bottom 15%', scrub: 0.6 },
+    const quadros = gsap.utils.toArray('.quadros i');
+    const final = (i, q) => Number(q.style.getPropertyValue('--a'));
+    const espalhado = { amount: 0.8, from: 'random' };
+    gsap.fromTo(quadros, { opacity: 1 }, {
+      opacity: final, duration: 0.5, ease: 'power1.out', stagger: { amount: 0.9, from: 'random' },
+      // só depois da entrada a rolagem assume os quadros
+      onComplete: () => gsap.fromTo(quadros, { opacity: final }, {
+        opacity: 1, ease: 'none', duration: 0.3, stagger: espalhado,
+        scrollTrigger: { trigger: '.mosaico', start: 'top top', end: 'bottom 12%', scrub: 0.5 },
+      }),
     });
 
-    const planta = document.querySelector('.planta');
-    gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger: '.cresce', start: 'top 65%', end: 'bottom 85%', scrub: 0.6 },
-    })
-      .from(planta.querySelectorAll('.folha'), { scale: 0, svgOrigin: '160 490', duration: 0.9, stagger: 0.25 }, 0)
-      .fromTo('.caule', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.9 }, 0.7)
-      .from(planta.querySelector('.amarela'), { scale: 0, rotation: -90, svgOrigin: '0 0', duration: 0.8, ease: 'back.out(1.4)' }, 2.5);
+    const cores = ['#fff', '#fff', '#e6f1f6', '#a9cfdc', '#5ba3bb'];
+    const capas = gsap.utils.toArray('[data-revela]').map((foto) => {
+      const capa = document.createElement('div');
+      capa.className = 'capa-foto';
+      for (let i = 0; i < 25; i++) {
+        const q = document.createElement('i');
+        q.style.background = cores[(i * 7 + (i % 3)) % cores.length];
+        capa.append(q);
+      }
+      foto.append(capa);
+      gsap.to(capa.children, {
+        opacity: 0, ease: 'none', duration: 0.3, stagger: espalhado,
+        scrollTrigger: { trigger: foto, start: 'top 88%', end: 'top 25%', scrub: 0.5 },
+      });
+      return capa;
+    });
+    return () => capas.forEach((capa) => capa.remove());
   });
 }

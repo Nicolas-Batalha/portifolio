@@ -8,6 +8,8 @@ Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no comput
 - `js/projetos.js`: janela do vídeo
 - `js/rolagem.js`: portas que sobem nos projetos e o site que se monta nos passos (usa o GSAP, em `js/vendor/`)
 - `clinica/`: site de demonstração da clínica fictícia Dente de Leão (usa o GSAP de `js/vendor/`; o WhatsApp do autor fica em `data-autor`)
+  - visual inspirado no modelo do Figma "Free Template for Dentists (Community)"
+  - fotos gratuitas do Unsplash (`https://images.unsplash.com/photo-<código>`): abertura `1580489944761-15a19d654956` (fundo trocado por azul), consulta `1606811841689-23dfddce3e95`, sala `1629909615184-74f495363b67`, sorriso-1 `1494790108377-be9c29b29330`, sorriso-2 `1507003211169-0a1dd7228f2d`
 - `js/orcamento.js`: soma o orçamento e escreve a mensagem do WhatsApp
 
 Sobraram da versão anterior e não são mais usados: `assets/telas/` e `assets/icones/`. Os ícones são do Phosphor e do Simple Icons.
