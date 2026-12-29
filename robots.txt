@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portifolio-eight-orcin.vercel.app/sitemap.xml
