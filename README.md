@@ -24,4 +24,4 @@ No `index.html`, na seção `#orcamento`, cada opção tem o valor em dois lugar
 2. Salve um vídeo curto em `assets/videos/nome.mp4` (1120 × 700).
 3. Copie um `<li class="projeto">` e troque a imagem, o `data-video`, o `data-link`, o `data-acao`, o nome e o texto.
 
-Os vídeos do Painel de Gestão, do Mãos na Escola, do Juntinhos e do Planejet usam dados de exemplo.
+Os vídeos do Mercado Pro Clubs, do Painel de Gestão, do Mãos na Escola, do Juntinhos e do Planejet usam dados de exemplo.
