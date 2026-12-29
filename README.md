@@ -8,9 +8,9 @@ Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no comput
 - `js/projetos.js`: janela do vídeo
 - `js/rolagem.js`: portas que sobem nos projetos e o site que se monta nos passos (usa o GSAP, em `js/vendor/`)
 - `clinica/`: site de demonstração da clínica fictícia Dente de Leão (usa o GSAP de `js/vendor/`; o WhatsApp do autor fica em `data-autor`)
-  - visual inspirado na segunda referência enviada (modelo de clínica em azul, com círculo no topo e galeria); a versão anterior, em mosaico, está no commit `585c74a`; a versão com foto no topo e bolhas, no commit `4942d6a`
+  - visual inspirado na segunda referência enviada (modelo de clínica em azul, com círculo no topo e galeria); a versão anterior, em mosaico, está no commit `585c74a`; a versão com foto no topo e bolhas, no commit `4942d6a`; o dente girando na rolagem, no commit `e5accd8`
   - identidade: títulos em Unbounded, textos em Onest, logo do dente com a flor; resumo em `clinica/marca.html`
-  - `clinica/3d/`: objetos modelados e renderizados no Blender para este projeto; `dente-giro.webp` tem 24 quadros (6 por 4) do dente girando; no topo, as sementes se soltam da flor (`flor.webp`) na rolagem
+  - `clinica/3d/`: objetos modelados e renderizados no Blender para este projeto; `topo.mp4` é o vídeo do topo (8 s, repete sem emenda, toca sozinho e tem botão de pausa) e `topo.webp` é a imagem parada dele
   - fotos gratuitas do Unsplash (`https://images.unsplash.com/photo-<código>`): dentista `1594824476967-48c8b964273f` (cortada acima do nome bordado no uniforme), clinica-1 `1629909615184-74f495363b67`, clinica-2 `1629909613654-28e377c37b09`, clinica-3 `1643660526741-094639fbe53a`, clinica-4 `1609207825181-52d3214556dd`, clinica-5 `1445527815219-ecbfec67492e`
 - `js/orcamento.js`: soma o orçamento e escreve a mensagem do WhatsApp
 

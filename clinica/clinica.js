@@ -57,47 +57,29 @@ document.querySelectorAll('[data-anda]').forEach((b) => b.addEventListener('clic
   galeria.scrollBy({ left: b.dataset.anda * (c.offsetLeft - a.offsetLeft), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }));
 
-// dente 3D: 24 quadros de uma volta completa, numa folha de 6 por 4
-const tela = document.querySelector('.giro');
-const folha = new Image();
-const giro = { quadro: 0 };
-const desenhar = () => {
-  const w = folha.naturalWidth / 6;
-  const h = folha.naturalHeight / 4;
-  const q = ((Math.round(giro.quadro) % 24) + 24) % 24;
-  const pincel = tela.getContext('2d');
-  pincel.clearRect(0, 0, w, h);
-  pincel.drawImage(folha, (q % 6) * w, Math.floor(q / 6) * h, w, h, 0, 0, w, h);
+// vídeo do topo: toca sozinho; fica parado para quem pediu menos movimento
+const filme = document.querySelector('.filme');
+const pausa = document.querySelector('.pausa');
+const marcarPausa = () => {
+  pausa.classList.toggle('parado', filme.paused);
+  pausa.setAttribute('aria-label', filme.paused ? 'Tocar o vídeo' : 'Pausar o vídeo');
 };
-folha.onload = () => {
-  tela.width = folha.naturalWidth / 6;
-  tela.height = folha.naturalHeight / 4;
-  desenhar();
-};
-folha.src = tela.dataset.folha;
+filme.addEventListener('play', marcarPausa);
+filme.addEventListener('pause', marcarPausa);
+pausa.addEventListener('click', () => (filme.paused ? filme.play() : filme.pause()));
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  filme.autoplay = false;
+  filme.pause();
+}
+marcarPausa();
 
-// movimento: o dente gira e as sementes se soltam da flor na rolagem
+// movimento na rolagem, do meio da página para baixo
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const solta = { ease: 'none' };
-    // em tela estreita as sementes saem pela direita, sem cruzar o texto
     const estreita = window.innerWidth <= 960;
-    const topo = { trigger: '.palco', start: 'top top', end: 'bottom top' };
-    gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .from('.flor', { scale: 0.5, rotation: -50, autoAlpha: 0, duration: 1.3 })
-      .from('.giro', { yPercent: 30, autoAlpha: 0, duration: 1 }, 0.3)
-      .from(giro, { quadro: -24, duration: 1.9, onUpdate: desenhar }, 0.3)
-      .from('.s1 img', { x: -170, y: 130, scale: 0.3, rotation: -70, autoAlpha: 0, duration: 1.5, stagger: 0.12 }, 0.8)
-      // só depois da entrada a rolagem assume
-      .add(() => {
-        gsap.fromTo(giro, { quadro: 0 }, { ...solta, quadro: 24, onUpdate: desenhar, scrollTrigger: { ...topo, scrub: 0.6 } });
-        gsap.to('.flor', { ...solta, rotation: 40, scrollTrigger: { ...topo, scrub: 0.6 } });
-        gsap.utils.toArray('.s1 img').forEach((semente, i) => {
-          gsap.to(semente, { ...solta, x: estreita ? 150 + i * 30 : -60 - i * 130, y: estreita ? 90 : 330 + i * 60, rotation: i % 2 ? 80 : -60, scrollTrigger: { ...topo, scrub: 0.5 + i * 0.25 } });
-        });
-      });
     gsap.utils.toArray('.s2 img').forEach((semente, i) => {
       gsap.fromTo(semente, { x: 90 + i * 40, y: -150, rotation: 35 }, { ...solta, x: -60 - i * 30, y: estreita ? -60 : -10, rotation: -35, scrollTrigger: { trigger: '.s2', start: 'top bottom', end: 'bottom top', scrub: 0.5 + i * 0.25 } });
     });

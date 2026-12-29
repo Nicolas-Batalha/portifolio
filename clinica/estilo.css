@@ -45,10 +45,12 @@ header > .botao { min-height: 46px; padding: 8px 20px; background: none; box-sha
 .chamada { position: relative; z-index: 1; }
 .chamada p { max-width: 46ch; margin-top: 22px; font-size: 19px; }
 .palco { position: relative; justify-self: end; width: min(100%, 580px, 78vh); aspect-ratio: 1; }
-.flor { position: absolute; inset: 0; width: 100%; height: 100%; }
-.giro { position: absolute; inset: 14% 0 auto; margin-inline: auto; height: 74%; width: auto; filter: drop-shadow(0 26px 30px #17306b4d); }
+.filme { position: absolute; inset: -12%; width: 124%; height: 124%; max-width: none; -webkit-mask: radial-gradient(closest-side, #000 84%, transparent); mask: radial-gradient(closest-side, #000 84%, transparent); pointer-events: none; }
+.pausa { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--faixa); cursor: pointer; }
+.pausa svg { width: 22px; height: 22px; fill: none; stroke: var(--marinho); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pausa .t, .pausa.parado .p { display: none; }
+.pausa.parado .t { display: block; fill: var(--marinho); }
 .sementes img { position: absolute; height: auto; }
-.s1 { position: absolute; inset: 0; }
 
 .faixa { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px 40px; padding: 32px var(--lado); background: var(--faixa); color: #2f3a58; }
 .faixa li, .marcar li { display: flex; gap: 14px; }
@@ -193,7 +195,6 @@ dialog .acoes { margin-top: 20px; }
   form { padding-top: 40px; }
   .duvidas summary { padding-inline: 20px; }
   .duvidas details p { padding-inline: 20px; }
-  .s1 img { scale: .72; }
   .s2 { height: 130px; }
 }
 @media (max-width: 345px) { header > .botao { display: none; } }
