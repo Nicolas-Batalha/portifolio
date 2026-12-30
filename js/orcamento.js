@@ -52,6 +52,12 @@ pedido.addEventListener('submit', (e) => {
 });
 atualizar();
 
+// "Montar orçamento" nos serviços já chega com a opção marcada
+document.querySelectorAll('[data-escolher]').forEach((link) => link.addEventListener('click', () => {
+  [...pedido.elements.tipo].find((campo) => campo.value === link.dataset.escolher).checked = true;
+  atualizar();
+}));
+
 // Botões que abrem a conversa direto. Sem número, eles levam ao orçamento.
 if (numero) {
   document.querySelectorAll('[data-zap]').forEach((botao) => { botao.href = `https://wa.me/${numero}`; });
