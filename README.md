@@ -5,6 +5,7 @@ Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no comput
 - `index.html`: todo o conteúdo
 - `css/estilo.css`: visual (cores no `:root`; letra Archivo; blocos claros e escuros que se encaixam)
 - `js/projetos.js`: toca o vídeo de cada projeto enquanto ele está na tela; o botão pausa
+- `desenhos/`: faz no Blender o notebook que gira no topo (`assets/videos/notebook.mp4`); o passo a passo está no começo do `notebook.py`
 - `assets/fundos/`: foto atrás de cada projeto (Unsplash, uso gratuito); `assets/quadros/`: primeira imagem de cada vídeo
 - `robots.txt` e `sitemap.xml`: ajudam o Google a encontrar a página
 - `clinica/`: site de demonstração da clínica fictícia Dente de Leão (usa o GSAP de `js/vendor/`; o WhatsApp do autor fica em `data-autor`)
@@ -23,7 +24,7 @@ No `index.html`, ponha o número com 55 e DDD em `data-whatsapp`, no `<body>`. S
 
 ## Mudar os preços
 
-No `index.html`, na seção `#orcamento`, cada opção tem o valor em dois lugares: em `data-preco` (usado na conta) e no `<b>` (mostrado na tela). Troque os dois. O preço antigo, riscado, fica em `data-antes` e no `<s>`; para tirar a promoção, apague os dois. Com `data-minimo`, o valor aparece como "a partir de". Os preços também aparecem na lista de `#servicos`, na primeira pergunta de `#duvidas` e no bloco `application/ld+json`, no `<head>`, que o Google lê: mude lá também.
+No `index.html`, na seção `#orcamento`, cada opção tem o valor em dois lugares: em `data-preco` (usado na conta) e no `<b>` (mostrado na tela). Troque os dois. O preço antigo, riscado, fica em `data-antes` e no `<s>`; para tirar a promoção, apague os dois. Com `data-minimo`, o valor aparece como "a partir de". Os preços também aparecem na primeira pergunta de `#duvidas` e no bloco `application/ld+json`, no `<head>`, que o Google lê: mude lá também.
 
 ## Trocar de endereço
 

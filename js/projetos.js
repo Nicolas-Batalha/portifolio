@@ -1,4 +1,4 @@
-// Cada vídeo toca sozinho enquanto está na tela. O botão pausa, e a escolha da pessoa vale mais.
+// Os vídeos tocam sozinhos enquanto estão na tela. O botão pausa, e a escolha da pessoa vale mais.
 const calmo = matchMedia('(prefers-reduced-motion: reduce)');
 
 const observador = new IntersectionObserver((entradas) => {
@@ -8,12 +8,11 @@ const observador = new IntersectionObserver((entradas) => {
   });
 }, { threshold: 0.5 });
 
-document.querySelectorAll('.cena').forEach((cena) => {
-  const video = cena.querySelector('video');
-  const botao = cena.querySelector('.tocar');
-  const nome = cena.closest('.projeto').querySelector('h3').textContent;
+const ligar = (caixa, nome) => {
+  const video = caixa.querySelector('video');
+  const botao = caixa.querySelector('.tocar');
   const mostrar = () => {
-    botao.setAttribute('aria-label', `${video.paused ? 'Tocar' : 'Pausar'} o vídeo de ${nome}`);
+    botao.setAttribute('aria-label', `${video.paused ? 'Tocar' : 'Pausar'} ${nome}`);
     botao.querySelector('use').setAttribute('href', video.paused ? '#i-play' : '#i-pausa');
   };
   video.addEventListener('play', mostrar);
@@ -28,4 +27,10 @@ document.querySelectorAll('.cena').forEach((cena) => {
     }
   });
   observador.observe(video);
+  mostrar();
+};
+
+document.querySelectorAll('.cena').forEach((cena) => {
+  ligar(cena, `o vídeo de ${cena.closest('.projeto').querySelector('h3').textContent}`);
 });
+ligar(document.querySelector('.computador'), 'o notebook girando');

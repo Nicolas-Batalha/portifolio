@@ -41,39 +41,12 @@
   <main id="conteudo">
     <section class="abertura">
       <h1><span class="nome">Nicolas Batalha</span> <span class="frase">Crio sites, aplicativos e sistemas para o seu negócio ser encontrado e receber clientes.</span></h1>
-      <!-- Quando houver uma foto do Nicolas, troque a figure por <img src="assets/nicolas.webp" alt="Nicolas Batalha"> -->
-      <figure class="codigo"><pre tabindex="0" role="region" aria-label="Trecho de código do Juntinhos"><code><i class="k">export</i> <i class="k">function</i> <i class="f">suggestContributions</i>(incomes, total) {
-  <i class="k">const</i> sum = incomes.<i class="f">reduce</i>(
-    (s, x) =&gt; s + <i class="t">Math</i>.<i class="f">max</i>(<i class="n">0</i>, x.income), <i class="n">0</i>)
-  <i class="k">const</i> weights = incomes.<i class="f">map</i>((x) =&gt; sum &gt; <i class="n">0</i>
-    ? <i class="t">Math</i>.<i class="f">max</i>(<i class="n">0</i>, x.income) / sum
-    : <i class="n">1</i> / incomes.length)
-  <i class="k">const</i> base = weights.<i class="f">map</i>(
-    (w) =&gt; <i class="t">Math</i>.<i class="f">floor</i>(total * w))
-  <i class="k">let</i> leftover = total - base.<i class="f">reduce</i>(
-    (s, v) =&gt; s + v, <i class="n">0</i>)</code></pre><figcaption>Código meu, do Juntinhos: divide a conta da casa pelo que cada um ganha.</figcaption></figure>
+      <!-- Notebook feito no Blender com desenhos/notebook.py -->
+      <div class="computador"><video id="giro" src="assets/videos/notebook.mp4" poster="assets/quadros/notebook.webp" width="1080" height="800" preload="auto" muted loop playsinline aria-label="Notebook girando. A cada volta aparece um site feito por mim: Thaysa Arquiteta, Dente de Leão, Mercado Pro Clubs, Painel de Gestão e Galerê"></video><button type="button" class="tocar" aria-label="Pausar o notebook"><svg class="icone" aria-hidden="true"><use href="#i-pausa"/></svg></button></div>
       <div class="acoes"><a class="botao cheio" data-zap href="#orcamento"><svg class="icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chamar no WhatsApp</a><a class="botao" href="#orcamento">Ver preços</a></div>
     </section>
 
     <div class="bloco escuro">
-      <section id="servicos">
-        <div class="cabeca"><h2>O que eu faço</h2><p>Cuido de tudo: desenho as telas, escrevo o código e coloco no ar no seu endereço.</p></div>
-        <ul class="servicos">
-        <li>
-          <div><h3>Sites</h3><p>Para quem procura você no Google ou no Instagram entender o que você faz e chamar no WhatsApp.</p></div>
-          <div><ul><li><span>Landing page</span><b><s>R$&nbsp;1.500</s> R$&nbsp;800</b></li><li><span>Site completo, até cinco páginas</span><b>R$&nbsp;2.200</b></li><li><span>Painel para você mesmo editar</span><b>+ R$&nbsp;500</b></li></ul><a href="#orcamento" data-escolher="Site completo">Montar orçamento</a></div>
-        </li>
-        <li>
-          <div><h3>Aplicativos</h3><p>Abrem no navegador e ficam na tela inicial do celular, sem passar por loja de aplicativo.</p></div>
-          <div><ul><li><span>Aplicativo</span><b>a partir de R$&nbsp;4.900</b></li><li><span>Pagamento pelo site</span><b>+ R$&nbsp;600</b></li></ul><a href="#orcamento" data-escolher="Aplicativo">Montar orçamento</a></div>
-        </li>
-        <li>
-          <div><h3>Sistemas</h3><p>Para a equipe trabalhar no mesmo lugar: cada um com o seu login e tudo guardado em banco de dados.</p></div>
-          <div><ul><li><span>Sistema com login e painel</span><b>a partir de R$&nbsp;6.900</b></li><li><span>Manutenção</span><b>R$&nbsp;200 por mês</b></li></ul><a href="#orcamento" data-escolher="Sistema">Montar orçamento</a></div>
-        </li>
-        </ul>
-      </section>
-
       <section id="projetos">
         <div class="cabeca"><h2>Projetos</h2><p>Sete trabalhos meus, gravados funcionando. De site de arquiteta a sistema de prefeitura.</p></div>
         <ol class="projetos">
@@ -116,7 +89,20 @@
           <li><h3>Construção</h3><p>Programo o site e, quando precisa, o login, o painel e o banco de dados.</p></li>
           <li><h3>No ar</h3><p>Publico no seu endereço e posso continuar cuidando dele.</p></li>
         </ol>
-        <p class="fino">Trabalho com HTML, CSS, JavaScript, TypeScript, React, Supabase e Firebase. Do tempo em que eu estava estudando: <a href="https://github.com/Nicolas-Batalha/jornada-viagem-">Jornada Viagem</a>, <a href="https://github.com/Nicolas-Batalha/alurabooks">AluraBooks</a> e <a href="https://github.com/Nicolas-Batalha/aluraplus">AluraPlus</a>.</p>
+        <!-- Quando houver uma foto do Nicolas, ela entra bem aqui -->
+        <div class="por-dentro">
+        <figure class="codigo"><pre tabindex="0" role="region" aria-label="Trecho de código do Juntinhos"><code><i class="k">export</i> <i class="k">function</i> <i class="f">suggestContributions</i>(incomes, total) {
+  <i class="k">const</i> sum = incomes.<i class="f">reduce</i>(
+    (s, x) =&gt; s + <i class="t">Math</i>.<i class="f">max</i>(<i class="n">0</i>, x.income), <i class="n">0</i>)
+  <i class="k">const</i> weights = incomes.<i class="f">map</i>((x) =&gt; sum &gt; <i class="n">0</i>
+    ? <i class="t">Math</i>.<i class="f">max</i>(<i class="n">0</i>, x.income) / sum
+    : <i class="n">1</i> / incomes.length)
+  <i class="k">const</i> base = weights.<i class="f">map</i>(
+    (w) =&gt; <i class="t">Math</i>.<i class="f">floor</i>(total * w))
+  <i class="k">let</i> leftover = total - base.<i class="f">reduce</i>(
+    (s, v) =&gt; s + v, <i class="n">0</i>)</code></pre><figcaption>Código meu, do Juntinhos: divide a conta da casa pelo que cada um ganha.</figcaption></figure>
+          <p class="fino">Trabalho com HTML, CSS, JavaScript, TypeScript, React, Supabase e Firebase. Do tempo em que eu estava estudando: <a href="https://github.com/Nicolas-Batalha/jornada-viagem-">Jornada Viagem</a>, <a href="https://github.com/Nicolas-Batalha/alurabooks">AluraBooks</a> e <a href="https://github.com/Nicolas-Batalha/aluraplus">AluraPlus</a>.</p>
+        </div>
       </section>
     </div>
 
