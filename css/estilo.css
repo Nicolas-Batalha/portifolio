@@ -208,6 +208,10 @@ legend { padding: 0; margin-bottom: 12px; font-size: 24px; font-weight: 600; let
 @media (max-width: 480px) {
   .ficha { gap: 18px; }
 }
+@media (max-width: 370px) {
+  .palco { aspect-ratio: 1; }
+  .conversa p { font-size: 15px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .etapas *, .etapas *::before { animation: none !important; transition: none !important; }
