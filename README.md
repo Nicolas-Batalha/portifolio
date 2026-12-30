@@ -6,6 +6,7 @@ Página única em HTML, CSS e JavaScript, sem etapa de build. Para ver no comput
 - `css/estilo.css`: visual (cores no `:root`; letra Archivo; blocos claros e escuros que se encaixam)
 - `js/projetos.js`: toca o vídeo de cada projeto enquanto ele está na tela; o botão pausa
 - `desenhos/`: faz no Blender o notebook que gira no topo (`assets/videos/notebook.mp4`); o passo a passo está no começo do `notebook.py`
+- `js/etapas.js`: passa sozinho as quatro etapas da parte "sobre"
 - `assets/fundos/`: foto atrás de cada projeto (Unsplash, uso gratuito); `assets/quadros/`: primeira imagem de cada vídeo
 - `robots.txt` e `sitemap.xml`: ajudam o Google a encontrar a página
 - `clinica/`: site de demonstração da clínica fictícia Dente de Leão (usa o GSAP de `js/vendor/`; o WhatsApp do autor fica em `data-autor`)

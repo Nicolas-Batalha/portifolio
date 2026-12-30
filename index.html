@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="css/estilo.css">
   <script src="js/projetos.js" defer></script>
   <script src="js/orcamento.js" defer></script>
+  <script src="js/etapas.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://portifolio-eight-orcin.vercel.app/#site", "url": "https://portifolio-eight-orcin.vercel.app/", "name": "Nicolas Batalha", "inLanguage": "pt-BR"}, {"@type": "Person", "@id": "https://portifolio-eight-orcin.vercel.app/#nicolas", "name": "Nicolas Batalha", "url": "https://portifolio-eight-orcin.vercel.app/", "jobTitle": "Desenvolvedor de sites e sistemas", "sameAs": ["https://github.com/Nicolas-Batalha"]}, {"@type": "Service", "name": "Criação de sites e sistemas", "provider": {"@id": "https://portifolio-eight-orcin.vercel.app/#nicolas"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Preços", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Landing page"}, "price": "800", "priceCurrency": "BRL"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Site completo"}, "price": "2200", "priceCurrency": "BRL"}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Aplicativo"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": "4900", "priceCurrency": "BRL"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sistema"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": "6900", "priceCurrency": "BRL"}}]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa fazer um site?", "acceptedAnswer": {"@type": "Answer", "text": "Uma landing page custa R$ 800. Um site completo, com até cinco páginas, custa R$ 2.200. Aplicativo sai a partir de R$ 4.900 e sistema com login e banco de dados, a partir de R$ 6.900. No orçamento você soma o que precisa e vê o total."}}, {"@type": "Question", "name": "Quanto tempo leva?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do tamanho do projeto. Eu digo a data de entrega antes de você fechar."}}, {"@type": "Question", "name": "Como é o pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "A gente combina na conversa, antes de começar. Pedir o orçamento não custa nada."}}, {"@type": "Question", "name": "E o endereço do site e a hospedagem?", "acceptedAnswer": {"@type": "Answer", "text": "Eu cuido da configuração e coloco o site no seu endereço, como seunegocio.com.br. O custo do endereço e da hospedagem eu explico na conversa."}}, {"@type": "Question", "name": "Não tenho logo nem textos prontos. E agora?", "acceptedAnswer": {"@type": "Answer", "text": "Posso fazer os dois. É só marcar “Logo e cores da marca” e “Escrever os textos” no orçamento."}}, {"@type": "Question", "name": "Consigo mudar o site depois?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Com o painel, você mesmo edita. Se preferir não mexer, a manutenção mensal deixa os ajustes comigo."}}]}]}</script>
 </head>
 <!-- WhatsApp: ponha aqui o número com 55 e DDD, só algarismos -->
@@ -82,27 +83,24 @@
       </section>
 
       <section id="sobre">
-        <h2>Você fala direto comigo, do primeiro oi até o site no ar.</h2>
-        <ol class="passos">
-          <li><h3>Conversa</h3><p>Você conta o que o negócio faz e o que o cliente precisa encontrar.</p></li>
-          <li><h3>Desenho</h3><p>Eu mostro como as telas vão ficar, no celular e no computador.</p></li>
-          <li><h3>Construção</h3><p>Programo o site e, quando precisa, o login, o painel e o banco de dados.</p></li>
-          <li><h3>No ar</h3><p>Publico no seu endereço e posso continuar cuidando dele.</p></li>
-        </ol>
-        <!-- Quando houver uma foto do Nicolas, ela entra bem aqui -->
-        <div class="por-dentro">
-        <figure class="codigo"><pre tabindex="0" role="region" aria-label="Trecho de código do Juntinhos"><code><i class="k">export</i> <i class="k">function</i> <i class="f">suggestContributions</i>(incomes, total) {
-  <i class="k">const</i> sum = incomes.<i class="f">reduce</i>(
-    (s, x) =&gt; s + <i class="t">Math</i>.<i class="f">max</i>(<i class="n">0</i>, x.income), <i class="n">0</i>)
-  <i class="k">const</i> weights = incomes.<i class="f">map</i>((x) =&gt; sum &gt; <i class="n">0</i>
-    ? <i class="t">Math</i>.<i class="f">max</i>(<i class="n">0</i>, x.income) / sum
-    : <i class="n">1</i> / incomes.length)
-  <i class="k">const</i> base = weights.<i class="f">map</i>(
-    (w) =&gt; <i class="t">Math</i>.<i class="f">floor</i>(total * w))
-  <i class="k">let</i> leftover = total - base.<i class="f">reduce</i>(
-    (s, v) =&gt; s + v, <i class="n">0</i>)</code></pre><figcaption>Código meu, do Juntinhos: divide a conta da casa pelo que cada um ganha.</figcaption></figure>
-          <p class="fino">Trabalho com HTML, CSS, JavaScript, TypeScript, React, Supabase e Firebase. Do tempo em que eu estava estudando: <a href="https://github.com/Nicolas-Batalha/jornada-viagem-">Jornada Viagem</a>, <a href="https://github.com/Nicolas-Batalha/alurabooks">AluraBooks</a> e <a href="https://github.com/Nicolas-Batalha/aluraplus">AluraPlus</a>.</p>
+        <h2>Você fala direto comigo.</h2>
+        <!-- As etapas passam sozinhas (js/etapas.js). O tempo de cada uma é --tempo, no CSS -->
+        <div class="etapas">
+          <ol>
+            <li class="ativa"><button type="button" aria-current="step"><strong>Conversa</strong><span>Você me conta o que precisa.</span></button></li>
+            <li><button type="button"><strong>Desenho</strong><span>Eu mostro como vai ficar.</span></button></li>
+            <li><button type="button"><strong>Construção</strong><span>Escrevo o código.</span></button></li>
+            <li><button type="button"><strong>No ar</strong><span>Publico no seu endereço.</span></button></li>
+          </ol>
+          <div class="palco">
+            <div class="quadro conversa ativa" aria-hidden="true"><p style="--i:0">Oi, Nicolas! Quero um site para o meu escritório.</p><p class="minha" style="--i:1">Oi! O que o seu cliente mais pergunta?</p><p style="--i:2">Preço e fotos dos projetos.</p><p class="minha" style="--i:3">Fechado. Vou desenhar.</p></div>
+            <div class="quadro rascunho" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div>
+            <div class="quadro codigo" aria-hidden="true"><code><span style="--i:0"><i class="k">export</i> <i class="k">function</i> <i class="f">suggestContributions</i>(incomes, total) {</span><span style="--i:1">  <i class="k">const</i> sum = incomes.<i class="f">reduce</i>(</span><span style="--i:2">    (s, x) =&gt; s + <i class="t">Math</i>.<i class="f">max</i>(<i class="n">0</i>, x.income), <i class="n">0</i>)</span><span style="--i:3">  <i class="k">const</i> weights = incomes.<i class="f">map</i>((x) =&gt; sum &gt; <i class="n">0</i></span><span style="--i:4">    ? <i class="t">Math</i>.<i class="f">max</i>(<i class="n">0</i>, x.income) / sum</span><span style="--i:5">    : <i class="n">1</i> / incomes.length)</span><span style="--i:6">  <i class="k">const</i> base = weights.<i class="f">map</i>(</span><span style="--i:7">    (w) =&gt; <i class="t">Math</i>.<i class="f">floor</i>(total * w))</span><span style="--i:8">  <i class="k">let</i> leftover = total - base.<i class="f">reduce</i>(</span><span style="--i:9">    (s, v) =&gt; s + v, <i class="n">0</i>)</span></code></div>
+            <div class="quadro pronto" aria-hidden="true"><img src="assets/quadros/thaysa.webp" alt="" width="1120" height="700" loading="lazy"></div>
+            <button type="button" class="tocar" aria-label="Pausar as etapas"><svg class="icone" aria-hidden="true"><use href="#i-pausa"/></svg></button>
+          </div>
         </div>
+        <p class="fino">Trabalho com HTML, CSS, JavaScript, TypeScript, React, Supabase e Firebase. Do tempo em que eu estava estudando: <a href="https://github.com/Nicolas-Batalha/jornada-viagem-">Jornada Viagem</a>, <a href="https://github.com/Nicolas-Batalha/alurabooks">AluraBooks</a> e <a href="https://github.com/Nicolas-Batalha/aluraplus">AluraPlus</a>.</p>
       </section>
     </div>
 
